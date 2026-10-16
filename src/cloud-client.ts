@@ -1,0 +1,57 @@
+export interface CloudClientOptions {
+  apiKey?: string
+  apiUrl?: string
+  timeoutMs?: number
+}
+
+export async function callStrataCloud(
+  route: string,
+  payload: Record<string, unknown>,
+  options: CloudClientOptions = {},
+): Promise<{ ok: boolean; status: number; data: unknown }> {
+  const apiKey = (options.apiKey ?? process.env.STRATA_API_KEY ?? '').trim()
+  const apiUrl = (
+    options.apiUrl ??
+    process.env.STRATA_API_URL ??
+    'https://api.strata.sh'
+  )
+    .trim()
+    .replace(/\/$/, '')
+
+  if (!apiKey && !route.startsWith('/v1/cost-estimate') && !route.startsWith('/v1/keys/free')) {
+    return {
+      ok: false,
+      status: 401,
+      data: {
+        error: 'MISSING_STRATA_API_KEY',
+        message: 'Set STRATA_API_KEY in your environment (mint a free 2,500-credit key via POST /v1/keys/free).',
+      },
+    }
+  }
+
+  try {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+    }
+    if (apiKey) {
+      headers['Authorization'] = `Bearer ${apiKey}`
+    }
+    const res = await fetch(`${apiUrl}${route}`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(options.timeoutMs ?? 20_000),
+    })
+    const data = await res.json().catch(() => ({ error: `HTTP ${res.status}` }))
+    return { ok: res.ok, status: res.status, data }
+  } catch (err) {
+    return {
+      ok: false,
+      status: 503,
+      data: {
+        error: 'NETWORK_ERROR',
+        message: err instanceof Error ? err.message : String(err),
+      },
+    }
+  }
+}

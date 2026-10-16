@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" role="img" aria-label="Monthly Cost Comparison for 100,000 Searches with Extracted Passages (October 2026 Verified)">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .panel { fill: #ffffff; stroke: #dce2ea; stroke-width: 1.5; }
+      .title { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 700; fill: #0f172a; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #475569; }
+      .mono-bold { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 700; font-size: 13px; fill: #0f172a; }
+      .bar-competitor { fill: #cbd5e1; }
+      .bar-tavily { fill: #94a3b8; }
+      .bar-strata { fill: #0b7a6b; }
+      .badge-save { fill: #ecfdf5; stroke: #0b7a6b; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect width="920" height="420" class="bg" rx="6" />
+  <rect x="1" y="1" width="918" height="418" class="panel" rx="6" />
+
+  <!-- Header -->
+  <text x="32" y="42" class="title" font-size="20">Monthly Cost for 100,000 Agent Searches with Extracted Highlights</text>
+  <text x="32" y="64" class="mono">Verified Grade-A Public Pricing (October 2026) · Tavily &amp; Firecrawl charge 2 credits per search with extracted passages</text>
+
+  <rect x="708" y="24" width="180" height="32" class="badge-save" rx="3" />
+  <text x="798" y="45" text-anchor="middle" class="mono-bold" fill="#0b7a6b">UP TO 96% SAVINGS</text>
+
+  <line x1="32" y1="82" x2="888" y2="82" stroke="#dce2ea" stroke-width="1" />
+
+  <!-- Row 1: Strata Team Plan -->
+  <g transform="translate(32, 104)">
+    <text x="0" y="20" class="title" font-size="15" fill="#0b7a6b">Strata (Team Plan)</text>
+    <text x="0" y="38" class="mono">100,000 credits · 1 credit = 1 search + BM25 highlights</text>
+    <rect x="290" y="6" width="38" height="34" class="bar-strata" rx="3" />
+    <text x="340" y="28" class="mono-bold" fill="#0b7a6b" style="font-size: 16px;">$49 / mo ($0.49 / 1k)</text>
+  </g>
+
+  <!-- Row 2: Firecrawl Growth -->
+  <g transform="translate(32, 174)">
+    <text x="0" y="20" class="title" font-size="15">Firecrawl (Growth Plan)</text>
+    <text x="0" y="38" class="mono">Requires 200,000 credits (2 cr / search)</text>
+    <rect x="290" y="6" width="185" height="34" class="bar-competitor" rx="3" />
+    <text x="487" y="28" class="mono-bold">$399 / mo (8.1x more expensive)</text>
+  </g>
+
+  <!-- Row 3: Exa AI -->
+  <g transform="translate(32, 244)">
+    <text x="0" y="20" class="title" font-size="15">Exa AI (Auto/Fast Search)</text>
+    <text x="0" y="38" class="mono">$7.00 / 1,000 requests (with top-10 contents)</text>
+    <rect x="290" y="6" width="320" height="34" class="bar-competitor" rx="3" />
+    <text x="622" y="28" class="mono-bold">$700 / mo (14.2x more expensive)</text>
+  </g>
+
+  <!-- Row 4: Tavily -->
+  <g transform="translate(32, 314)">
+    <text x="0" y="20" class="title" font-size="15">Tavily API (Advanced Search)</text>
+    <text x="0" y="38" class="mono">Requires 200,000 credits (2 cr / advanced search)</text>
+    <rect x="290" y="6" width="460" height="34" class="bar-tavily" rx="3" />
+    <text x="760" y="28" class="mono-bold" fill="#d94e1f">$1,000–$1,600 / mo</text>
+  </g>
+
+  <!-- Footer Note -->
+  <line x1="32" y1="374" x2="888" y2="374" stroke="#dce2ea" stroke-width="1" />
+  <text x="32" y="398" class="mono" style="font-size: 11px;">Sources: docs.tavily.com/documentation/api-credits ($0.005–$0.008/cr), exa.ai/pricing ($7/1k), firecrawl.dev/pricing.md ($399 Growth for 500k cr).</text>
+</svg>

@@ -1,0 +1,34 @@
+{
+  "name": "strata-mcp",
+  "version": "1.5.0",
+  "description": "Strata Client: MCP Server & Zero-Token CLI for AI agents (Web search, Hindsight TEMPR token packing, Conflict Detection & PDF/SPA extraction)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alexgenovese/strata-mcp.git"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "strata": "dist/cli.js",
+    "strata-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "start": "node dist/index.js",
+    "cli": "node dist/cli.js",
+    "build": "tsc",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "lint": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.6.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

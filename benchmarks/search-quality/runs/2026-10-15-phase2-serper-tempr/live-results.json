@@ -1,0 +1,1052 @@
+{
+  "collectedAt": "2026-10-15T09:26:09.550Z",
+  "provider": "serper",
+  "mcpRuns": [
+    {
+      "id": "s01_technical_en",
+      "toolName": "growth_search_cascade",
+      "args": {
+        "query": "Python asyncio TaskGroup exception handling documentation",
+        "limit": 5,
+        "include_highlights": true,
+        "chunks_per_source": 2
+      },
+      "durationMs": 2680,
+      "isError": false,
+      "data": {
+        "query": "Python asyncio TaskGroup exception handling documentation",
+        "total": 5,
+        "results": [
+          {
+            "title": "Creating and managing tasks — AnyIO 4.15.1 documentation",
+            "url": "https://anyio.readthedocs.io/en/stable/tasks.html",
+            "content": "The [`asyncio.TaskGroup`][68] class, added in Python 3.11, is very similar in design to the AnyIO\n[`TaskGroup`][69] class.\n\n[1]: index.html\n[2]: basics.html\n[3]: #\n[4]: #working-with-task-handles\n[5]: #starting-and-initializing-tasks\n[6]: #getting-a-task-handle-from-start\n[7]: #handling-multiple-errors-in-a-task-group\n[8]: #context-propagation\n[9]: #asyncio-specific-notes\n[10]: #differences-with-asyncio-taskgroup\n[11]: #call-graph-introspection-support\n[12]: cancellation.html\n[13]: synchronization.html\n[14]: streams.html\n[15]: typedattrs.html\n[16]: networking.html\n[17]: threads.html\n[18]: subprocesses.html\n[19]: subinterpreters.html\n[20]: fileio.html\n[21]: tempfile.html\n[22]: signals.html\n[23]: contextmanagers.html\n[24]: testing.html\n[25]: api.html\n[26]: migration.html\n[27]: migration.html#migrating-from-anyio-2-to-anyio-3\n[28]: why.html\n[29]: faq.html\n[30]: support.html\n[31]: support.html#reporting-bugs\n[32]: contributing.html\n[33]: versionhistory.html\n[34]: index.html\n[35]: _sources/tasks.rst.txt\n[36]: #creating-and-managing-tasks\n[37]: https://trio.readthedocs.io/en/latest/reference-core.html#tasks-let-you-do-multiple-things-at-\nonce\n[38]: #working-with-task-handles\n[39]: api.html#anyio.abc.TaskGroup.start_soon\n[40]: api.html#anyio.abc.TaskGroup.create_task\n[41]: api.html#anyio.TaskHandle\n[42]: api.html#anyio.abc.TaskGroup.start_soon\n[43]: api.html#anyio.TaskHandle\n[44]: #starting-and-initializing-tasks\n[45]: api.html#anyio.abc.TaskGroup.start\n[46]: api.html#anyio.abc.TaskGroup.start\n[47]: api.html#anyio.abc.TaskGroup.start\n[48]: api.html#anyio.abc.TaskGroup.start_soon\n[49]: api.html#anyio.abc.TaskGroup.start\n[50]: #getting-a-task-handle-from-start\n[51]: api.html#anyio.abc.TaskGroup.start\n[52]: api.html#anyio.TaskHandle\n[53]: api.html#anyio.TaskHandle\n[54]: api.html#anyio.TaskHandle.start_value\n[55]: api.html#anyio.abc.TaskGroup.start\n[56]: #handling-multiple-errors-in-a-task-group\n[57]: https://docs.python.org/3/library/exceptions.html#ExceptionGroup\n[58]: https://docs.python.org/3/library/exceptions.html#BaseExceptionGroup\n[59]: https://pypi.org/project/exceptiongroup/\n[60]: #context-propagation\n[61]: https://docs.python.org/3/library/contextvars.html\n[62]: api.html#anyio.abc.TaskGroup.start\n[63]: api.html#anyio.abc.TaskGroup.start_soon\n[64]: https://docs.python.org/3/library/contextvars.html#contextvars.Context\n[65]: api.html#anyio.abc.TaskGroup.create_task\n[66]: #asyncio-specific-notes\n[67]: #differences-with-asyncio-taskgroup\n[68]: https://docs.python.org/3/library/asyncio-task.html#asyncio.TaskGroup\n[69]: api.html#anyio.abc.TaskGroup\n[70]: https://docs.python.org/3/library/asyncio-task.html#asyncio.TaskGroup.create_task\n[71]: https://docs.python.org/3/library/asyncio-task.html#asyncio.TaskGroup.create_task\n[72]: https://docs.python.org/3/library/asyncio-task.html#asyncio.Task\n[73]: api.html#anyio.abc.TaskGroup.create_task\n[74]: api.html#anyio.TaskHandle\n[75]: https://docs.python.org/3/library/asyncio-task.html#asyncio.TaskGroup.create_task\n[76]: https://docs.python.org/3/library/asyncio-task.html#asyncio.TaskGroup\n[77]: https://docs.python.org/3/library/asyncio-task.html#asyncio.TaskGroup\n[78]: cancellation.html#asyncio-cancellation\n[79]: #call-graph-introspection-support\n[80]: https://docs.python.org/3.14/library/asyncio-graph.html\n[81]: basics.html\n[82]: cancellation.html\n[83]: https://www.sphinx-doc.org/\n[84]: https://github.com/readthedocs/sphinx_rtd_theme\n[85]: https://readthedocs.org",
+            "snippet": "Handling multiple errors in a task group · It is possible for more than one task to raise an exception in a task group. · To catch such exceptions potentially ...",
+            "position": 1,
+            "published_date": null,
+            "score": 0.7294,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [
+              "The [`asyncio.TaskGroup`][68] class, added in Python 3.11, is very similar in design to the AnyIO\n[`TaskGroup`][69] class.",
+              "[1]: index.html\n[2]: basics.html\n[3]: #\n[4]: #working-with-task-handles\n[5]: #starting-and-initializing-tasks\n[6]: #getting-a-task-handle-from-start\n[7]: #handling-multiple-errors-in-a-task-group\n[8]: #context-propagation\n[9]: #asyncio-specific-notes\n[10]: #differences-with-asyncio-taskgroup\n[11]: #call-graph-introspection-support\n[12]: cancellation.html\n[13]: synchronization.html\n[14]: streams.html\n[15]: typedattrs.html\n[16]: networking.html\n[17]: threads.html\n[18]: subprocesses.html\n[19]: subinterpreters.html\n[20]: fileio.html\n[21]: tempfile.html\n[22]: signals.html\n[23]: contextmanagers.html\n[24]: testing.html\n[25]: api.html\n[26]: migration.html\n[27]: migration.html#migrating-from-anyio-2-to-anyio-3\n[28]: why.html\n[29]: faq.html\n[30]: support.html\n[31]: support.html#reporting-bugs\n[32]: contributing.html\n[33]: versionhistory.html\n[34]: index.html\n[35]: _sources/tasks.rst.txt\n[36]: #creating-and-managing-tasks\n[37]: https://trio.readthedocs.io/en/latest/reference-core.html#tasks-let-you-do-multiple-things-at-\nonce\n[38]: #working-with-task-handles\n[39]: api.html#anyio.abc.TaskGroup.start_soon\n[40]: api.html#anyio.abc.TaskGroup.create_task\n[41]: api.html#anyio.TaskHandle\n[42]: api.html#anyio.abc.TaskGroup.start_soon\n[43]: api.html#anyio.TaskHandle\n[44]: #starting-and-initializing-tasks\n[45]: api.html#anyio.abc.TaskGroup.start\n[46]: api.html#anyio.abc.TaskGroup.start\n[47]: api.html#anyio.abc.TaskGroup.start\n[48]: api.html#anyio.abc.TaskGroup.start_soon\n[49]: api.html#anyio.abc.TaskGroup.start\n[50]: #getting-a-task-handle-from-start\n[51]: api.html#anyio.abc.TaskGroup.start\n[52]: api.html#anyio.TaskHandle\n[53]: api.html#anyio.TaskHandle\n[54]: api.html#anyio.TaskHandle.start_value\n[55]: api.html#anyio.abc.TaskGroup.start\n[56]: #handling-multiple-errors-in-a-task-group\n[57]: https://docs.python.org/3/library/exceptions.html#ExceptionGroup\n[58]: https://docs.python.org/3/library/exceptions.html#BaseExceptionGroup\n[59]: https://pypi.org/project/exceptiongroup/\n[60]: #context-propagation\n[61]: https://docs.python.org/3/library/contextvars.html\n[62]: api.html#anyio.abc.TaskGroup.start\n[63]: api.html#anyio.abc.TaskGroup.start_soon\n[64]: https://docs.python.org/3/library/contextvars.html#contextvars.Context\n[65]: api.html#anyio.abc.TaskGroup.create_task\n[66]: #asyncio-specific-notes\n[67]: #differences-with-asyncio-taskgroup\n[68]: https://docs.python.org/3/library/asyncio-task.html#asyncio.TaskGroup\n[69]: api.html#anyio.abc.TaskGroup\n[70]: https://docs.python.org/3/library/asyncio-task.html#asyncio.TaskGroup.create_task\n[71]: https://docs.python.org/3/library/asyncio-task.html#asyncio.TaskGroup.create_task\n[72]: https://docs.python.org/3/library/asyncio-task.html#asyncio.Task\n[73]: api.html#anyio.abc.TaskGroup.create_task\n[74]: api.html#anyio.TaskHandle\n[75]: https://docs.python.org/3/library/asyncio-task.html#asyncio.TaskGroup.create_task\n[76]: https://docs.python.org/3/library/asyncio-task.html#asyncio.TaskGroup\n[77]: https://docs.python.org/3/library/asyncio-task.html#asyncio.TaskGroup\n[78]: cancellation.html#asyncio-cancellation\n[79]: #call-graph-introspection-support\n[80]: https://docs.python.org/3.14/library/asyncio-graph.html\n[81]: basics.html\n[82]: cancellation.html\n[83]: https://www.sphinx-doc.org/\n[84]: https://github.com/readthedocs/sphinx_rtd_theme\n[85]: https://readthedocs.org"
+            ],
+            "highlight_scores": [
+              0.8393,
+              0.837
+            ],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": 2,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "extracted_bm25_highlights"
+          },
+          {
+            "title": "Coroutines and tasks",
+            "url": "https://docs.python.org/3/library/asyncio-task.html",
+            "content": "A new alternative to create and run tasks concurrently and\nwait for their completion is asyncio.TaskGroup. TaskGroup\nprovides stronger safety guarantees than gather for scheduling a nesting of subtasks:\nif a task (or a subtask, a task scheduled by a task)\nraises an exception, TaskGroup will, while gather will not,\ncancel the remaining scheduled tasks.\n\nasyncio.FIRST_EXCEPTION¶",
+            "snippet": "This section outlines high-level asyncio APIs to work with coroutines and Tasks. Coroutines, Awaitables, Creating tasks, Task cancellation, Task groups, ...",
+            "position": 2,
+            "published_date": null,
+            "score": 0.7226,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [
+              "asyncio.FIRST_EXCEPTION¶",
+              "A new alternative to create and run tasks concurrently and\nwait for their completion is asyncio.TaskGroup. TaskGroup\nprovides stronger safety guarantees than gather for scheduling a nesting of subtasks:\nif a task (or a subtask, a task scheduled by a task)\nraises an exception, TaskGroup will, while gather will not,\ncancel the remaining scheduled tasks."
+            ],
+            "highlight_scores": [
+              0.8071,
+              0.8002
+            ],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": 2,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "extracted_bm25_highlights"
+          },
+          {
+            "title": "Asyncio, tasks, and exception handling - recommended idioms?",
+            "url": "https://discuss.python.org/t/asyncio-tasks-and-exception-handling-recommended-idioms/23806",
+            "content": "In asyncio you can set an exception handler with loop.set_exception_handler Event Loop — Python 3.12.1 documentation.\n\nTask result wrapped as future\nSeparates in-body exception handling from taskgroup failure\nTasks are not wrapped\nWe should follow the Supervisor way.",
+            "snippet": "If you want to keep the user-triggered tasks running when one of them raises an unhandled exception, you should NOT use the vanilla TaskGroup .",
+            "position": 3,
+            "published_date": "Feb 12, 2023",
+            "score": 0.6916,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [
+              "In asyncio you can set an exception handler with loop.set_exception_handler Event Loop — Python 3.12.1 documentation.",
+              "Task result wrapped as future\nSeparates in-body exception handling from taskgroup failure\nTasks are not wrapped\nWe should follow the Supervisor way."
+            ],
+            "highlight_scores": [
+              0.8949,
+              0.8267
+            ],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": 2,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "extracted_bm25_highlights"
+          },
+          {
+            "title": "Enhanced Exception Handling with TaskGroup in Python 3.11 ...",
+            "url": "https://www.youtube.com/watch?v=FvWXyAXyb4Q",
+            "content": "Higher level Python asyncio with AnyIO - Talk Python to Me Ep. 385. Talk Python · 4.2K views ; How Exception Groups Will Improve Error Handling in ...",
+            "snippet": "Higher level Python asyncio with AnyIO - Talk Python to Me Ep. 385. Talk Python · 4.2K views ; How Exception Groups Will Improve Error Handling in ...",
+            "position": 4,
+            "published_date": "3 years ago",
+            "score": 0.6467,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [],
+            "highlight_scores": [],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": null,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "provider_snippet"
+          },
+          {
+            "title": "asyncio.TaskGroup and ExceptionGroup to be added to ...",
+            "url": "https://www.reddit.com/r/Python/comments/stvoff/asynciotaskgroup_and_exceptiongroup_to_be_added/",
+            "content": "They are replacing the asyncio.gather() function. TaskGroups is an all-around better API: composable, predictable, and safe. TaskGroups:.",
+            "snippet": "They are replacing the asyncio.gather() function. TaskGroups is an all-around better API: composable, predictable, and safe. TaskGroups:.",
+            "position": 5,
+            "published_date": "4 years ago",
+            "score": 0.6195,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [],
+            "highlight_scores": [],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": null,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "provider_snippet"
+          }
+        ],
+        "answer": null,
+        "citations": [],
+        "answer_error": null,
+        "response_time": 2.6741792500000003,
+        "request_id": "cascade-73fca556-619e-489f-b350-8c7e5d955e73",
+        "provider_stats": [
+          {
+            "label": "serper",
+            "calls": 1,
+            "succeeded": 1,
+            "failed": 0,
+            "totalMs": 1123,
+            "totalResults": 10
+          }
+        ],
+        "status": "ok",
+        "failure": null,
+        "provider_failures": []
+      }
+    },
+    {
+      "id": "s02_research_paper",
+      "toolName": "growth_search_cascade",
+      "args": {
+        "query": "Reciprocal Rank Fusion Cormack Clarke Buettcher SIGIR 2009 paper",
+        "limit": 5,
+        "category": "research_paper",
+        "include_highlights": true,
+        "chunks_per_source": 2
+      },
+      "durationMs": 2677,
+      "isError": false,
+      "data": {
+        "query": "Reciprocal Rank Fusion Cormack Clarke Buettcher SIGIR 2009 paper",
+        "total": 5,
+        "results": [
+          {
+            "title": "Reciprocal Rank Fusion: the one-line algorithm behind hybrid ...",
+            "url": "https://blog.serghei.pl/posts/reciprocal-rank-fusion-explained/",
+            "content": "That formula is Reciprocal Rank Fusion. It is what Elasticsearch’s rrf retriever, OpenSearch’s hybrid search, Weaviate, Qdrant, and Azure AI Search all use under the hood. It does not require training. It does not need calibrated scores. It is roughly seven lines of Python. And in the original SIGIR 2009 paper\n, Cormack, Clarke, and Büttcher showed it beating Condorcet Fuse, CombMNZ, and every individual learning-to-rank method they could throw at it on the LETOR 3 benchmark.\n\nCormack, G. V., Clarke, C. L. A., Büttcher, S. (2009). Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods. SIGIR ‘09. PDF\n.",
+            "snippet": "And in the original SIGIR 2009 paper , Cormack, Clarke, and Büttcher showed it beating Condorcet Fuse, CombMNZ, and every individual ...",
+            "position": 1,
+            "published_date": "Apr 22, 2026",
+            "score": 0.7301,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [
+              "Cormack, G. V., Clarke, C. L. A., Büttcher, S. (2009). Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods. SIGIR ‘09. PDF\n.",
+              "That formula is Reciprocal Rank Fusion. It is what Elasticsearch’s rrf retriever, OpenSearch’s hybrid search, Weaviate, Qdrant, and Azure AI Search all use under the hood. It does not require training. It does not need calibrated scores. It is roughly seven lines of Python. And in the original SIGIR 2009 paper\n, Cormack, Clarke, and Büttcher showed it beating Condorcet Fuse, CombMNZ, and every individual learning-to-rank method they could throw at it on the LETOR 3 benchmark."
+            ],
+            "highlight_scores": [
+              0.9385,
+              0.8776
+            ],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": 2,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "extracted_bm25_highlights"
+          },
+          {
+            "title": "Reciprocal rank fusion outperforms condorcet and ...",
+            "url": "https://research.google/pubs/reciprocal-rank-fusion-outperforms-condorcet-and-individual-rank-learning-methods/",
+            "content": "Gordon V. Cormack\n\nCharles L A Clarke",
+            "snippet": "by GV Cormack · 2009 · Cited by 2013 — Reciprocal rank fusion outperforms condorcet and individual rank learning methods. Gordon V. Cormack. Charles L A Clarke. Stefan Buettcher. SIGIR '09 ...",
+            "position": 2,
+            "published_date": null,
+            "score": 0.6867,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [
+              "Gordon V. Cormack",
+              "Charles L A Clarke"
+            ],
+            "highlight_scores": [
+              0.671,
+              0.671
+            ],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": 2,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "extracted_bm25_highlights"
+          },
+          {
+            "title": "[PDF] Reciprocal rank fusion outperforms condorcet and ...",
+            "url": "https://www.semanticscholar.org/paper/Reciprocal-rank-fusion-outperforms-condorcet-and-Cormack-Clarke/9e698010f9d8fa374e7f49f776af301dd200c548",
+            "content": "Reciprocal Rank Fusion is demonstrated by using RRF to combine the results of several TREC experiments, and to build a meta-learner that ranks the LETOR 3 ...",
+            "snippet": "Reciprocal Rank Fusion is demonstrated by using RRF to combine the results of several TREC experiments, and to build a meta-learner that ranks the LETOR 3 ...",
+            "position": 3,
+            "published_date": null,
+            "score": 0.6218,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [],
+            "highlight_scores": [],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": null,
+            "extraction_error": "No readable content could be extracted.",
+            "summary_error": null,
+            "content_source": "provider_snippet"
+          },
+          {
+            "title": "Reciprocal Rank Fusion - Apache Doris",
+            "url": "https://doris.apache.org/docs/4.x/key-features/reciprocal-rank-fusion/",
+            "content": "Cormack, Clarke, Buettcher (2009): Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods: the original paper and ...",
+            "snippet": "Cormack, Clarke, Buettcher (2009): Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods: the original paper and ...",
+            "position": 4,
+            "published_date": "Oct 7, 2026",
+            "score": 0.6182,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [],
+            "highlight_scores": [],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": null,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "provider_snippet"
+          },
+          {
+            "title": "Reciprocal Rank Fusion formula and k value",
+            "url": "https://www.facebook.com/fb-answers/reciprocal-rank-fusion-formula-k-rank-original-paper/",
+            "content": "Cormack, Charles L. A. Clarke, and Stefan Buettcher, published in 2009 at SIGIR. It introduced RRF as a simple, parameter-light way to merge ranked lists ...",
+            "snippet": "Cormack, Charles L. A. Clarke, and Stefan Buettcher, published in 2009 at SIGIR. It introduced RRF as a simple, parameter-light way to merge ranked lists ...",
+            "position": 5,
+            "published_date": null,
+            "score": 0.6107,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [],
+            "highlight_scores": [],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": null,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "provider_snippet"
+          }
+        ],
+        "answer": null,
+        "citations": [],
+        "answer_error": null,
+        "response_time": 2.675558708,
+        "request_id": "cascade-555519ed-fb55-4baa-9f9f-04df00c2e55a",
+        "provider_stats": [
+          {
+            "label": "serper",
+            "calls": 1,
+            "succeeded": 1,
+            "failed": 0,
+            "totalMs": 1272,
+            "totalResults": 10
+          }
+        ],
+        "status": "partial",
+        "failure": null,
+        "provider_failures": []
+      }
+    },
+    {
+      "id": "s03_italian_docs",
+      "toolName": "growth_search_cascade",
+      "args": {
+        "query": "Google Search Central sitemap robots.txt documentazione italiano",
+        "limit": 5,
+        "language": "it",
+        "country": "it",
+        "include_domains": [
+          "developers.google.com"
+        ],
+        "include_domains_mode": "prefer",
+        "include_highlights": true
+      },
+      "durationMs": 2340,
+      "isError": false,
+      "data": {
+        "query": "Google Search Central sitemap robots.txt documentazione italiano",
+        "total": 5,
+        "results": [
+          {
+            "title": "Introduzione e guida ai file robots.txt | Google Search Central",
+            "url": "https://developers.google.com/search/docs/crawling-indexing/robots/intro?hl=it",
+            "content": "Documentazione\n\nScansione e indicizzazione\n      PanoramicaTipi di file che Google può indicizzareStruttura di URLLink\n      Sitemap\n      Informazioni sulle SitemapCreare e inviare una SitemapGestire le Sitemap con il file indice SitemapSiti mobile e indicizzazione mobile-first\n      AMP\n      Informazioni su AMP nella Ricerca GoogleMigliorare i contenuti AMPConvalidare i contenuti AMPRimuovere i contenuti AMP\n      JavaScript\n      Guida di base sulla SEO per JavaScriptRisolvere i problemi di JavaScript relativi alla ricercaCorreggere i contenuti a caricamento lentoIl rendering dinamico come soluzione alternativa\n      Metadati di pagina e contenuti\n      Metadati di pagina\n      Metatag\n      Meta tag e attributi HTML supportati da GoogleMeta tag robots, attributo data-nosnippet e intestazione X-Robots-TagnoindexAttributi rel\n      Rimozioni\n      Controllare i contenuti che condividi con GoogleRimozioni di pagineRimozioni di immaginiInformazioni oscurate\n\nIt's not for hiding pages from Google; use `noindex` or password protection for that. The robots.txt file can also manage crawl traffic for media files to prevent them from appearing in search results. However, pages disallowed in robots.txt can still be indexed if linked externally, and it may not be supported by all search engines. Consider alternative methods like `noindex` or password protection.\\n\"]]",
+            "snippet": "Un file robots.txt indica ai crawler dei motori di ricerca a quali URL possono accedere sul tuo sito. Viene usato principalmente per evitare di ...",
+            "position": 1,
+            "published_date": null,
+            "score": 0.8549,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [
+              "Documentazione",
+              "It's not for hiding pages from Google; use `noindex` or password protection for that. The robots.txt file can also manage crawl traffic for media files to prevent them from appearing in search results. However, pages disallowed in robots.txt can still be indexed if linked externally, and it may not be supported by all search engines. Consider alternative methods like `noindex` or password protection.\\n\"]]",
+              "Scansione e indicizzazione\n      PanoramicaTipi di file che Google può indicizzareStruttura di URLLink\n      Sitemap\n      Informazioni sulle SitemapCreare e inviare una SitemapGestire le Sitemap con il file indice SitemapSiti mobile e indicizzazione mobile-first\n      AMP\n      Informazioni su AMP nella Ricerca GoogleMigliorare i contenuti AMPConvalidare i contenuti AMPRimuovere i contenuti AMP\n      JavaScript\n      Guida di base sulla SEO per JavaScriptRisolvere i problemi di JavaScript relativi alla ricercaCorreggere i contenuti a caricamento lentoIl rendering dinamico come soluzione alternativa\n      Metadati di pagina e contenuti\n      Metadati di pagina\n      Metatag\n      Meta tag e attributi HTML supportati da GoogleMeta tag robots, attributo data-nosnippet e intestazione X-Robots-TagnoindexAttributi rel\n      Rimozioni\n      Controllare i contenuti che condividi con GoogleRimozioni di pagineRimozioni di immaginiInformazioni oscurate"
+            ],
+            "highlight_scores": [
+              0.7994,
+              0.7785,
+              0.7223
+            ],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": 3,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "extracted_bm25_highlights"
+          },
+          {
+            "title": "I file Sitemap.xml e Robots.txt - SEO Tutorial Italiano 15",
+            "url": "https://www.youtube.com/watch?v=WpkVigqvCwQ",
+            "content": "Robots.txt File: A Beginner's Guide. Hike · 6.2K views ; Introduzione a Google Search Console - SEO Tutorial Italiano 16. Edoardo Midali · 6.1K ...",
+            "snippet": "Robots.txt File: A Beginner's Guide. Hike · 6.2K views ; Introduzione a Google Search Console - SEO Tutorial Italiano 16. Edoardo Midali · 6.1K ...",
+            "position": 2,
+            "published_date": "3 anni fa",
+            "score": 0.8416,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [],
+            "highlight_scores": [],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": null,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "provider_snippet"
+          },
+          {
+            "title": "Google Search Central Robots.txt Introduction Official ...",
+            "url": "https://www.facebook.com/fb-answers/google-search-central-robots-txt-introduction-official-documentation/?locale=pl_PL",
+            "content": "Robots.txt is a simple text file at your site's root that tells crawlers what to crawl or skip. It's key for crawl management, but it blocks crawling— ...",
+            "snippet": "Robots.txt is a simple text file at your site's root that tells crawlers what to crawl or skip. It's key for crawl management, but it blocks crawling— ...",
+            "position": 3,
+            "published_date": null,
+            "score": 0.7446,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [],
+            "highlight_scores": [],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": null,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "provider_snippet"
+          },
+          {
+            "title": "Robots.txt e Sitemap: contano davvero?",
+            "url": "https://www.instilla.it/blog/robots-e-sitemap-seo/",
+            "content": "All’interno della Search Console, Google ti dà la possibilità di verificare la correttezza del file che hai caricato: è sufficiente andare nella sezione “Robots.txt tester” e verificare la presenza di errori.\n\nInserisci l’URL della sitemap nel file robots.txt\n\nOltre ad inviare la sitemap attraverso la Search Console, puoi anche scegliere di mettere la sitemap a disposizione di Google inserendone l’URL all’interno del file robots.txt. Basta inserire, in un punto qualsiasi del file, il percorso della sitemap come nel seguente esempio:",
+            "snippet": "La sitemap esplicita a Google la gerarchia delle pagine di un sito, aiutando i crawler a comprendere l'organizzazione dei contenuti. Il file robots.txt, invece, ...",
+            "position": 4,
+            "published_date": null,
+            "score": 0.6613,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [
+              "Oltre ad inviare la sitemap attraverso la Search Console, puoi anche scegliere di mettere la sitemap a disposizione di Google inserendone l’URL all’interno del file robots.txt. Basta inserire, in un punto qualsiasi del file, il percorso della sitemap come nel seguente esempio:",
+              "All’interno della Search Console, Google ti dà la possibilità di verificare la correttezza del file che hai caricato: è sufficiente andare nella sezione “Robots.txt tester” e verificare la presenza di errori.",
+              "Inserisci l’URL della sitemap nel file robots.txt"
+            ],
+            "highlight_scores": [
+              0.7624,
+              0.7563,
+              0.6948
+            ],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": 3,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "extracted_bm25_highlights"
+          },
+          {
+            "title": "sitemap.xml: a cosa NON serve",
+            "url": "https://support.google.com/webmasters/community-guide/294318376/sitemap-xml-a-cosa-non-serve?hl=IT",
+            "content": "Guida di Search Console\n\nGuida di Google\n\nSearch Console",
+            "snippet": "La sitemap.xml non corregge problemi SEO presenti sul sito. Se il sito ha contenuti duplicati, velocità di caricamento lenta o altri problemi ...",
+            "position": 5,
+            "published_date": "1 set 2024",
+            "score": 0.6281,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [
+              "Guida di Google",
+              "Search Console",
+              "Guida di Search Console"
+            ],
+            "highlight_scores": [
+              0.5902,
+              0.559,
+              0.4874
+            ],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": 3,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "extracted_bm25_highlights"
+          }
+        ],
+        "answer": null,
+        "citations": [],
+        "answer_error": null,
+        "response_time": 2.3382647500000004,
+        "request_id": "cascade-d00560ce-3ff9-47c3-8b04-afc5715682a1",
+        "provider_stats": [
+          {
+            "label": "serper",
+            "calls": 1,
+            "succeeded": 1,
+            "failed": 0,
+            "totalMs": 1311,
+            "totalResults": 10
+          }
+        ],
+        "status": "ok",
+        "failure": null,
+        "provider_failures": []
+      }
+    },
+    {
+      "id": "s04_negative_control",
+      "toolName": "growth_search_cascade",
+      "args": {
+        "query": "\"Velrion QZ-9274\" \"official documentation\"",
+        "limit": 5
+      },
+      "durationMs": 994,
+      "isError": false,
+      "data": {
+        "query": "\"Velrion QZ-9274\" \"official documentation\"",
+        "total": 0,
+        "results": [],
+        "answer": null,
+        "citations": [],
+        "answer_error": null,
+        "response_time": 0.9923279159999993,
+        "request_id": "cascade-44e0a843-befa-4817-88f1-a7ffcccbb98f",
+        "provider_stats": [
+          {
+            "label": "serper",
+            "calls": 1,
+            "succeeded": 0,
+            "failed": 1,
+            "totalMs": 992,
+            "totalResults": 0
+          }
+        ],
+        "status": "empty",
+        "failure": null,
+        "provider_failures": [
+          {
+            "provider": "serper",
+            "kind": "empty",
+            "message": "Provider returned no results."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s05_google_news_tbs",
+      "toolName": "growth_search_cascade",
+      "args": {
+        "query": "Model Context Protocol AI agents",
+        "limit": 5,
+        "category": "news",
+        "time_range": "week"
+      },
+      "durationMs": 1760,
+      "isError": false,
+      "data": {
+        "query": "Model Context Protocol AI agents",
+        "total": 5,
+        "results": [
+          {
+            "title": "Radware Introduces Model Context Protocol (MCP) Server Protection to Help Secure the Integration Layer of Agentic AI",
+            "url": "https://vmblog.com/news/radware-introduces-model-context-protocol-mcp-server-protection-to-help-secure-the-integration-layer-of-agentic-ai/",
+            "content": "New solution helps organizations secure MCP servers against protocol-specific attacks, DDoS and abuse while providing visibility and governance across MCP...",
+            "snippet": "New solution helps organizations secure MCP servers against protocol-specific attacks, DDoS and abuse while providing visibility and governance across MCP...",
+            "position": 1,
+            "published_date": "12 hours ago",
+            "score": 0.7454,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [],
+            "highlight_scores": [],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": null,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "provider_snippet"
+          },
+          {
+            "title": "AI agents may open new attack paths. Radware adds protection for the servers linking them to business systems.",
+            "url": "https://www.stocktitan.net/news/RDWR/radware-introduces-model-context-protocol-mcp-server-protection-to-03evfxr4lirz.html",
+            "content": "Radware (RDWR) introduced Model Context Protocol (MCP) Server Protection, a security solution for servers connecting AI agents to enterprise systems.",
+            "snippet": "Radware (RDWR) introduced Model Context Protocol (MCP) Server Protection, a security solution for servers connecting AI agents to enterprise systems.",
+            "position": 2,
+            "published_date": "23 hours ago",
+            "score": 0.7026,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [],
+            "highlight_scores": [],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": null,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "provider_snippet"
+          },
+          {
+            "title": "Revenue Growth Agent Launches Model Context Protocol Connector, Bringing Company-Specific Sales Intelligence Into ChatGPT and Claude",
+            "url": "https://www.prnewswire.com/news-releases/revenue-growth-agent-launches-model-context-protocol-connector-bringing-company-specific-sales-intelligence-into-chatgpt-and-claude-302907680.html",
+            "content": "PRNewswire/ -- Revenue Growth Agent (RGA), an AI-native sales execution platform for B2B teams, today announced the launch of its Model Context Protocol...",
+            "snippet": "PRNewswire/ -- Revenue Growth Agent (RGA), an AI-native sales execution platform for B2B teams, today announced the launch of its Model Context Protocol...",
+            "position": 3,
+            "published_date": "23 hours ago",
+            "score": 0.6577,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [],
+            "highlight_scores": [],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": null,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "provider_snippet"
+          },
+          {
+            "title": "When the Observability Layer Becomes the Attack Surface — Splunk’s MCP Server and the Protocol Vulnerability Nobody Patched",
+            "url": "https://forkast.news/when-the-observability-layer-becomes-the-attack-surface-splunks-mcp-server-and-the-protocol-vulnerability-nobody-patched/",
+            "content": "The Model Context Protocol (MCP) has rapidly become the standard for connecting AI agents to enterprise data, boasting over 500 million monthly SDK...",
+            "snippet": "The Model Context Protocol (MCP) has rapidly become the standard for connecting AI agents to enterprise data, boasting over 500 million monthly SDK...",
+            "position": 4,
+            "published_date": "6 days ago",
+            "score": 0.5301,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [],
+            "highlight_scores": [],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": null,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "provider_snippet"
+          },
+          {
+            "title": "Uvi gives AI agents enterprise context",
+            "url": "https://www.blocksandfiles.com/ai-ml/2026/10/12/uvi-gives-ai-agents-enterprise-context/5302514",
+            "content": "Israeli startup Uvi says enterprises enterprises are paying frontier AI companies to repeatedly re-learn what their own businesses already know but cannot...",
+            "snippet": "Israeli startup Uvi says enterprises enterprises are paying frontier AI companies to repeatedly re-learn what their own businesses already know but cannot...",
+            "position": 5,
+            "published_date": "2 days ago",
+            "score": 0.5188,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [],
+            "highlight_scores": [],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": null,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "provider_snippet"
+          }
+        ],
+        "answer": null,
+        "citations": [],
+        "answer_error": null,
+        "response_time": 1.7585986250000005,
+        "request_id": "cascade-0c9d75bd-1609-47e8-af5a-3d180615ed05",
+        "provider_stats": [
+          {
+            "label": "serper",
+            "calls": 1,
+            "succeeded": 1,
+            "failed": 0,
+            "totalMs": 1758,
+            "totalResults": 10
+          }
+        ],
+        "status": "ok",
+        "failure": null,
+        "provider_failures": []
+      }
+    },
+    {
+      "id": "s06_tempr_token_budget",
+      "toolName": "growth_search_cascade",
+      "args": {
+        "query": "Python asyncio TaskGroup exception handling documentation",
+        "limit": 5,
+        "include_highlights": true,
+        "max_tokens": 600
+      },
+      "durationMs": 1078,
+      "isError": false,
+      "data": {
+        "query": "Python asyncio TaskGroup exception handling documentation",
+        "total": 4,
+        "results": [
+          {
+            "title": "Coroutines and tasks",
+            "url": "https://docs.python.org/3/library/asyncio-task.html",
+            "content": "# this is also valid:\n    await asyncio.gather(\n        function_that_returns_a_future_object(),\n        some_python_coroutine()\n    )\n\nA new alternative to create and run tasks concurrently and\nwait for their completion is asyncio.TaskGroup. TaskGroup\nprovides stronger safety guarantees than gather for scheduling a nesting of subtasks:\nif a task (or a subtask, a task scheduled by a task)\nraises an exception, TaskGroup will, while gather will not,\ncancel the remaining scheduled tasks.\n\nasyncio.FIRST_EXCEPTION¶",
+            "snippet": "This section outlines high-level asyncio APIs to work with coroutines and Tasks. Coroutines, Awaitables, Creating tasks, Task cancellation, Task groups, ...",
+            "position": 1,
+            "published_date": null,
+            "score": 0.7225,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [
+              "asyncio.FIRST_EXCEPTION¶",
+              "A new alternative to create and run tasks concurrently and\nwait for their completion is asyncio.TaskGroup. TaskGroup\nprovides stronger safety guarantees than gather for scheduling a nesting of subtasks:\nif a task (or a subtask, a task scheduled by a task)\nraises an exception, TaskGroup will, while gather will not,\ncancel the remaining scheduled tasks.",
+              "# this is also valid:\n    await asyncio.gather(\n        function_that_returns_a_future_object(),\n        some_python_coroutine()\n    )"
+            ],
+            "highlight_scores": [
+              0.8071,
+              0.8002,
+              0.7964
+            ],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": 3,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "extracted_bm25_highlights"
+          },
+          {
+            "title": "Asyncio, tasks, and exception handling - recommended idioms?",
+            "url": "https://discuss.python.org/t/asyncio-tasks-and-exception-handling-recommended-idioms/23806",
+            "content": "In asyncio you can set an exception handler with loop.set_exception_handler Event Loop — Python 3.12.1 documentation.\n\nasyncio.TaskGroup\n✓\n✓\n✓\n✕\nRead task.result() after exit\n\nTask result wrapped as future\nSeparates in-body exception handling from taskgroup failure\nTasks are not wrapped\nWe should follow the Supervisor way.",
+            "snippet": "If you want to keep the user-triggered tasks running when one of them raises an unhandled exception, you should NOT use the vanilla TaskGroup .",
+            "position": 2,
+            "published_date": "Feb 12, 2023",
+            "score": 0.6915,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [
+              "In asyncio you can set an exception handler with loop.set_exception_handler Event Loop — Python 3.12.1 documentation.",
+              "Task result wrapped as future\nSeparates in-body exception handling from taskgroup failure\nTasks are not wrapped\nWe should follow the Supervisor way.",
+              "asyncio.TaskGroup\n✓\n✓\n✓\n✕\nRead task.result() after exit"
+            ],
+            "highlight_scores": [
+              0.8949,
+              0.8267,
+              0.7883
+            ],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": 3,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "extracted_bm25_highlights"
+          },
+          {
+            "title": "Enhanced Exception Handling with TaskGroup in Python 3.11 ...",
+            "url": "https://www.youtube.com/watch?v=FvWXyAXyb4Q",
+            "content": "Higher level Python asyncio with AnyIO - Talk Python to Me Ep. 385. Talk Python · 4.2K views ; How Exception Groups Will Improve Error Handling in ...",
+            "snippet": "Higher level Python asyncio with AnyIO - Talk Python to Me Ep. 385. Talk Python · 4.2K views ; How Exception Groups Will Improve Error Handling in ...",
+            "position": 3,
+            "published_date": "3 years ago",
+            "score": 0.6465,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [],
+            "highlight_scores": [],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": null,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "provider_snippet"
+          },
+          {
+            "title": "asyncio.TaskGroup and ExceptionGroup to be added to ...",
+            "url": "https://www.reddit.com/r/Python/comments/stvoff/asynciotaskgroup_and_exceptiongroup_to_be_added/",
+            "content": "They are replacing the asyncio.gather() function. TaskGroups is an all-around better API: composable, predictable, and safe. TaskGroups:.",
+            "snippet": "They are replacing the asyncio.gather() function. TaskGroups is an all-around better API: composable, predictable, and safe. TaskGroups:.",
+            "position": 4,
+            "published_date": "4 years ago",
+            "score": 0.6193,
+            "provider": "serper",
+            "providers": [
+              "serper"
+            ],
+            "highlights": [],
+            "highlight_scores": [],
+            "summary": null,
+            "raw_content": null,
+            "matched_chunks": null,
+            "extraction_error": null,
+            "summary_error": null,
+            "content_source": "provider_snippet"
+          }
+        ],
+        "answer": null,
+        "citations": [],
+        "answer_error": null,
+        "response_time": 1.076519042,
+        "request_id": "cascade-d4512162-8342-4882-9a86-fef12cc05560",
+        "provider_stats": [
+          {
+            "label": "serper",
+            "calls": 1,
+            "succeeded": 1,
+            "failed": 0,
+            "totalMs": 1067,
+            "totalResults": 10
+          }
+        ],
+        "status": "ok",
+        "failure": null,
+        "provider_failures": []
+      }
+    },
+    {
+      "id": "e02_find_similar_tempr",
+      "toolName": "growth_find_similar",
+      "args": {
+        "url": "https://docs.python.org/3/library/asyncio-task.html",
+        "limit": 5,
+        "exclude_source_domain": true
+      },
+      "durationMs": 993,
+      "isError": false,
+      "data": {
+        "seed_url": "https://docs.python.org/3/library/asyncio-task.html",
+        "seed_profile": {
+          "url": "https://docs.python.org/3/library/asyncio-task.html",
+          "domain": "docs.python.org",
+          "title": "This section outlines high-level asyncio APIs to work with coroutines",
+          "keyTerms": [
+            "task",
+            "asyncio",
+            "tasks",
+            "coroutines",
+            "main",
+            "async",
+            "await",
+            "object"
+          ],
+          "generatedQuery": "task asyncio tasks coroutines main async"
+        },
+        "total": 5,
+        "results": [
+          {
+            "title": "Understanding Awaitables: Coroutines, Tasks, and Futures in ...",
+            "url": "https://kitfucoda.medium.com/understanding-awaitables-coroutines-tasks-and-futures-in-python-a9c12890d20d",
+            "snippet": "A task can be created, by passing in the coroutine object to asyncio.create_task . It returns a asyncio.Task object referencing the scheduled ...",
+            "similarity_score": 0.7367,
+            "provider": "serper",
+            "published_date": null,
+            "highlights": [],
+            "raw_content": null,
+            "summary": null,
+            "summary_error": null,
+            "position": 1
+          },
+          {
+            "title": "Making Sense of Asyncio: Tasks, Futures, and Timeouts ...",
+            "url": "https://dev.to/imsushant12/making-sense-of-asyncio-tasks-futures-and-timeouts-simplified-10if",
+            "snippet": "A coroutine is defined (using async def ). It is scheduled on the event loop (often by turning it into a Task). The Task is a kind of Future; ...",
+            "similarity_score": 0.717,
+            "provider": "serper",
+            "published_date": "Oct 20, 2025",
+            "highlights": [],
+            "raw_content": null,
+            "summary": null,
+            "summary_error": null,
+            "position": 2
+          },
+          {
+            "title": "python 3.x - When does coroutine in asyncio actually cedes ...",
+            "url": "https://stackoverflow.com/questions/78272814/when-does-coroutine-in-asyncio-actually-cedes-the-execution",
+            "snippet": "When you await in a coroutine inside a task, it yields to other tasks. That's what allows concurrency in asyncio . Coroutines are all actually ...",
+            "similarity_score": 0.6301,
+            "provider": "serper",
+            "published_date": "2 years ago",
+            "highlights": [],
+            "raw_content": null,
+            "summary": null,
+            "summary_error": null,
+            "position": 3
+          },
+          {
+            "title": "Handling Tasks in Asyncio Like a Pro - Jacob Padilla",
+            "url": "https://jacobpadilla.com/writing/handling-asyncio-tasks",
+            "snippet": "After making a coroutine, you generally want to wrap it in an asyncio.Task object. Creating a task will automatically schedule the coroutine to ...",
+            "similarity_score": 0.6206,
+            "provider": "serper",
+            "published_date": "Feb 14, 2024",
+            "highlights": [],
+            "raw_content": null,
+            "summary": null,
+            "summary_error": null,
+            "position": 4
+          },
+          {
+            "title": "Doubts on tasks vs coroutines : r/FastAPI",
+            "url": "https://www.reddit.com/r/FastAPI/comments/1ncvi00/doubts_on_tasks_vs_coroutines/",
+            "snippet": "I learned that awaiting a \"coroutine\" without wrapping it in a \"task\" would cause execution to be \"synchronous\" rather than \"asynchronous\".",
+            "similarity_score": 0.5401,
+            "provider": "serper",
+            "published_date": "1 year ago",
+            "highlights": [],
+            "raw_content": null,
+            "summary": null,
+            "summary_error": null,
+            "position": 5
+          }
+        ],
+        "response_time": 0.9918542909999997,
+        "provider_failures": [],
+        "failure": null
+      }
+    },
+    {
+      "id": "m01_map_concurrent",
+      "toolName": "growth_map",
+      "args": {
+        "url": "https://modelcontextprotocol.io",
+        "max_depth": 1,
+        "max_breadth": 10,
+        "limit": 10,
+        "allow_external": false
+      },
+      "durationMs": 1343,
+      "isError": false,
+      "data": {
+        "base_url": "https://modelcontextprotocol.io/",
+        "urls": [
+          "https://modelcontextprotocol.io/",
+          "https://modelcontextprotocol.io/llms.txt",
+          "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+          "https://blog.modelcontextprotocol.io/",
+          "https://modelcontextprotocol.io/specification/2026-07-28",
+          "https://modelcontextprotocol.io/extensions/overview",
+          "https://modelcontextprotocol.io/registry/about",
+          "https://modelcontextprotocol.io/seps",
+          "https://modelcontextprotocol.io/community/contributing",
+          "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture"
+        ],
+        "total": 10,
+        "discovered_count": 46,
+        "visited_count": 1,
+        "filtered_count": 7,
+        "failed_urls": [],
+        "partial": true,
+        "response_time": 1.341471458
+      }
+    },
+    {
+      "id": "r01_research_2hop",
+      "toolName": "growth_research",
+      "args": {
+        "input": "Python asyncio TaskGroup exception handling",
+        "depth": "mini",
+        "max_sources": 4
+      },
+      "durationMs": 9420,
+      "isError": false,
+      "data": {
+        "input": "Python asyncio TaskGroup exception handling",
+        "depth": "mini",
+        "sub_queries": [
+          "Python asyncio TaskGroup exception handling",
+          "Python asyncio TaskGroup exception handling benchmarks tradeoffs comparison"
+        ],
+        "hop2_query": "Python asyncio TaskGroup exception handling task exceptions groups",
+        "sources": [
+          {
+            "index": 1,
+            "title": "Python Taskgroups with asyncIO",
+            "url": "https://www.geeksforgeeks.org/python/python-taskgroups-with-asyncio/",
+            "provider": "serper",
+            "publishedDate": "Jul 23, 2025",
+            "highlights": [
+              "### Prerequisite\n1. [Exception Handling][15]\n2. [Asyncio][16]\n3. [Exception Groups  in Python][17]",
+              "await tasks\nprint(\"==============================================\")\nprint(\"Output of Taskgroup with Exception\")\nprint(\"==============================================\")\nasyncio.run(main())",
+              "In the below code, we are comparing the output of taskgroup with exception and asyncio.gather()\nwhich we have explained above."
+            ],
+            "score": 0.8097
+          },
+          {
+            "index": 2,
+            "title": "Python 3.11 asyncio.TaskGroup - by Bruce Eckel",
+            "url": "https://bruceeckel.substack.com/p/python-311-asynciotaskgroup",
+            "provider": "serper",
+            "publishedDate": null,
+            "highlights": [
+              "I admit a preference towards using “batteries included” libraries, and it seems like Python 3.11 asyncio.TaskGroup + exception groups are likely to solve problems that Trio, being anchored to Python 3.7, cannot. But I can’t be sure; when exception groups and task groups were mentioned on Trio issues, one commenter said:",
+              "The Trio [2] library has a MultiError exception type which it raises to report a collection of errors. Work on this PEP was initially motivated by the difficulties in handling MultiErrors [9], which are detailed in a design document for an improved version, MultiError2 [3].",
+              "There’s some nice coverage of Python 3.11 task groups and exception groups here."
+            ],
+            "score": 0.8
+          },
+          {
+            "index": 3,
+            "title": "Enhanced Exception Handling with TaskGroup in Python 3.11 ...",
+            "url": "https://www.youtube.com/watch?v=FvWXyAXyb4Q&xstg=CAMSBhUDzO3xHw%3D%3D",
+            "provider": "serper",
+            "publishedDate": "3 years ago",
+            "highlights": [
+              "Attendees will learn about the improved way of handling exceptions and cancellations using asyncio.TaskGroup(), enabling them to write more ..."
+            ],
+            "score": 0.6072
+          },
+          {
+            "index": 4,
+            "title": "Enhanced Exception Handling with TaskGroup in Python 3.11 ...",
+            "url": "https://www.youtube.com/watch?v=FvWXyAXyb4Q",
+            "provider": "serper",
+            "publishedDate": "3 years ago",
+            "highlights": [
+              "Attendees will learn about the improved way of handling exceptions and cancellations using asyncio.TaskGroup(), enabling them to write more ..."
+            ],
+            "score": 0.6051
+          }
+        ],
+        "citations": [
+          {
+            "index": 1,
+            "title": "Python Taskgroups with asyncIO",
+            "url": "https://www.geeksforgeeks.org/python/python-taskgroups-with-asyncio/"
+          },
+          {
+            "index": 2,
+            "title": "Python 3.11 asyncio.TaskGroup - by Bruce Eckel",
+            "url": "https://bruceeckel.substack.com/p/python-311-asynciotaskgroup"
+          },
+          {
+            "index": 3,
+            "title": "Enhanced Exception Handling with TaskGroup in Python 3.11 ...",
+            "url": "https://www.youtube.com/watch?v=FvWXyAXyb4Q&xstg=CAMSBhUDzO3xHw%3D%3D"
+          },
+          {
+            "index": 4,
+            "title": "Enhanced Exception Handling with TaskGroup in Python 3.11 ...",
+            "url": "https://www.youtube.com/watch?v=FvWXyAXyb4Q"
+          }
+        ],
+        "report": null,
+        "report_error": "LLM summarization is not configured.",
+        "unverified_sub_queries": [],
+        "provider_failures": [],
+        "response_time": 9.4183185
+      }
+    }
+  ],
+  "httpGatewayBench": {
+    "coldStatus": 200,
+    "coldMs": 1256,
+    "coldCacheHit": false,
+    "coldTotal": 5,
+    "coldUsedTokens": 214,
+    "coldRemainingCredits": 2499,
+    "warmStatus": 200,
+    "warmMs": 2,
+    "warmCacheHit": true,
+    "warmTotal": 5,
+    "warmUsedTokens": 214,
+    "warmRemainingCredits": 2498
+  }
+}

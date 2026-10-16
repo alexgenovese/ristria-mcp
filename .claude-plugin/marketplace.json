@@ -1,0 +1,17 @@
+{
+  "name": "strata",
+  "description": "Strata — Multi-layer web search, Hindsight TEMPR token-budget packing, conflict detection, and PDF/SPA extraction for Claude Code.",
+  "owner": {
+    "name": "Alex Genovese",
+    "url": "https://github.com/alexgenovese"
+  },
+  "plugins": [
+    {
+      "name": "strata-mcp",
+      "description": "Agent search & extraction tools: Google SERP + Academic/Social APIs, Hindsight TEMPR max_tokens packing, deterministic source conflict detection, PDF/SPA extraction, and site mapping.",
+      "source": "./plugins/strata-mcp",
+      "category": "search",
+      "tags": ["search", "mcp", "tempr", "conflict-detection", "rag"]
+    }
+  ]
+}

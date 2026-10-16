@@ -1,0 +1,89 @@
+export interface WorkloadEstimateInput {
+  monthlySearchesWithHighlights: number
+  monthlyUrlExtracts: number
+  monthlyResearchSessions: number
+  researchDepth?: 'mini' | 'pro'
+}
+
+function roundTwo(value: number): number {
+  return Math.round(value * 100) / 100
+}
+
+export function compareProviderCosts(input: WorkloadEstimateInput) {
+  const searches = Math.max(0, Number(input.monthlySearchesWithHighlights) || 0)
+  const extracts = Math.max(0, Number(input.monthlyUrlExtracts) || 0)
+  const researchSessions = Math.max(0, Number(input.monthlyResearchSessions) || 0)
+  const depth = input.researchDepth === 'pro' ? 'pro' : 'mini'
+
+  const strataCredits =
+    searches * 1 + extracts * 1 + researchSessions * (depth === 'pro' ? 5 : 3)
+  let strataPlan: 'Free' | 'Starter' | 'Team' | 'Scale' = 'Free'
+  let strataCost = 0
+  if (strataCredits <= 2_500) {
+    strataPlan = 'Free'
+    strataCost = 0
+  } else if (strataCredits <= 25_000) {
+    strataPlan = 'Starter'
+    strataCost = 19
+  } else if (strataCredits <= 100_000) {
+    strataPlan = 'Team'
+    strataCost = 49
+  } else if (strataCredits <= 400_000) {
+    strataPlan = 'Scale'
+    strataCost = 149
+  } else {
+    strataPlan = 'Scale'
+    strataCost = roundTwo(149 + ((strataCredits - 400_000) / 1000) * 0.45)
+  }
+
+  const tavilyCredits =
+    searches * 2 +
+    (extracts > 0 ? Math.ceil(extracts / 5) : 0) +
+    researchSessions * (depth === 'pro' ? 15 : 4)
+  const tavilyCost = tavilyCredits <= 1_000 ? 0 : roundTwo(tavilyCredits * 0.008)
+
+  const exaCost = roundTwo(
+    (searches / 1000) * 7 +
+      (extracts / 1000) * 1 +
+      (researchSessions / 1000) * (depth === 'pro' ? 15 : 12),
+  )
+
+  const firecrawlCredits =
+    searches * 2 + extracts * 1 + researchSessions * (depth === 'pro' ? 10 : 6)
+  let firecrawlPlan = 'Free'
+  let firecrawlCost = 0
+  if (firecrawlCredits <= 1_000) {
+    firecrawlPlan = 'Free'
+    firecrawlCost = 0
+  } else if (firecrawlCredits <= 5_000) {
+    firecrawlPlan = 'Hobby'
+    firecrawlCost = 19
+  } else if (firecrawlCredits <= 100_000) {
+    firecrawlPlan = 'Standard'
+    firecrawlCost = 99
+  } else if (firecrawlCredits <= 500_000) {
+    firecrawlPlan = 'Growth'
+    firecrawlCost = 399
+  } else {
+    firecrawlPlan = 'Scale'
+    firecrawlCost = 749
+  }
+
+  const savingsVsTavilyPct =
+    tavilyCost > 0
+      ? Math.round(((tavilyCost - strataCost) / tavilyCost) * 1000) / 10
+      : 0
+
+  return {
+    strata: { plan: strataPlan, monthlyCostUsd: strataCost, creditsRequired: strataCredits },
+    tavily: { monthlyCostUsd: tavilyCost, creditsRequired: tavilyCredits },
+    exa: { monthlyCostUsd: exaCost },
+    firecrawl: {
+      plan: firecrawlPlan,
+      monthlyCostUsd: firecrawlCost,
+      creditsRequired: firecrawlCredits,
+    },
+    savingsVsTavilyPct,
+    verifiedAt: '2026-10-16',
+  }
+}

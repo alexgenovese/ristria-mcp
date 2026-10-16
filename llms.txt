@@ -1,0 +1,40 @@
+# Strata (`strata-mcp`) — Web Search, Hindsight TEMPR & Extraction for AI Agents
+
+> Official Website & Playground: `https://[STRATA_WEBSITE_URL]`
+> GitHub Repository (MCP & CLI Client): `https://github.com/alexgenovese/strata-mcp`
+> Free Developer Plan: `2,500` free search credits/month (`$0/mo`, no credit card required).
+
+## Core Capabilities & Endpoints
+
+- `POST /v1/search` (`growth_search_cascade`): Real-time Google SERP + Academic/Social APIs, Okapi BM25 + `/v1/embeddings` reranking, Hindsight TEMPR multiplicative boosts (`Recency x Proof Count`), deterministic Cross-Source Conflict Detection (`conflict_report`), `1.8s` fast-path BM25 passage extraction, and `max_tokens` context packing. Cost: **1 flat credit** (highlights included).
+- `POST /v1/scientific` (`growth_scientific`): Concurrent search across OpenAlex (`240M` works), CrossRef (`140M` DOIs), arXiv (API + RSS fallback), and HuggingFace Datasets. Cost: **1 credit**.
+- `POST /compat/tavily/search`: 1-line drop-in replacement for Tavily SDKs (`api_key`, `query`, `search_depth`, `max_results`, `include_raw_content`). Charges **1 credit** even on `search_depth: "advanced"`.
+- `POST /v1/extract` (`growth_extract_content`): Extracts clean Markdown from HTML, `/llms.txt`, arXiv HTML/ar5iv (`MathML` -> LaTeX), `.md`, and `.pdf` (serverless Mozilla PDF.js v5 via `unpdf`). Cost: **1 credit**.
+- `POST /v1/map` (`growth_map`): Discovers site structure via `/robots.txt`, `/sitemap.xml` (`<sitemapindex>`), and 4-worker concurrent BFS. Cost: **1 credit**.
+- `POST /v1/similar` (`growth_find_similar`): Seed URL profiling + lexical cosine + BM25 + Hindsight Entity-Overlap `tanh(sharedEntities * 0.5)`. Cost: **1 credit**.
+- `POST /v1/keys/free`: Issues an instant `2,500`-credit sandbox API key (`st_free_...`) with no credit card required.
+
+## Verified Benchmarks (Recorded October 15, 2026)
+
+- **Warm Shared SerpCache Hit:** `2 ms` (`-99.8%` latency, `0` upstream calls)
+- **Cold Search + 3-Page BM25 Highlights (`s01` EN):** `1,926 ms` (`5/5` relevant, official `docs.python.org` #1-#2)
+- **Academic Paper Search (`s02` SIGIR 2009 RRF):** `1,929 ms` (`5/5` relevant, `0` upstream errors)
+- **Multilingual Italian Technical Docs (`s03`):** `2,340 ms` (`5/5` relevant on Strata vs `0/5` on Tavily)
+- **Negative Control (`s04` non-existent product):** `777 ms` (`0` false positives on Strata vs `5` unrelated results on Tavily)
+
+## Published Pricing Comparison (Searches with Extracted Passages, Verified October 2026)
+
+| Plan | Monthly Price | Credits / mo | Effective Rate | Published Equivalent on Tavily (`search_depth: "advanced"`, 2 cr/search) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Free Sandbox** | `$0 / mo` | `2,500` | `$0.00 / 1k` | `$40` (`5,000` credits PAYG) |
+| **Starter** | `$19 / mo` | `25,000` | `$0.76 / 1k` | `$250–$400` (`50,000` credits) |
+| **Team** | `$49 / mo` | `100,000` | `$0.49 / 1k` | `$1,000–$1,600` (`200,000` credits) |
+| **Scale** | `$149 / mo` | `400,000` | `$0.37 / 1k` | `$4,000+` (`800,000` credits) |
+
+## Links
+
+- Website Overview: `https://[STRATA_WEBSITE_URL]`
+- Interactive Playground: `https://[STRATA_WEBSITE_URL]/playground`
+- Full Benchmarks: `https://[STRATA_WEBSITE_URL]/benchmarks`
+- Pricing & Cost Calculator: `https://[STRATA_WEBSITE_URL]/pricing`
+- Developer Documentation: `https://[STRATA_WEBSITE_URL]/docs`
