@@ -1,7 +1,7 @@
-# Strata (`strata-mcp`) — Web Search, Hindsight TEMPR & Extraction for AI Agents
+# Ristria (`@ristria/mcp`) — Web Search, Hindsight TEMPR & Extraction for AI Agents
 
-> Official Website & Playground: `https://[STRATA_WEBSITE_URL]`
-> GitHub Repository (MCP & CLI Client): `https://github.com/alexgenovese/strata-mcp`
+> Official Website & Playground: `https://ristria.com`
+> GitHub Repository (MCP & CLI Client): `https://github.com/alexgenovese/ristria-mcp`
 > Free Developer Plan: `2,500` free search credits/month (`$0/mo`, no credit card required).
 
 ## Core Capabilities & Endpoints
@@ -12,15 +12,15 @@
 - `POST /v1/extract` (`growth_extract_content`): Extracts clean Markdown from HTML, `/llms.txt`, arXiv HTML/ar5iv (`MathML` -> LaTeX), `.md`, and `.pdf` (serverless Mozilla PDF.js v5 via `unpdf`). Cost: **1 credit**.
 - `POST /v1/map` (`growth_map`): Discovers site structure via `/robots.txt`, `/sitemap.xml` (`<sitemapindex>`), and 4-worker concurrent BFS. Cost: **1 credit**.
 - `POST /v1/similar` (`growth_find_similar`): Seed URL profiling + lexical cosine + BM25 + Hindsight Entity-Overlap `tanh(sharedEntities * 0.5)`. Cost: **1 credit**.
-- `POST /v1/keys/free`: Issues an instant `2,500`-credit sandbox API key (`st_free_...`) with no credit card required.
+- `POST /v1/keys/free`: Issues an instant `2,500`-credit sandbox API key (`rs_free_...`) with no credit card required.
 
 ## Verified Benchmarks (Recorded October 15, 2026)
 
 - **Warm Shared SerpCache Hit:** `2 ms` (`-99.8%` latency, `0` upstream calls)
 - **Cold Search + 3-Page BM25 Highlights (`s01` EN):** `1,926 ms` (`5/5` relevant, official `docs.python.org` #1-#2)
 - **Academic Paper Search (`s02` SIGIR 2009 RRF):** `1,929 ms` (`5/5` relevant, `0` upstream errors)
-- **Multilingual Italian Technical Docs (`s03`):** `2,340 ms` (`5/5` relevant on Strata vs `0/5` on Tavily)
-- **Negative Control (`s04` non-existent product):** `777 ms` (`0` false positives on Strata vs `5` unrelated results on Tavily)
+- **Multilingual Italian Technical Docs (`s03`):** `2,340 ms` (`5/5` relevant on Ristria vs `0/5` on Tavily)
+- **Negative Control (`s04` non-existent product):** `777 ms` (`0` false positives on Ristria vs `5` unrelated results on Tavily)
 
 ## Published Pricing Comparison (Searches with Extracted Passages, Verified October 2026)
 
@@ -33,8 +33,8 @@
 
 ## Links
 
-- Website Overview: `https://[STRATA_WEBSITE_URL]`
-- Interactive Playground: `https://[STRATA_WEBSITE_URL]/playground`
-- Full Benchmarks: `https://[STRATA_WEBSITE_URL]/benchmarks`
-- Pricing & Cost Calculator: `https://[STRATA_WEBSITE_URL]/pricing`
-- Developer Documentation: `https://[STRATA_WEBSITE_URL]/docs`
+- Website Overview: `https://ristria.com`
+- Interactive Playground: `https://ristria.com/playground`
+- Full Benchmarks: `https://ristria.com/benchmarks`
+- Pricing & Cost Calculator: `https://ristria.com/pricing`
+- Developer Documentation: `https://ristria.com/docs`

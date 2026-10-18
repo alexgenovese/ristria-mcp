@@ -4,16 +4,17 @@ export interface CloudClientOptions {
   timeoutMs?: number
 }
 
-export async function callStrataCloud(
+export async function callRistriaCloud(
   route: string,
   payload: Record<string, unknown>,
   options: CloudClientOptions = {},
 ): Promise<{ ok: boolean; status: number; data: unknown }> {
-  const apiKey = (options.apiKey ?? process.env.STRATA_API_KEY ?? '').trim()
+  const apiKey = (options.apiKey ?? (process.env.RISTRIA_API_KEY || process.env.STRATA_API_KEY || '')).trim()
   const apiUrl = (
     options.apiUrl ??
-    process.env.STRATA_API_URL ??
-    'https://api.strata.sh'
+    (process.env.RISTRIA_API_URL ||
+      process.env.STRATA_API_URL ||
+      'https://api.ristria.com')
   )
     .trim()
     .replace(/\/$/, '')
@@ -23,8 +24,8 @@ export async function callStrataCloud(
       ok: false,
       status: 401,
       data: {
-        error: 'MISSING_STRATA_API_KEY',
-        message: 'Set STRATA_API_KEY in your environment (mint a free 2,500-credit key via POST /v1/keys/free).',
+        error: 'MISSING_RISTRIA_API_KEY',
+        message: 'Set RISTRIA_API_KEY in your environment (get a free 2,500-credit key at https://ristria.com or via POST /v1/keys/free).',
       },
     }
   }

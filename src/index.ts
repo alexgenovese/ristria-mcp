@@ -3,10 +3,10 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod'
-import { callStrataCloud } from './cloud-client.js'
+import { callRistriaCloud } from './cloud-client.js'
 
 const server = new McpServer({
-  name: 'strata-mcp',
+  name: 'ristria',
   version: '1.5.0',
 })
 
@@ -29,9 +29,9 @@ function wrapCloudResult(uri: string, res: { ok: boolean; data: unknown }) {
 server.registerTool(
   'growth_search_cascade',
   {
-    title: 'Strata Web Search with Hindsight TEMPR & Conflict Detection',
+    title: 'Ristria Web Search with Hindsight TEMPR & Conflict Detection',
     description:
-      'Search the web via Strata Cloud with Okapi BM25, Hindsight TEMPR max_tokens packing, and deterministic cross-source conflict detection.',
+      'Search the web via Ristria Cloud with Okapi BM25, Hindsight TEMPR max_tokens packing, and deterministic cross-source conflict detection.',
     inputSchema: z.object({
       query: z.string().min(2).max(200),
       limit: z.number().int().min(1).max(20).default(10),
@@ -50,7 +50,7 @@ server.registerTool(
     }),
   },
   async params => {
-    const res = await callStrataCloud('/v1/search', params)
+    const res = await callRistriaCloud('/v1/search', params)
     return wrapCloudResult('result://growth_search_cascade', res)
   },
 )
@@ -59,7 +59,7 @@ server.registerTool(
   'growth_extract_content',
   {
     title: 'Extract Clean Markdown from HTML, /llms.txt, arXiv HTML, or PDF',
-    description: 'Extract readable text/markdown from a URL via Strata Cloud.',
+    description: 'Extract readable text/markdown from a URL via Ristria Cloud.',
     inputSchema: z.object({
       url: z.string().url(),
       bypass_cache: z.boolean().default(false),
@@ -67,7 +67,7 @@ server.registerTool(
     }),
   },
   async params => {
-    const res = await callStrataCloud('/v1/extract', params)
+    const res = await callRistriaCloud('/v1/extract', params)
     return wrapCloudResult('result://growth_extract_content', res)
   },
 )
@@ -76,7 +76,7 @@ server.registerTool(
   'growth_map',
   {
     title: 'Map Website URL Structure (<sitemapindex> + Concurrent BFS)',
-    description: 'Discover URLs on a website via Strata Cloud.',
+    description: 'Discover URLs on a website via Ristria Cloud.',
     inputSchema: z.object({
       url: z.string().url(),
       max_depth: z.number().int().min(1).max(5).default(2),
@@ -86,7 +86,7 @@ server.registerTool(
     }),
   },
   async params => {
-    const res = await callStrataCloud('/v1/map', params)
+    const res = await callRistriaCloud('/v1/map', params)
     return wrapCloudResult('result://growth_map', res)
   },
 )
@@ -95,7 +95,7 @@ server.registerTool(
   'growth_find_similar',
   {
     title: 'Find Semantically & Structurally Similar Pages',
-    description: 'Find pages similar to a seed URL via Strata Cloud.',
+    description: 'Find pages similar to a seed URL via Ristria Cloud.',
     inputSchema: z.object({
       url: z.string().url(),
       limit: z.number().int().min(1).max(20).default(10),
@@ -103,7 +103,7 @@ server.registerTool(
     }),
   },
   async params => {
-    const res = await callStrataCloud('/v1/similar', params)
+    const res = await callRistriaCloud('/v1/similar', params)
     return wrapCloudResult('result://growth_find_similar', res)
   },
 )
@@ -112,7 +112,7 @@ server.registerTool(
   'growth_scientific',
   {
     title: 'Search Academic Papers & AI Datasets (OpenAlex, CrossRef, arXiv, HuggingFace)',
-    description: 'Search academic papers and datasets via Strata Cloud.',
+    description: 'Search academic papers and datasets via Ristria Cloud.',
     inputSchema: z.object({
       query: z.string().min(2).max(300),
       mode: z.enum(['papers', 'datasets']).default('papers'),
@@ -121,7 +121,7 @@ server.registerTool(
     }),
   },
   async params => {
-    const res = await callStrataCloud('/v1/scientific', params)
+    const res = await callRistriaCloud('/v1/scientific', params)
     return wrapCloudResult('result://growth_scientific', res)
   },
 )

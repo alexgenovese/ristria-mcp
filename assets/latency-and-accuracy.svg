@@ -22,17 +22,17 @@
   <line x1="36" y1="82" x2="432" y2="82" stroke="#dce2ea" />
 
   <!-- Warm SerpCache -->
-  <text x="36" y="112" class="mono-bold" fill="#0b7a6b">Strata Warm SerpCache Hit (L0)</text>
+  <text x="36" y="112" class="mono-bold" fill="#0b7a6b">Ristria Warm SerpCache Hit (L0)</text>
   <rect x="36" y="120" width="8" height="24" class="teal" rx="2" />
   <text x="54" y="137" class="mono-bold" fill="#0b7a6b">2 ms (-99.8% latency, 0 upstream calls)</text>
 
-  <!-- Strata Cold + Token Budget -->
-  <text x="36" y="176" class="mono-bold">Strata Cold + TEMPR Token Pack (s06)</text>
+  <!-- Ristria Cold + Token Budget -->
+  <text x="36" y="176" class="mono-bold">Ristria Cold + TEMPR Token Pack (s06)</text>
   <rect x="36" y="184" width="160" height="24" class="teal" rx="2" />
   <text x="206" y="201" class="mono-bold">1,078 ms (docs.python.org #1)</text>
 
-  <!-- Strata Cold s01 -->
-  <text x="36" y="240" class="mono-bold">Strata Cold + 3-Page Highlights (s01)</text>
+  <!-- Ristria Cold s01 -->
+  <text x="36" y="240" class="mono-bold">Ristria Cold + 3-Page Highlights (s01)</text>
   <rect x="36" y="248" width="248" height="24" class="teal" rx="2" />
   <text x="294" y="265" class="mono-bold">1,926 ms (5/5 P@5)</text>
 
@@ -47,8 +47,8 @@
   <text x="488" y="68" class="mono">Measured on Italian Docs (s03) &amp; Negative Control (s04)</text>
   <line x1="488" y1="82" x2="884" y2="82" stroke="#dce2ea" />
 
-  <!-- s03 Strata -->
-  <text x="488" y="112" class="mono-bold" fill="#0b7a6b">s03 Italian Technical Docs — Strata v1.5</text>
+  <!-- s03 Ristria -->
+  <text x="488" y="112" class="mono-bold" fill="#0b7a6b">s03 Italian Technical Docs — Ristria v1.5</text>
   <rect x="488" y="120" width="280" height="24" class="emerald" rx="2" />
   <text x="778" y="137" class="mono-bold" fill="#15803d">5 / 5 (100%)</text>
   <text x="488" y="160" class="mono">#1 developers.google.com/search/docs/.../robots/intro?hl=it</text>
@@ -63,6 +63,6 @@
 
   <!-- s04 Negative Control -->
   <text x="488" y="292" class="mono-bold">s04 Negative Control ("Velrion QZ-9274" invented)</text>
-  <text x="488" y="318" class="mono-bold" fill="#15803d">✓ Strata: 0 False Positives (777 ms, status: empty)</text>
+  <text x="488" y="318" class="mono-bold" fill="#15803d">✓ Ristria: 0 False Positives (777 ms, status: empty)</text>
   <text x="488" y="342" class="mono-bold" fill="#dc2626">✗ Tavily: 5 False Positives (unrelated projector manuals)</text>
 </svg>

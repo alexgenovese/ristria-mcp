@@ -1,14 +1,14 @@
 {
-  "name": "strata-marketplace",
+  "name": "ristria-marketplace",
   "interface": {
-    "displayName": "Strata Search & Extraction MCP"
+    "displayName": "Ristria Search & Extraction MCP"
   },
   "plugins": [
     {
-      "name": "strata-mcp",
+      "name": "ristria-mcp",
       "source": {
         "source": "local",
-        "path": "./plugins/strata-mcp"
+        "path": "./plugins/ristria-mcp"
       },
       "policy": {
         "installation": "AVAILABLE",

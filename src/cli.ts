@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 
+import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { callStrataCloud } from './cloud-client.js'
+import { callRistriaCloud } from './cloud-client.js'
 import { compareProviderCosts } from './cost-calculator.js'
 
 function parseArgs(argv: string[]): {
@@ -37,13 +38,13 @@ function parseArgs(argv: string[]): {
   return { command, positional, flags }
 }
 
-export async function runStrataCli(
+export async function runRistriaCli(
   argv: string[],
   env: Record<string, string | undefined> = process.env,
 ): Promise<{ exitCode: number; data: unknown }> {
   const { command, positional, flags } = parseArgs(argv)
-  const apiKey = env.STRATA_API_KEY
-  const apiUrl = env.STRATA_API_URL || 'https://api.strata.sh'
+  const apiKey = env.RISTRIA_API_KEY || env.STRATA_API_KEY
+  const apiUrl = env.RISTRIA_API_URL || env.STRATA_API_URL || 'https://api.ristria.com'
 
   if (command === 'cost') {
     const data = compareProviderCosts({
@@ -93,19 +94,28 @@ export async function runStrataCli(
           max_chars: Number(flags['max-chars']) || undefined,
         }
 
-  const res = await callStrataCloud(route, payload, { apiKey, apiUrl })
+  const res = await callRistriaCloud(route, payload, { apiKey, apiUrl })
   return {
     exitCode: res.ok ? 0 : 1,
     data: res.data,
   }
 }
 
+// Resolve symlinks so the guard also matches when invoked through an npm bin link (e.g. `npx -p @ristria/mcp ristria`).
+function resolveEntry(entry: string): string {
+  try {
+    return fs.realpathSync(entry)
+  } catch {
+    return path.resolve(entry)
+  }
+}
+
 const isMainModule =
   Boolean(process.argv[1]) &&
-  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
+  import.meta.url === pathToFileURL(resolveEntry(process.argv[1])).href
 
 if (isMainModule) {
-  runStrataCli(process.argv.slice(2)).then(res => {
+  runRistriaCli(process.argv.slice(2)).then(res => {
     const out = JSON.stringify(res.data, null, 2)
     if (res.exitCode === 0) {
       process.stdout.write(`${out}\n`)
