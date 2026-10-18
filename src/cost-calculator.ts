@@ -84,6 +84,6 @@ export function compareProviderCosts(input: WorkloadEstimateInput) {
       creditsRequired: firecrawlCredits,
     },
     savingsVsTavilyPct,
-    verifiedAt: '2026-10-16',
+    verifiedAt: '2026-10-14',
   }
 }
