@@ -29,9 +29,9 @@ function wrapCloudResult(uri: string, res: { ok: boolean; data: unknown }) {
 server.registerTool(
   'growth_search_cascade',
   {
-    title: 'Ristria Web Search with Hindsight TEMPR & Conflict Detection',
+    title: 'Ristria Web Search with Hybrid Ranking & Conflict Detection',
     description:
-      'Search the web via Ristria Cloud with Okapi BM25, Hindsight TEMPR max_tokens packing, and deterministic cross-source conflict detection.',
+      'Search the web via Ristria Cloud with multi-provider web and news search, Okapi BM25 and hybrid ranking (recency, proof-count and entity-overlap boosts), max_tokens packing, and deterministic cross-source conflict detection.',
     inputSchema: z.object({
       query: z.string().min(2).max(200),
       limit: z.number().int().min(1).max(20).default(10),
@@ -58,7 +58,7 @@ server.registerTool(
 server.registerTool(
   'growth_extract_content',
   {
-    title: 'Extract Clean Markdown from HTML, /llms.txt, arXiv HTML, or PDF',
+    title: 'Extract Clean Markdown from HTML, /llms.txt, Scholarly HTML, or PDF',
     description: 'Extract readable text/markdown from a URL via Ristria Cloud.',
     inputSchema: z.object({
       url: z.string().url(),
@@ -111,7 +111,7 @@ server.registerTool(
 server.registerTool(
   'growth_scientific',
   {
-    title: 'Search Academic Papers & AI Datasets (OpenAlex, CrossRef, arXiv, HuggingFace)',
+    title: 'Search Academic Papers & AI Datasets (Open Scholarly Indexes & Public Dataset Hubs)',
     description: 'Search academic papers and datasets via Ristria Cloud.',
     inputSchema: z.object({
       query: z.string().min(2).max(300),

@@ -23,7 +23,7 @@ async function startMockCloud(t) {
   return { baseUrl: `http://127.0.0.1:${mockCloud.address().port}`, seenAuth }
 }
 
-test('Ristria thin client computes Grade-A verified cost comparison and proxies CLI commands to Ristria Cloud', async t => {
+test('Ristria thin client computes the list-price cost comparison and proxies CLI commands to Ristria Cloud', async t => {
   const costRes = await runRistriaCli(['cost', '--searches', '100000'], {})
   assert.equal(costRes.exitCode, 0)
   assert.equal(costRes.data.ristria.plan, 'Team')

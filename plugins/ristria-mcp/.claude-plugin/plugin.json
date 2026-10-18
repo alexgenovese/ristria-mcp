@@ -1,7 +1,7 @@
 {
   "name": "ristria-mcp",
   "version": "1.5.0",
-  "description": "Ristria MCP Server: Google SERP + DDGS search, Hindsight TEMPR ranking, deterministic conflict detection, and PDF/SPA extraction",
+  "description": "Ristria MCP Server: multi-provider web and news search, hybrid ranking, deterministic conflict detection, serverless PDF extraction, and headless rendering for JS SPAs",
   "mcpServers": {
     "ristria": {
       "command": "npx",

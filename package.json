@@ -1,7 +1,7 @@
 {
   "name": "@ristria/mcp",
   "version": "1.5.0",
-  "description": "Ristria Client: MCP Server & Zero-Token CLI for AI agents (Web search, Hindsight TEMPR token packing, Conflict Detection & PDF/SPA extraction)",
+  "description": "Ristria Client: MCP Server & Zero-Token CLI for AI agents (multi-provider web search, hybrid ranking with token-budget packing, conflict detection, PDF & SPA extraction)",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -16,6 +16,7 @@
   },
   "files": [
     "dist",
+    "assets",
     "README.md",
     "LICENSE",
     "SKILL.md",

@@ -1,6 +1,6 @@
 ---
 name: ristria-search
-description: Use Ristria for fast web search, Hindsight TEMPR token-budget packing (max_tokens), cross-source conflict detection, academic/dataset search, PDF/Markdown extraction, site mapping, and similarity discovery via MCP, CLI, or REST.
+description: Use Ristria for fast multi-provider web and news search, hybrid ranking with token-budget packing (max_tokens), cross-source conflict detection, academic/dataset search, PDF/Markdown extraction, site mapping, and similarity discovery via MCP, CLI, or REST.
 ---
 
 # Ristria Agent Onboarding Skill
@@ -29,13 +29,13 @@ Avoid loading MCP tool schemas into every turn by calling the `ristria` CLI dire
 export RISTRIA_API_KEY="rs_free_..."
 export RISTRIA_API_URL="https://api.ristria.com"
 
-# Search the web and pack top BM25/TEMPR passages into 600 tokens (1 credit)
+# Search the web and pack the top-ranked BM25 passages into 600 tokens (1 credit)
 npx -y -p @ristria/mcp ristria search "Python asyncio TaskGroup exception handling" --limit 5 --max-tokens 600
 
-# Search peer-reviewed academic papers & HuggingFace datasets (1 credit)
+# Search peer-reviewed academic papers & public datasets (1 credit)
 npx -y -p @ristria/mcp ristria scientific "Reciprocal Rank Fusion" --mode papers --limit 5
 
-# Extract clean Markdown from HTML, /llms.txt, arXiv HTML, or PDF files (1 credit)
+# Extract clean Markdown from HTML, /llms.txt, scholarly HTML, or PDF files (1 credit)
 npx -y -p @ristria/mcp ristria extract "https://docs.python.org/3/library/asyncio-task.html"
 
 # Map a documentation site (<sitemapindex> + 4-worker BFS) (1 credit)
@@ -61,17 +61,13 @@ Add to `~/.config/opencode/opencode.jsonc`, `.cursor/mcp.json`, or `claude_deskt
 }
 ```
 
-### Option C: 1-Line Drop-In Replacement for Tavily (`POST /compat/tavily/search`)
+### Option C: REST API (`POST /v1/search`)
 
-Replace `https://api.tavily.com/search` with `https://api.ristria.com/compat/tavily/search` (charges **1 flat credit** even when `search_depth: "advanced"` is requested):
+Call the REST API directly from any HTTP client, backend, or agent framework:
 
 ```bash
-curl -s -X POST https://api.ristria.com/compat/tavily/search \
+curl -s -X POST https://api.ristria.com/v1/search \
+  -H "Authorization: Bearer rs_free_..." \
   -H "Content-Type: application/json" \
-  -d '{
-    "api_key": "rs_free_...",
-    "query": "Google Search Central robots.txt documentazione italiano",
-    "search_depth": "advanced",
-    "max_results": 5
-  }'
+  -d '{"query": "...", "include_highlights": true, "max_tokens": 600}'
 ```
