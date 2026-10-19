@@ -44,7 +44,7 @@ npx -y -p @ristria/mcp ristria map "https://modelcontextprotocol.io" --limit 20
 
 ### Option B: MCP Server (`stdio`)
 
-Add to `~/.config/opencode/opencode.jsonc`, `.cursor/mcp.json`, or `claude_desktop_config.json`:
+Add to `.cursor/mcp.json` or `claude_desktop_config.json` (for OpenCode, see the next block):
 
 ```json
 {
@@ -53,6 +53,25 @@ Add to `~/.config/opencode/opencode.jsonc`, `.cursor/mcp.json`, or `claude_deskt
       "command": "npx",
       "args": ["-y", "@ristria/mcp"],
       "env": {
+        "RISTRIA_API_KEY": "rs_live_...",
+        "RISTRIA_API_URL": "https://api.ristria.com"
+      }
+    }
+  }
+}
+```
+
+OpenCode uses its own format: each server sits directly under `mcp` in `~/.config/opencode/opencode.json`, with `command` as an array:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "ristria": {
+      "type": "local",
+      "command": ["npx", "-y", "@ristria/mcp"],
+      "enabled": true,
+      "environment": {
         "RISTRIA_API_KEY": "rs_live_...",
         "RISTRIA_API_URL": "https://api.ristria.com"
       }

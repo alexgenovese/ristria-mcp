@@ -75,20 +75,22 @@ url = "https://api.ristria.com/mcp"
 bearer_token_env_var = "RISTRIA_API_KEY"
 ```
 
-**OpenCode** (`~/.config/opencode/opencode.jsonc`):
-```jsonc
+**OpenCode** (`~/.config/opencode/opencode.json`):
+```json
 {
+  "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "servers": {
-      "ristria": {
-        "type": "remote",
-        "url": "https://api.ristria.com/mcp",
-        "headers": { "Authorization": "Bearer rs_live_YOUR_API_KEY" }
-      }
+    "ristria": {
+      "type": "remote",
+      "url": "https://api.ristria.com/mcp",
+      "enabled": true,
+      "headers": { "Authorization": "Bearer rs_live_YOUR_API_KEY" }
     }
   }
 }
 ```
+
+**n8n** (MCP Client Tool node): Server Transport *HTTP Streamable*, Endpoint `https://api.ristria.com/mcp`, Authentication *Bearer Auth* with your API key as the token.
 
 **Windsurf** (`~/.codeium/windsurf/mcp_config.json`):
 ```json
@@ -152,22 +154,21 @@ env = { RISTRIA_API_KEY = "rs_live_YOUR_API_KEY", RISTRIA_API_URL = "https://api
 
 ---
 
-### 1.3 OpenCode (`~/.config/opencode/opencode.jsonc`)
+### 1.3 OpenCode (`~/.config/opencode/opencode.json`)
 
-Add `"ristria"` under `mcp.servers` in `~/.config/opencode/opencode.jsonc`:
+OpenCode lists each server directly under `mcp` (not `mcpServers`), with `command` as an array. Add `"ristria"` to `~/.config/opencode/opencode.json`, or to `opencode.json` in the project root:
 
-```jsonc
+```json
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "servers": {
-      "ristria": {
-        "type": "local",
-        "command": ["npx", "-y", "@ristria/mcp"],
-        "environment": {
-          "RISTRIA_API_KEY": "rs_live_YOUR_API_KEY",
-          "RISTRIA_API_URL": "https://api.ristria.com"
-        }
+    "ristria": {
+      "type": "local",
+      "command": ["npx", "-y", "@ristria/mcp"],
+      "enabled": true,
+      "environment": {
+        "RISTRIA_API_KEY": "rs_live_YOUR_API_KEY",
+        "RISTRIA_API_URL": "https://api.ristria.com"
       }
     }
   }

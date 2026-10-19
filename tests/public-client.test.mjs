@@ -81,3 +81,18 @@ test('callRistriaCloud (MCP server path) falls back to STRATA_* from process.env
   assert.equal(res.ok, true)
   assert.deepEqual(seenAuth, ['Bearer legacy_env_key'])
 })
+
+test('ristria help lists the commands and the environment variables', async () => {
+  for (const argv of [[], ['help'], ['--help'], ['-h']]) {
+    const res = await runRistriaCli(argv, {})
+    assert.equal(res.exitCode, 0)
+    for (const command of ['search', 'scientific', 'extract', 'map', 'similar', 'cost']) {
+      assert.match(res.text, new RegExp(`\\n  ${command} `))
+    }
+    assert.match(res.text, /RISTRIA_API_KEY/)
+    assert.match(res.text, /RISTRIA_API_URL/)
+  }
+  const unknown = await runRistriaCli(['serch', 'x'], {})
+  assert.equal(unknown.exitCode, 1)
+  assert.match(unknown.data.hint, /ristria help/)
+})
