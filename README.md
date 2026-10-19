@@ -77,7 +77,7 @@ env = { RISTRIA_API_KEY = "rs_free_YOUR_API_KEY", RISTRIA_API_URL = "https://api
 
 ### 1.3 OpenCode (`~/.config/opencode/opencode.json`)
 
-OpenCode lists each server directly under `mcp` (not `mcpServers`), with `command` as an array. Add `"ristria"` to `~/.config/opencode/opencode.json`, or to `opencode.json` in the project root:
+OpenCode doesn't use the `mcpServers` format: `command` is an array and the variables go in `environment`. Add `"ristria"` to `~/.config/opencode/opencode.json` (or `.jsonc`), or to `opencode.json` in the project root. This shape works on every OpenCode version; OpenCode 2 also accepts its newer form, `mcp.servers.ristria` with `"disabled": false`. Run `opencode mcp list` to check that `ristria` shows as connected.
 
 ```json
 {
