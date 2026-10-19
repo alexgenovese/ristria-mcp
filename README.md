@@ -8,7 +8,7 @@
 [![Free Tier](https://img.shields.io/badge/Free_Plan-2%2C500_Credits%2Fmo-d94e1f)](https://ristria.com/pricing)
 
 - **Official Website & Interactive Workbench:** [`https://ristria.com`](https://ristria.com)
-- **Get a Free API Key (2,500 credits/month):** [`https://ristria.com/pricing`](https://ristria.com/pricing)
+- **Sign Up & Get a Free API Key (2,500 credits/month):** [`https://ristria.com/signup`](https://ristria.com/signup), then manage your keys at [`https://ristria.com/dashboard/api-keys`](https://ristria.com/dashboard/api-keys)
 - **Hosted MCP Endpoint (no install):** `https://api.ristria.com/mcp` — see [1.0](#10-hosted-mcp-server-no-install)
 - **Live Playground:** [`https://ristria.com/playground`](https://ristria.com/playground)
 - **Reproducible Benchmarks:** [`https://ristria.com/benchmarks`](https://ristria.com/benchmarks)
@@ -43,9 +43,14 @@ Once you have minted your `rs_free_...` key (above or at [`https://ristria.com`]
 
 ### 1.0 Hosted MCP Server (no install)
 
-Ristria runs the MCP server for you at **`https://api.ristria.com/mcp`** (Streamable HTTP). You don't need Node.js or the `@ristria/mcp` package: point your client at the URL and authenticate with your API key.
+Ristria runs the MCP server for you at **`https://api.ristria.com/mcp`** (Streamable HTTP). You don't need Node.js or the `@ristria/mcp` package: point your client at the URL and authenticate with an API key from your Ristria account.
 
-**1. Get an API key.** Create a free key with 2,500 credits per month, no credit card, at [`https://ristria.com/pricing`](https://ristria.com/pricing) ("Get free API key"), or from the terminal with `POST https://api.ristria.com/v1/keys/free` (see above). Paid plans and credit top-ups are on the same page.
+**1. Create an account and an API key.**
+1. Sign up at [`https://ristria.com/signup`](https://ristria.com/signup) and verify your email. The Free plan includes 2,500 credits per month, no credit card.
+2. Open [`https://ristria.com/dashboard/api-keys`](https://ristria.com/dashboard/api-keys) and create a key. It is shown only once: copy it right away. The dashboard also shows the configuration snippets below with your key already filled in.
+3. Upgrade your plan or buy credit packs at [`https://ristria.com/dashboard/billing`](https://ristria.com/dashboard/billing).
+
+The hosted endpoint accepts only keys created in the dashboard of a registered account. Anonymous keys from `POST /v1/keys/free` are rejected with `403 ACCOUNT_REQUIRED`. You can revoke or rotate a key from the dashboard at any time; a revoked key stops working within 30 seconds.
 
 **2. Connect your client.** Send the key as `Authorization: Bearer <key>`. Clients that can't set headers can put the key in the URL instead: `https://api.ristria.com/mcp/<YOUR_API_KEY>`. Treat that URL like a password: don't commit it or share it.
 
@@ -102,6 +107,17 @@ bearer_token_env_var = "RISTRIA_API_KEY"
 **3. Check it works.** Run `/mcp` in Claude Code or Codex, or open the MCP panel of your client: the `ristria` server should list its tools.
 
 **Tools and credits.** The hosted server exposes `growth_search_cascade`, `growth_search_social`, `growth_find_similar`, `growth_map`, `growth_crawl`, `growth_research`, `growth_extract_content`, `growth_extract_batch` and `growth_analyze_content_gap`. Each tool call costs the same credits as the matching REST endpoint, and failed calls are free. Every result includes a `usage` object with the credits charged and your remaining balance. Pricing: [`https://ristria.com/pricing`](https://ristria.com/pricing). Docs: [`https://ristria.com/docs`](https://ristria.com/docs).
+
+**Rate limits.** Each key is limited by its account's plan:
+
+| Plan | Requests per second | Requests in parallel |
+| :--- | :--- | :--- |
+| Free | 2 | 2 |
+| Starter | 15 | 5 |
+| Team | 50 | 10 |
+| Scale | 100 | 20 |
+
+Requests above the limit get `429` with a `Retry-After` header and are not charged. Repeated attempts with invalid keys from the same IP are blocked for 15 minutes.
 
 Prefer a local process, or need the zero-token CLI? Use the `npx -y @ristria/mcp` configurations below: they call the same cloud API.
 
