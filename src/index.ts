@@ -31,7 +31,7 @@ server.registerTool(
   {
     title: 'Ristria Web Search with Hybrid Ranking & Conflict Detection',
     description:
-      'Search the web via Ristria Cloud with multi-provider web and news search, Okapi BM25 and hybrid ranking (recency, proof-count and entity-overlap boosts), max_tokens packing, and deterministic cross-source conflict detection.',
+      'Search the web via Ristria Cloud with multi-provider web and news search, Okapi BM25 and hybrid ranking (recency, proof-count and entity-overlap boosts), max_tokens packing, and deterministic cross-source conflict detection. Returns Google People Also Ask questions and related searches at no extra cost; places, shopping, news, images and videos verticals are optional add-ons.',
     inputSchema: z.object({
       query: z.string().min(2).max(200),
       limit: z.number().int().min(1).max(20).default(10),
@@ -40,6 +40,14 @@ server.registerTool(
         .optional(),
       language: z.string().default('en'),
       country: z.string().optional(),
+      location: z.string().min(2).max(120).optional().describe('City or region for local results, e.g. "Milan, Lombardy, Italy"'),
+      pages: z.number().int().min(1).max(3).default(1).describe('Google pages of 10 results to fetch; +1 credit per page after the first'),
+      include_serp_features: z.boolean().default(true).describe('Return People Also Ask questions and related searches (free)'),
+      include_verticals: z
+        .array(z.enum(['places', 'shopping', 'news', 'images', 'videos']))
+        .max(5)
+        .optional()
+        .describe('Extra Google verticals: +1 credit each, +2 for shopping'),
       time_range: z.enum(['day', 'week', 'month', 'year']).optional(),
       include_domains: z.array(z.string()).optional(),
       include_domains_mode: z.enum(['restrict', 'prefer']).default('restrict'),
