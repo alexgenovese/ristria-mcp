@@ -8,6 +8,8 @@
 [![Free Tier](https://img.shields.io/badge/Free_Plan-2%2C500_Credits%2Fmo-d94e1f)](https://ristria.com/pricing)
 
 - **Official Website & Interactive Workbench:** [`https://ristria.com`](https://ristria.com)
+- **Get a Free API Key (2,500 credits/month):** [`https://ristria.com/pricing`](https://ristria.com/pricing)
+- **Hosted MCP Endpoint (no install):** `https://api.ristria.com/mcp` — see [1.0](#10-hosted-mcp-server-no-install)
 - **Live Playground:** [`https://ristria.com/playground`](https://ristria.com/playground)
 - **Reproducible Benchmarks:** [`https://ristria.com/benchmarks`](https://ristria.com/benchmarks)
 - **Pricing & Cost Calculator:** [`https://ristria.com/pricing`](https://ristria.com/pricing)
@@ -38,6 +40,70 @@ curl -s -X POST https://api.ristria.com/v1/keys/free \
 ## 1. How to Connect Ristria to Every Supported AI Agent
 
 Once you have minted your `rs_free_...` key (above or at [`https://ristria.com`](https://ristria.com)), connect your preferred agent using the configuration below.
+
+### 1.0 Hosted MCP Server (no install)
+
+Ristria runs the MCP server for you at **`https://api.ristria.com/mcp`** (Streamable HTTP). You don't need Node.js or the `@ristria/mcp` package: point your client at the URL and authenticate with your API key.
+
+**1. Get an API key.** Create a free key with 2,500 credits per month, no credit card, at [`https://ristria.com/pricing`](https://ristria.com/pricing) ("Get free API key"), or from the terminal with `POST https://api.ristria.com/v1/keys/free` (see above). Paid plans and credit top-ups are on the same page.
+
+**2. Connect your client.** Send the key as `Authorization: Bearer <key>`. Clients that can't set headers can put the key in the URL instead: `https://api.ristria.com/mcp/<YOUR_API_KEY>`. Treat that URL like a password: don't commit it or share it.
+
+**Claude Code:**
+```bash
+claude mcp add --transport http --header "Authorization: Bearer rs_free_YOUR_API_KEY" ristria https://api.ristria.com/mcp
+```
+
+**Claude (web and desktop):** Settings → Connectors → *Add custom connector*, URL `https://api.ristria.com/mcp/rs_free_YOUR_API_KEY`.
+
+**Cursor** (`~/.cursor/mcp.json`):
+```json
+{
+  "mcpServers": {
+    "ristria": {
+      "url": "https://api.ristria.com/mcp",
+      "headers": { "Authorization": "Bearer rs_free_YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+**OpenAI Codex CLI** (`~/.codex/config.toml`, with `RISTRIA_API_KEY` exported in your shell):
+```toml
+[mcp_servers.ristria]
+url = "https://api.ristria.com/mcp"
+bearer_token_env_var = "RISTRIA_API_KEY"
+```
+
+**OpenCode** (`~/.config/opencode/opencode.jsonc`):
+```jsonc
+{
+  "mcp": {
+    "servers": {
+      "ristria": {
+        "type": "remote",
+        "url": "https://api.ristria.com/mcp",
+        "headers": { "Authorization": "Bearer rs_free_YOUR_API_KEY" }
+      }
+    }
+  }
+}
+```
+
+**Windsurf** (`~/.codeium/windsurf/mcp_config.json`):
+```json
+{
+  "mcpServers": {
+    "ristria": { "serverUrl": "https://api.ristria.com/mcp/rs_free_YOUR_API_KEY" }
+  }
+}
+```
+
+**3. Check it works.** Run `/mcp` in Claude Code or Codex, or open the MCP panel of your client: the `ristria` server should list its tools.
+
+**Tools and credits.** The hosted server exposes `growth_search_cascade`, `growth_search_social`, `growth_find_similar`, `growth_map`, `growth_crawl`, `growth_research`, `growth_extract_content`, `growth_extract_batch` and `growth_analyze_content_gap`. Each tool call costs the same credits as the matching REST endpoint, and failed calls are free. Every result includes a `usage` object with the credits charged and your remaining balance. Pricing: [`https://ristria.com/pricing`](https://ristria.com/pricing). Docs: [`https://ristria.com/docs`](https://ristria.com/docs).
+
+Prefer a local process, or need the zero-token CLI? Use the `npx -y @ristria/mcp` configurations below: they call the same cloud API.
 
 ### 1.1 Claude Code (Anthropic CLI)
 
