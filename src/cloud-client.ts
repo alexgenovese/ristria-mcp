@@ -19,13 +19,13 @@ export async function callRistriaCloud(
     .trim()
     .replace(/\/$/, '')
 
-  if (!apiKey && !route.startsWith('/v1/cost-estimate') && !route.startsWith('/v1/keys/free')) {
+  if (!apiKey && !route.startsWith('/v1/cost-estimate')) {
     return {
       ok: false,
       status: 401,
       data: {
         error: 'MISSING_RISTRIA_API_KEY',
-        message: 'Set RISTRIA_API_KEY in your environment (get a free 2,500-credit key at https://ristria.com or via POST /v1/keys/free).',
+        message: 'Set RISTRIA_API_KEY in your environment. Sign up at https://ristria.com/sign-up and create a key at https://ristria.com/dashboard/api-keys (Free plan: 2,500 credits/month).',
       },
     }
   }

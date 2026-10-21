@@ -8,6 +8,8 @@
 [![Free Tier](https://img.shields.io/badge/Free_Plan-2%2C500_Credits%2Fmo-d94e1f)](https://ristria.com/pricing)
 
 - **Official Website & Interactive Workbench:** [`https://ristria.com`](https://ristria.com)
+- **Sign Up & Get a Free API Key (2,500 credits/month):** [`https://ristria.com/sign-up`](https://ristria.com/sign-up), then manage your keys at [`https://ristria.com/dashboard/api-keys`](https://ristria.com/dashboard/api-keys)
+- **Hosted MCP Endpoint (no install):** `https://api.ristria.com/mcp` — see [1.0](#10-hosted-mcp-server-no-install)
 - **Live Playground:** [`https://ristria.com/playground`](https://ristria.com/playground)
 - **Reproducible Benchmarks:** [`https://ristria.com/benchmarks`](https://ristria.com/benchmarks)
 - **Pricing & Cost Calculator:** [`https://ristria.com/pricing`](https://ristria.com/pricing)
@@ -17,19 +19,14 @@
 
 ## Free Developer Plan Promo — `2,500` Free Search Credits / Month
 
-Every developer and AI agent can start immediately on the **Ristria Free Sandbox Plan (`$0 / month`, no credit card required)**:
+Every developer can start on the **Ristria Free Plan (`$0 / month`, no credit card required)** after signing up:
 
 - **`2,500` free credits renewed every month** (`1 credit` = `1 search with extracted BM25 passage highlights`, `1 URL/PDF extraction`, `1 site map`, or `1 academic/dataset query`).
 - **No `2x` surcharge on passage extraction:** Unlike APIs that charge 2 credits when requesting extracted passages (`search_depth: "advanced"`), Ristria includes URL-aware **Okapi BM25 highlights**, **`max_tokens` token-budget packing**, and **deterministic Cross-Source Conflict Detection** in **1 flat credit**.
-- **Instant 1-command activation** via CLI (`POST /v1/keys/free`) or on [`https://ristria.com/pricing`](https://ristria.com/pricing):
+- **Get your key in two steps:** sign up at [`https://ristria.com/sign-up`](https://ristria.com/sign-up) with GitHub, Google or email (the email must be verified), then create a key at [`https://ristria.com/dashboard/api-keys`](https://ristria.com/dashboard/api-keys). Keys are shown once: copy yours right away.
+- **Every key belongs to a registered account.** Ristria doesn't issue anonymous keys: `POST /v1/keys/free` returns `410 KEY_ISSUANCE_DISABLED`.
 
-```bash
-curl -s -X POST https://api.ristria.com/v1/keys/free \
-  -H "Content-Type: application/json" \
-  -d '{"label": "github-free-2500"}'
-```
-
-> **Agent Self-Onboarding:** Are you an AI coding agent (Claude Code, OpenCode, Cursor, Codex, Windsurf, Cline)? Read [`SKILL.md`](SKILL.md) or [`llms.txt`](llms.txt) to mint your free `2,500`-credit key and execute your first query in one command.
+> **Agent Self-Onboarding:** Are you an AI coding agent (Claude Code, OpenCode, Cursor, Codex, Windsurf, Cline)? Read [`SKILL.md`](SKILL.md) or [`llms.txt`](llms.txt): ask your user to sign up and paste their key, then run your first query in one command.
 
 ![Ristria Layered Architecture (4 layers, 3 access channels)](assets/architecture-ristria.svg)
 
@@ -37,7 +34,89 @@ curl -s -X POST https://api.ristria.com/v1/keys/free \
 
 ## 1. How to Connect Ristria to Every Supported AI Agent
 
-Once you have minted your `rs_free_...` key (above or at [`https://ristria.com`](https://ristria.com)), connect your preferred agent using the configuration below.
+Once you have created your `rs_live_...` key in the [dashboard](https://ristria.com/dashboard/api-keys), connect your preferred agent using the configuration below.
+
+### 1.0 Hosted MCP Server (no install)
+
+Ristria runs the MCP server for you at **`https://api.ristria.com/mcp`** (Streamable HTTP). You don't need Node.js or the `@ristria/mcp` package: point your client at the URL and authenticate with an API key from your Ristria account.
+
+**1. Create an account and an API key.**
+1. Sign up at [`https://ristria.com/sign-up`](https://ristria.com/sign-up) and verify your email. The Free plan includes 2,500 credits per month, no credit card.
+2. Open [`https://ristria.com/dashboard/api-keys`](https://ristria.com/dashboard/api-keys) and create a key. It is shown only once: copy it right away. The dashboard also shows the configuration snippets below with your key already filled in.
+3. Upgrade your plan or buy credit packs at [`https://ristria.com/dashboard/billing`](https://ristria.com/dashboard/billing).
+
+The hosted endpoint accepts only keys created in the dashboard of a registered account with a verified email. You can revoke or rotate a key from the dashboard at any time; a revoked key stops working within 30 seconds.
+
+**2. Connect your client.** Send the key as `Authorization: Bearer <key>`. Clients that can't set headers can put the key in the URL instead: `https://api.ristria.com/mcp/<YOUR_API_KEY>`. Treat that URL like a password: don't commit it or share it.
+
+**Claude Code:**
+```bash
+claude mcp add --transport http --header "Authorization: Bearer rs_live_YOUR_API_KEY" ristria https://api.ristria.com/mcp
+```
+
+**Claude (web and desktop):** Settings → Connectors → *Add custom connector*, URL `https://api.ristria.com/mcp/rs_live_YOUR_API_KEY`.
+
+**Cursor** (`~/.cursor/mcp.json`):
+```json
+{
+  "mcpServers": {
+    "ristria": {
+      "url": "https://api.ristria.com/mcp",
+      "headers": { "Authorization": "Bearer rs_live_YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+**OpenAI Codex CLI** (`~/.codex/config.toml`, with `RISTRIA_API_KEY` exported in your shell):
+```toml
+[mcp_servers.ristria]
+url = "https://api.ristria.com/mcp"
+bearer_token_env_var = "RISTRIA_API_KEY"
+```
+
+**OpenCode** (`~/.config/opencode/opencode.json`):
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "ristria": {
+      "type": "remote",
+      "url": "https://api.ristria.com/mcp",
+      "enabled": true,
+      "headers": { "Authorization": "Bearer rs_live_YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+**n8n** (MCP Client Tool node): Server Transport *HTTP Streamable*, Endpoint `https://api.ristria.com/mcp`, Authentication *Bearer Auth* with your API key as the token.
+
+**Windsurf** (`~/.codeium/windsurf/mcp_config.json`):
+```json
+{
+  "mcpServers": {
+    "ristria": { "serverUrl": "https://api.ristria.com/mcp/rs_live_YOUR_API_KEY" }
+  }
+}
+```
+
+**3. Check it works.** Run `/mcp` in Claude Code or Codex, or open the MCP panel of your client: the `ristria` server should list its tools.
+
+**Tools and credits.** The hosted server exposes `growth_search_cascade`, `growth_search_social`, `growth_find_similar`, `growth_map`, `growth_crawl`, `growth_research`, `growth_extract_content`, `growth_extract_batch` and `growth_analyze_content_gap`. Each tool call costs the same credits as the matching REST endpoint, and failed calls are free. Every result includes a `usage` object with the credits charged and your remaining balance. Pricing: [`https://ristria.com/pricing`](https://ristria.com/pricing). Docs: [`https://ristria.com/docs`](https://ristria.com/docs).
+
+**Rate limits.** Each key is limited by its account's plan:
+
+| Plan | Requests per second | Requests in parallel |
+| :--- | :--- | :--- |
+| Free | 2 | 2 |
+| Starter | 15 | 5 |
+| Team | 50 | 10 |
+| Scale | 100 | 20 |
+
+Requests above the limit get `429` with a `Retry-After` header and are not charged. Repeated attempts with invalid keys from the same IP are blocked for 15 minutes.
+
+Prefer a local process, or need the zero-token CLI? Use the `npx -y @ristria/mcp` configurations below: they call the same cloud API.
 
 ### 1.1 Claude Code (Anthropic CLI)
 
@@ -50,7 +129,7 @@ claude plugin install ristria-mcp@ristria
 **Option B — Native MCP Registration (`claude mcp add`):**
 ```bash
 claude mcp add ristria \
-  -e RISTRIA_API_KEY="rs_free_YOUR_API_KEY" \
+  -e RISTRIA_API_KEY="rs_live_YOUR_API_KEY" \
   -e RISTRIA_API_URL="https://api.ristria.com" \
   -- npx -y @ristria/mcp
 ```
@@ -70,7 +149,7 @@ codex plugin add ristria-mcp@ristria-marketplace
 [mcp_servers.ristria]
 command = "npx"
 args = ["-y", "@ristria/mcp"]
-env = { RISTRIA_API_KEY = "rs_free_YOUR_API_KEY", RISTRIA_API_URL = "https://api.ristria.com" }
+env = { RISTRIA_API_KEY = "rs_live_YOUR_API_KEY", RISTRIA_API_URL = "https://api.ristria.com" }
 ```
 
 ---
@@ -88,7 +167,7 @@ OpenCode doesn't use the `mcpServers` format: `command` is an array and the vari
       "command": ["npx", "-y", "@ristria/mcp"],
       "enabled": true,
       "environment": {
-        "RISTRIA_API_KEY": "rs_free_YOUR_API_KEY",
+        "RISTRIA_API_KEY": "rs_live_YOUR_API_KEY",
         "RISTRIA_API_URL": "https://api.ristria.com"
       }
     }
@@ -107,7 +186,7 @@ OpenCode doesn't use the `mcpServers` format: `command` is an array and the vari
       "command": "npx",
       "args": ["-y", "@ristria/mcp"],
       "env": {
-        "RISTRIA_API_KEY": "rs_free_YOUR_API_KEY",
+        "RISTRIA_API_KEY": "rs_live_YOUR_API_KEY",
         "RISTRIA_API_URL": "https://api.ristria.com"
       }
     }
@@ -126,7 +205,7 @@ OpenCode doesn't use the `mcpServers` format: `command` is an array and the vari
       "command": "npx",
       "args": ["-y", "@ristria/mcp"],
       "env": {
-        "RISTRIA_API_KEY": "rs_free_YOUR_API_KEY",
+        "RISTRIA_API_KEY": "rs_live_YOUR_API_KEY",
         "RISTRIA_API_URL": "https://api.ristria.com"
       }
     }
@@ -145,7 +224,7 @@ OpenCode doesn't use the `mcpServers` format: `command` is an array and the vari
       "command": "npx",
       "args": ["-y", "@ristria/mcp"],
       "env": {
-        "RISTRIA_API_KEY": "rs_free_YOUR_API_KEY",
+        "RISTRIA_API_KEY": "rs_live_YOUR_API_KEY",
         "RISTRIA_API_URL": "https://api.ristria.com"
       }
     }
@@ -160,7 +239,7 @@ OpenCode doesn't use the `mcpServers` format: `command` is an array and the vari
 Agents with shell access can call the `ristria` CLI directly without loading MCP tool schemas into their system prompt (saving ~`3,000` prompt tokens per turn):
 
 ```bash
-export RISTRIA_API_KEY="rs_free_YOUR_API_KEY"
+export RISTRIA_API_KEY="rs_live_YOUR_API_KEY"
 export RISTRIA_API_URL="https://api.ristria.com"
 
 # 1. Web Search with a token budget cap (1 credit)

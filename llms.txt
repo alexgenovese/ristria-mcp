@@ -2,7 +2,7 @@
 
 > Official Website & Playground: `https://ristria.com`
 > GitHub Repository (MCP & CLI Client): `https://github.com/alexgenovese/ristria-mcp`
-> Free Developer Plan: `2,500` free search credits/month (`$0/mo`, no credit card required).
+> Free plan: `2,500` free search credits/month (`$0/mo`, no credit card required). Sign-up with a verified email is required: create API keys at `https://ristria.com/dashboard/api-keys` after signing up at `https://ristria.com/sign-up`.
 
 ## Core Capabilities & Endpoints
 
@@ -11,7 +11,7 @@
 - `POST /v1/extract` (`growth_extract_content`): Extracts clean Markdown from HTML, `/llms.txt`, scholarly HTML (`MathML` -> LaTeX), `.md`, and `.pdf` (serverless PDF extraction), with headless rendering for JS SPAs. Cost: **1 credit**.
 - `POST /v1/map` (`growth_map`): Discovers site structure via `/robots.txt`, `/sitemap.xml` (`<sitemapindex>`), and 4-worker concurrent BFS. Cost: **1 credit**.
 - `POST /v1/similar` (`growth_find_similar`): Seed URL profiling with lexical, BM25 and entity-overlap similarity. Cost: **1 credit**.
-- `POST /v1/keys/free`: Issues an instant `2,500`-credit sandbox API key (`rs_free_...`) with no credit card required.
+- API keys: created only in the dashboard of a registered account (`https://ristria.com/dashboard/api-keys`). `POST /v1/keys/free` returns `410 KEY_ISSUANCE_DISABLED`; agents must ask their user for a key.
 
 ## Measured Benchmarks (Live Runs, October 15, 2026)
 

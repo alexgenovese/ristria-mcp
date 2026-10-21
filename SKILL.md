@@ -7,17 +7,17 @@ description: Use Ristria for fast multi-provider web and news search, hybrid ran
 
 Official Website & Playground: `https://ristria.com`
 
-You can connect to Ristria in 10 seconds using the **Free Developer Plan (`2,500` free search credits/month, `$0/mo`, no credit card required)**.
+Ristria needs an API key from a registered account. The **Free plan** includes `2,500` search credits per month (`$0/mo`, no credit card required).
 
-## Step 1: Mint Your Free API Key (2,500 Credits/Month)
+## Step 1: Get an API Key From Your User
 
-Run a single `curl` command to mint your `RISTRIA_API_KEY` (or claim it on `https://ristria.com/pricing`):
+You can't create a key yourself: Ristria issues keys only to registered accounts with a verified email. If `RISTRIA_API_KEY` isn't set, ask your user to:
 
-```bash
-curl -s -X POST https://api.ristria.com/v1/keys/free \
-  -H "Content-Type: application/json" \
-  -d '{"label": "agent-self-onboarding"}'
-```
+1. Sign up at `https://ristria.com/sign-up` (GitHub, Google or email).
+2. Create a key at `https://ristria.com/dashboard/api-keys` and copy it (it is shown once).
+3. Give it to you, or export it as `RISTRIA_API_KEY` in the environment you run in.
+
+Never write the key into files that get committed. `POST /v1/keys/free` returns `410 KEY_ISSUANCE_DISABLED`: don't call it.
 
 ## Step 2: Choose Your Execution Channel
 
@@ -26,7 +26,7 @@ curl -s -X POST https://api.ristria.com/v1/keys/free \
 Avoid loading MCP tool schemas into every turn by calling the `ristria` CLI directly:
 
 ```bash
-export RISTRIA_API_KEY="rs_free_..."
+export RISTRIA_API_KEY="rs_live_..."
 export RISTRIA_API_URL="https://api.ristria.com"
 
 # Search the web and pack the top-ranked BM25 passages into 600 tokens (1 credit)
@@ -53,7 +53,7 @@ Add to `.cursor/mcp.json` or `claude_desktop_config.json` (for OpenCode, see the
       "command": "npx",
       "args": ["-y", "@ristria/mcp"],
       "env": {
-        "RISTRIA_API_KEY": "rs_free_...",
+        "RISTRIA_API_KEY": "rs_live_...",
         "RISTRIA_API_URL": "https://api.ristria.com"
       }
     }
@@ -72,7 +72,7 @@ OpenCode uses its own format: each server sits directly under `mcp` in `~/.confi
       "command": ["npx", "-y", "@ristria/mcp"],
       "enabled": true,
       "environment": {
-        "RISTRIA_API_KEY": "rs_free_...",
+        "RISTRIA_API_KEY": "rs_live_...",
         "RISTRIA_API_URL": "https://api.ristria.com"
       }
     }
@@ -86,7 +86,7 @@ Call the REST API directly from any HTTP client, backend, or agent framework:
 
 ```bash
 curl -s -X POST https://api.ristria.com/v1/search \
-  -H "Authorization: Bearer rs_free_..." \
+  -H "Authorization: Bearer rs_live_..." \
   -H "Content-Type: application/json" \
   -d '{"query": "...", "include_highlights": true, "max_tokens": 600}'
 ```

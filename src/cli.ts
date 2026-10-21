@@ -24,7 +24,8 @@ Commands:
   help                 Show this help (also --help, -h)
 
 Environment:
-  RISTRIA_API_KEY      Your Ristria API key (https://ristria.com/pricing)
+  RISTRIA_API_KEY      API key from https://ristria.com/dashboard/api-keys
+                       (sign up at https://ristria.com/sign-up)
   RISTRIA_API_URL      API base URL (default https://api.ristria.com)
 
 Results are JSON on stdout; errors are JSON on stderr with exit code 1.
