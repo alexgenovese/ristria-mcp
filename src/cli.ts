@@ -6,6 +6,34 @@ import { pathToFileURL } from 'node:url'
 import { callRistriaCloud } from './cloud-client.js'
 import { compareProviderCosts } from './cost-calculator.js'
 
+export const HELP_TEXT = `ristria: web search, extraction and site mapping from the terminal (Ristria cloud API)
+
+Usage:
+  ristria <command> <query or url> [flags]
+
+Commands:
+  search <query>       Web search with ranked passages (1 credit)
+                       --limit N  --max-tokens N  --highlights
+                       --category general|news|research_paper|github|pdf|company
+  scientific <query>   Academic papers and datasets (1 credit)  --limit N
+  extract <url>        Clean Markdown from HTML, PDF or llms.txt (1 credit)  --max-chars N
+  map <url>            Discover the URLs of a site (1 credit)  --limit N
+  similar <url>        Pages similar to a URL (1 credit)  --limit N
+  cost                 Compare monthly costs with other providers, offline (free)
+                       --searches N  --extracts N  --research N  --depth mini|pro
+  help                 Show this help (also --help, -h)
+
+Environment:
+  RISTRIA_API_KEY      Your Ristria API key (https://ristria.com/pricing)
+  RISTRIA_API_URL      API base URL (default https://api.ristria.com)
+
+Results are JSON on stdout; errors are JSON on stderr with exit code 1.
+
+MCP server: "npx -y @ristria/mcp" runs Ristria as a stdio MCP server.
+Setup for Claude Code, Codex, OpenCode, Cursor, Windsurf and others:
+https://github.com/alexgenovese/ristria-mcp#1-how-to-connect-ristria-to-every-supported-ai-agent
+`
+
 function parseArgs(argv: string[]): {
   command: string
   positional: string[]
@@ -41,8 +69,11 @@ function parseArgs(argv: string[]): {
 export async function runRistriaCli(
   argv: string[],
   env: Record<string, string | undefined> = process.env,
-): Promise<{ exitCode: number; data: unknown }> {
+): Promise<{ exitCode: number; data: unknown; text?: string }> {
   const { command, positional, flags } = parseArgs(argv)
+  if (!command || command === 'help' || command === '--help' || command === '-h') {
+    return { exitCode: 0, data: null, text: HELP_TEXT }
+  }
   const apiKey = env.RISTRIA_API_KEY || env.STRATA_API_KEY
   const apiUrl = env.RISTRIA_API_URL || env.STRATA_API_URL || 'https://api.ristria.com'
 
@@ -60,7 +91,7 @@ export async function runRistriaCli(
   if (!target) {
     return {
       exitCode: 1,
-      data: { error: 'MISSING_ARGUMENT', command },
+      data: { error: 'MISSING_ARGUMENT', command, hint: 'Run "ristria help" for usage.' },
     }
   }
 
@@ -75,7 +106,7 @@ export async function runRistriaCli(
   if (!route) {
     return {
       exitCode: 1,
-      data: { error: 'UNKNOWN_COMMAND', command },
+      data: { error: 'UNKNOWN_COMMAND', command, hint: 'Run "ristria help" for the list of commands.' },
     }
   }
 
@@ -116,6 +147,11 @@ const isMainModule =
 
 if (isMainModule) {
   runRistriaCli(process.argv.slice(2)).then(res => {
+    if (res.text) {
+      process.stdout.write(res.text)
+      process.exitCode = res.exitCode
+      return
+    }
     const out = JSON.stringify(res.data, null, 2)
     if (res.exitCode === 0) {
       process.stdout.write(`${out}\n`)

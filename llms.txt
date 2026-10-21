@@ -6,7 +6,7 @@
 
 ## Core Capabilities & Endpoints
 
-- `POST /v1/search` (`growth_search_cascade`): Real-time multi-provider web and news search plus academic and social sources, Okapi BM25 + `/v1/embeddings` reranking, hybrid ranking with recency, proof-count and entity-overlap boosts, deterministic Cross-Source Conflict Detection (`conflict_report`), `1.8s` fast-path BM25 passage extraction, and `max_tokens` context packing. Cost: **1 flat credit** (highlights included).
+- `POST /v1/search` (`growth_search_cascade`): Real-time multi-provider web and news search plus academic and social sources, Okapi BM25 + `/v1/embeddings` reranking, hybrid ranking with recency, proof-count and entity-overlap boosts, deterministic Cross-Source Conflict Detection (`conflict_report`), `1.8s` fast-path BM25 passage extraction, and `max_tokens` context packing. Also returns Google People Also Ask questions and related searches (`serp_features`); `location`, `pages` (1-3) and `include_verticals` (`places`, `shopping`, `news`, `images`, `videos`) are optional. Cost: **1 credit** (highlights and SERP features included), +1 per extra page, +1 per vertical, +2 for shopping. Failed requests are not charged.
 - `POST /v1/scientific` (`growth_scientific`): Concurrent search across open scholarly indexes, preprint servers, and public dataset hubs. Cost: **1 credit**.
 - `POST /v1/extract` (`growth_extract_content`): Extracts clean Markdown from HTML, `/llms.txt`, scholarly HTML (`MathML` -> LaTeX), `.md`, and `.pdf` (serverless PDF extraction), with headless rendering for JS SPAs. Cost: **1 credit**.
 - `POST /v1/map` (`growth_map`): Discovers site structure via `/robots.txt`, `/sitemap.xml` (`<sitemapindex>`), and 4-worker concurrent BFS. Cost: **1 credit**.

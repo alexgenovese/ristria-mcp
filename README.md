@@ -75,22 +75,21 @@ env = { RISTRIA_API_KEY = "rs_free_YOUR_API_KEY", RISTRIA_API_URL = "https://api
 
 ---
 
-### 1.3 OpenCode (`~/.config/opencode/opencode.jsonc`)
+### 1.3 OpenCode (`~/.config/opencode/opencode.json`)
 
-Add `"ristria"` under `mcp.servers` in `~/.config/opencode/opencode.jsonc`:
+OpenCode doesn't use the `mcpServers` format: `command` is an array and the variables go in `environment`. Add `"ristria"` to `~/.config/opencode/opencode.json` (or `.jsonc`), or to `opencode.json` in the project root. This shape works on every OpenCode version; OpenCode 2 also accepts its newer form, `mcp.servers.ristria` with `"disabled": false`. Run `opencode mcp list` to check that `ristria` shows as connected.
 
-```jsonc
+```json
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "servers": {
-      "ristria": {
-        "type": "local",
-        "command": ["npx", "-y", "@ristria/mcp"],
-        "environment": {
-          "RISTRIA_API_KEY": "rs_free_YOUR_API_KEY",
-          "RISTRIA_API_URL": "https://api.ristria.com"
-        }
+    "ristria": {
+      "type": "local",
+      "command": ["npx", "-y", "@ristria/mcp"],
+      "enabled": true,
+      "environment": {
+        "RISTRIA_API_KEY": "rs_free_YOUR_API_KEY",
+        "RISTRIA_API_URL": "https://api.ristria.com"
       }
     }
   }
@@ -238,7 +237,7 @@ All benchmark results below were measured on live network traffic on **October 1
 
 | Tool Name | Cloud Endpoint | Credit Weight | Input / Output Summary |
 | :--- | :--- | :--- | :--- |
-| `growth_search_cascade` | `POST /v1/search` | **1 credit** | Multi-provider web and news search, Okapi BM25 + hybrid ranking with recency, proof-count and entity-overlap boosts, `max_tokens` packing, and `conflict_report`. |
+| `growth_search_cascade` | `POST /v1/search` | **1 credit** (+1 per extra page, +1 per vertical, +2 for shopping) | Multi-provider web and news search, Okapi BM25 + hybrid ranking with recency, proof-count and entity-overlap boosts, `max_tokens` packing, and `conflict_report`. Includes Google People Also Ask and related searches for free; `location`, `pages` and `include_verticals` (`places`, `shopping`, `news`, `images`, `videos`) are optional. |
 | `growth_scientific` | `POST /v1/scientific` | **1 credit** | Concurrent academic &amp; dataset search across open scholarly indexes, preprint servers, and public dataset hubs. |
 | `growth_extract_content` | `POST /v1/extract` | **1 credit** | Clean Markdown extraction from HTML, `/llms.txt`, scholarly HTML (`MathML` $\to$ LaTeX), and `.pdf` (serverless PDF extraction), with headless rendering for JS SPAs. |
 | `growth_map` | `POST /v1/map` | **1 credit** | Site URL discovery via `/robots.txt`, `/sitemap.xml` (`<sitemapindex>`), and 4-worker concurrent BFS. |
