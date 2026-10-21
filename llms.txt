@@ -28,9 +28,11 @@ Methodology and raw results are available on request.
 | Plan | Monthly Price | Credits / mo | Effective Rate | Published Equivalent on Tavily (`search_depth: "advanced"`, 2 cr/search) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Free Sandbox** | `$0 / mo` | `2,500` | `$0.00 / 1k` | `$40` (`5,000` credits PAYG) |
-| **Starter** | `$19 / mo` | `25,000` | `$0.76 / 1k` | `$250–$400` (`50,000` credits) |
-| **Team** | `$49 / mo` | `100,000` | `$0.49 / 1k` | `$1,000–$1,600` (`200,000` credits) |
-| **Scale** | `$149 / mo` | `400,000` | `$0.37 / 1k` | `$4,000+` (`800,000` credits) |
+| **Starter** | `$19 / mo` | `8,000` | `$2.38 / 1k` | `$80–$128` (`16,000` credits) |
+| **Team** | `$49 / mo` | `20,000` | `$2.45 / 1k` | `$200–$320` (`40,000` credits) |
+| **Scale** | `$149 / mo` | `60,000` | `$2.48 / 1k` | `$600–$960` (`120,000` credits) |
+
+Extra credits cost `$2.50 / 1k` on every paid plan. Price list of 2026-10-20.
 
 Competitor prices are public list prices verified on 2026-10-14 ([`tavily.com/#pricing`](https://tavily.com/#pricing), [`docs.tavily.com/documentation/api-credits`](https://docs.tavily.com/documentation/api-credits)). Tavily is a trademark of its owner; Ristria is not affiliated with Tavily.
 

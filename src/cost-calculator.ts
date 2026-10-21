@@ -22,18 +22,19 @@ export function compareProviderCosts(input: WorkloadEstimateInput) {
   if (ristriaCredits <= 2_500) {
     ristriaPlan = 'Free'
     ristriaCost = 0
-  } else if (ristriaCredits <= 25_000) {
+  } else if (ristriaCredits <= 8_000) {
+    // Price list of 2026-10-20: 8,000 / 20,000 / 60,000 credits, overage $2.50 per 1k.
     ristriaPlan = 'Starter'
     ristriaCost = 19
-  } else if (ristriaCredits <= 100_000) {
+  } else if (ristriaCredits <= 20_000) {
     ristriaPlan = 'Team'
     ristriaCost = 49
-  } else if (ristriaCredits <= 400_000) {
+  } else if (ristriaCredits <= 60_000) {
     ristriaPlan = 'Scale'
     ristriaCost = 149
   } else {
     ristriaPlan = 'Scale'
-    ristriaCost = roundTwo(149 + ((ristriaCredits - 400_000) / 1000) * 0.45)
+    ristriaCost = roundTwo(149 + ((ristriaCredits - 60_000) / 1000) * 2.5)
   }
 
   const tavilyCredits =
