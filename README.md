@@ -278,14 +278,14 @@ In accordance with European and Italian rules on objective, verifiable comparati
 
 The following table compares the published monthly list price required to execute **search queries with extracted passage highlights** (`1 credit` per search on Ristria vs `2 credits` per `advanced` search on Tavily and `2 credits` per search on Firecrawl):
 
-![Monthly Cost Comparison for 100,000 Agent Searches](assets/cost-comparison.svg)
+![Monthly cost comparison (chart drawn for the 14 October list, 100,000 searches; the table below is the 20 October list)](assets/cost-comparison.svg)
 
 | Monthly Workload (Searches with Extracted Passages) | **Ristria Plan & Published Price** | **Tavily Published Price** (`2 cr/search` on `advanced`) | **Exa AI Published Rate** (`$7 / 1k` searches) | **Firecrawl Published Plan** (`2 cr/search`) | **Calculated Cost Difference (Ristria vs Alternatives)** |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **2,500 Searches / mo** | **Free Plan — `$0 / mo`** (`2,500` cr) | `$40 / mo` PAYG (`5,000` cr at `$0.008/cr`) | `$17.50 / mo` | Hobby Plan — `$19 / mo` (`5,000` cr) | **`$0` vs `$17.50–$40 / mo`** |
-| **25,000 Searches / mo** | **Starter Plan — `$19 / mo`** (`25,000` cr) | `$250–$400 / mo` (`50,000` cr at `$0.005–$0.008/cr`) | `$175 / mo` | Standard Plan — `$99 / mo` (`100,000` cr) | **`-81%` to `-95%` lower monthly cost** |
-| **100,000 Searches / mo** | **Team Plan — `$49 / mo`** (`100,000` cr + `500` Vision OCR pages) | `$1,000–$1,600 / mo` (`200,000` cr) | `$700 / mo` | Growth Plan — `$399 / mo` (`500,000` cr) | **`-88%` to `-96%` lower monthly cost** |
-| **400,000 Searches / mo** | **Scale Plan — `$149 / mo`** (`400,000` cr + `2,500` Vision OCR pages) | `$4,000+ / mo` (`800,000` cr) | `$2,800 / mo` | Scale Plan — `$749 / mo` | **`-80%` to `-96%` lower monthly cost** |
+| **8,000 Searches / mo** | **Starter Plan — `$19 / mo`** (`8,000` cr) | `$80–$128 / mo` (`16,000` cr at `$0.005–$0.008/cr`) | `$56 / mo` | Standard `$99 / mo` (`16,000` cr) |
+| **20,000 Searches / mo** | **Team Plan — `$49 / mo`** (`20,000` cr) | `$200–$320 / mo` (`40,000` cr) | `$140 / mo` | Standard `$99 / mo` (`40,000` cr; includes `50k` searches, so less per search at this volume) |
+| **60,000 Searches / mo** | **Scale Plan — `$149 / mo`** (`60,000` cr) | `$600–$960 / mo` (`120,000` cr) | `$420 / mo` | Growth `$399 / mo` (`120,000` cr) |
 
 *Primary pricing sources (public list prices, verified 2026-10-14):*
 - *Tavily API Credit Weighting & Pricing (`basic` = 1 credit, `advanced` = 2 credits, PAYG `$0.008/credit`, subscription tiers): [`docs.tavily.com/documentation/api-credits`](https://docs.tavily.com/documentation/api-credits) and [`tavily.com/#pricing`](https://tavily.com/#pricing).*
