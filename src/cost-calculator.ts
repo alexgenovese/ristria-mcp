@@ -15,25 +15,25 @@ export function compareProviderCosts(input: WorkloadEstimateInput) {
   const researchSessions = Math.max(0, Number(input.monthlyResearchSessions) || 0)
   const depth = input.researchDepth === 'pro' ? 'pro' : 'mini'
 
-  const strataCredits =
+  const ristriaCredits =
     searches * 1 + extracts * 1 + researchSessions * (depth === 'pro' ? 5 : 3)
-  let strataPlan: 'Free' | 'Starter' | 'Team' | 'Scale' = 'Free'
-  let strataCost = 0
-  if (strataCredits <= 2_500) {
-    strataPlan = 'Free'
-    strataCost = 0
-  } else if (strataCredits <= 25_000) {
-    strataPlan = 'Starter'
-    strataCost = 19
-  } else if (strataCredits <= 100_000) {
-    strataPlan = 'Team'
-    strataCost = 49
-  } else if (strataCredits <= 400_000) {
-    strataPlan = 'Scale'
-    strataCost = 149
+  let ristriaPlan: 'Free' | 'Starter' | 'Team' | 'Scale' = 'Free'
+  let ristriaCost = 0
+  if (ristriaCredits <= 2_500) {
+    ristriaPlan = 'Free'
+    ristriaCost = 0
+  } else if (ristriaCredits <= 25_000) {
+    ristriaPlan = 'Starter'
+    ristriaCost = 19
+  } else if (ristriaCredits <= 100_000) {
+    ristriaPlan = 'Team'
+    ristriaCost = 49
+  } else if (ristriaCredits <= 400_000) {
+    ristriaPlan = 'Scale'
+    ristriaCost = 149
   } else {
-    strataPlan = 'Scale'
-    strataCost = roundTwo(149 + ((strataCredits - 400_000) / 1000) * 0.45)
+    ristriaPlan = 'Scale'
+    ristriaCost = roundTwo(149 + ((ristriaCredits - 400_000) / 1000) * 0.45)
   }
 
   const tavilyCredits =
@@ -71,11 +71,11 @@ export function compareProviderCosts(input: WorkloadEstimateInput) {
 
   const savingsVsTavilyPct =
     tavilyCost > 0
-      ? Math.round(((tavilyCost - strataCost) / tavilyCost) * 1000) / 10
+      ? Math.round(((tavilyCost - ristriaCost) / tavilyCost) * 1000) / 10
       : 0
 
   return {
-    strata: { plan: strataPlan, monthlyCostUsd: strataCost, creditsRequired: strataCredits },
+    ristria: { plan: ristriaPlan, monthlyCostUsd: ristriaCost, creditsRequired: ristriaCredits },
     tavily: { monthlyCostUsd: tavilyCost, creditsRequired: tavilyCredits },
     exa: { monthlyCostUsd: exaCost },
     firecrawl: {
@@ -84,6 +84,6 @@ export function compareProviderCosts(input: WorkloadEstimateInput) {
       creditsRequired: firecrawlCredits,
     },
     savingsVsTavilyPct,
-    verifiedAt: '2026-10-16',
+    verifiedAt: '2026-10-14',
   }
 }

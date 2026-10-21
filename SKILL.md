@@ -1,20 +1,20 @@
 ---
-name: strata-search
-description: Use Strata for fast web search, Hindsight TEMPR token-budget packing (max_tokens), cross-source conflict detection, academic/dataset search, PDF/Markdown extraction, site mapping, and similarity discovery via MCP, CLI, or REST.
+name: ristria-search
+description: Use Ristria for fast multi-provider web and news search, hybrid ranking with token-budget packing (max_tokens), cross-source conflict detection, academic/dataset search, PDF/Markdown extraction, site mapping, and similarity discovery via MCP, CLI, or REST.
 ---
 
-# Strata Agent Onboarding Skill
+# Ristria Agent Onboarding Skill
 
-Official Website & Playground: `https://[STRATA_WEBSITE_URL]`
+Official Website & Playground: `https://ristria.com`
 
-You can connect to Strata in 10 seconds using the **Free Developer Plan (`2,500` free search credits/month, `$0/mo`, no credit card required)**.
+You can connect to Ristria in 10 seconds using the **Free Developer Plan (`2,500` free search credits/month, `$0/mo`, no credit card required)**.
 
 ## Step 1: Mint Your Free API Key (2,500 Credits/Month)
 
-Run a single `curl` command to mint your `STRATA_API_KEY` (or claim it on `https://[STRATA_WEBSITE_URL]/pricing`):
+Run a single `curl` command to mint your `RISTRIA_API_KEY` (or claim it on `https://ristria.com/pricing`):
 
 ```bash
-curl -s -X POST https://api.strata.sh/v1/keys/free \
+curl -s -X POST https://api.ristria.com/v1/keys/free \
   -H "Content-Type: application/json" \
   -d '{"label": "agent-self-onboarding"}'
 ```
@@ -23,23 +23,23 @@ curl -s -X POST https://api.strata.sh/v1/keys/free \
 
 ### Option A: Zero-Token Bash CLI (Recommended for Claude Code / OpenCode / Aider)
 
-Avoid loading MCP tool schemas into every turn by calling the `strata` CLI directly:
+Avoid loading MCP tool schemas into every turn by calling the `ristria` CLI directly:
 
 ```bash
-export STRATA_API_KEY="st_free_..."
-export STRATA_API_URL="https://api.strata.sh"
+export RISTRIA_API_KEY="rs_free_..."
+export RISTRIA_API_URL="https://api.ristria.com"
 
-# Search the web and pack top BM25/TEMPR passages into 600 tokens (1 credit)
-npx -y strata-mcp search "Python asyncio TaskGroup exception handling" --limit 5 --max-tokens 600
+# Search the web and pack the top-ranked BM25 passages into 600 tokens (1 credit)
+npx -y -p @ristria/mcp ristria search "Python asyncio TaskGroup exception handling" --limit 5 --max-tokens 600
 
-# Search peer-reviewed academic papers & HuggingFace datasets (1 credit)
-npx -y strata-mcp scientific "Reciprocal Rank Fusion" --mode papers --limit 5
+# Search peer-reviewed academic papers & public datasets (1 credit)
+npx -y -p @ristria/mcp ristria scientific "Reciprocal Rank Fusion" --mode papers --limit 5
 
-# Extract clean Markdown from HTML, /llms.txt, arXiv HTML, or PDF files (1 credit)
-npx -y strata-mcp extract "https://docs.python.org/3/library/asyncio-task.html"
+# Extract clean Markdown from HTML, /llms.txt, scholarly HTML, or PDF files (1 credit)
+npx -y -p @ristria/mcp ristria extract "https://docs.python.org/3/library/asyncio-task.html"
 
 # Map a documentation site (<sitemapindex> + 4-worker BFS) (1 credit)
-npx -y strata-mcp map "https://modelcontextprotocol.io" --limit 20
+npx -y -p @ristria/mcp ristria map "https://modelcontextprotocol.io" --limit 20
 ```
 
 ### Option B: MCP Server (`stdio`)
@@ -49,29 +49,25 @@ Add to `~/.config/opencode/opencode.jsonc`, `.cursor/mcp.json`, or `claude_deskt
 ```json
 {
   "mcpServers": {
-    "strata": {
+    "ristria": {
       "command": "npx",
-      "args": ["-y", "strata-mcp"],
+      "args": ["-y", "@ristria/mcp"],
       "env": {
-        "STRATA_API_KEY": "st_free_...",
-        "STRATA_API_URL": "https://api.strata.sh"
+        "RISTRIA_API_KEY": "rs_free_...",
+        "RISTRIA_API_URL": "https://api.ristria.com"
       }
     }
   }
 }
 ```
 
-### Option C: 1-Line Drop-In Replacement for Tavily (`POST /compat/tavily/search`)
+### Option C: REST API (`POST /v1/search`)
 
-Replace `https://api.tavily.com/search` with `https://api.strata.sh/compat/tavily/search` (charges **1 flat credit** even when `search_depth: "advanced"` is requested):
+Call the REST API directly from any HTTP client, backend, or agent framework:
 
 ```bash
-curl -s -X POST https://api.strata.sh/compat/tavily/search \
+curl -s -X POST https://api.ristria.com/v1/search \
+  -H "Authorization: Bearer rs_free_..." \
   -H "Content-Type: application/json" \
-  -d '{
-    "api_key": "st_free_...",
-    "query": "Google Search Central robots.txt documentazione italiano",
-    "search_depth": "advanced",
-    "max_results": 5
-  }'
+  -d '{"query": "...", "include_highlights": true, "max_tokens": 600}'
 ```

@@ -1,22 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import http from 'node:http'
-import { runStrataCli } from '../dist/cli.js'
-import { callStrataCloud } from '../dist/cloud-client.js'
+import { runRistriaCli } from '../dist/cli.js'
+import { callRistriaCloud } from '../dist/cloud-client.js'
 
-test('Strata thin client computes Grade-A verified cost comparison and proxies CLI commands to Strata Cloud', async t => {
-  const costRes = await runStrataCli(['cost', '--searches', '100000'], {})
-  assert.equal(costRes.exitCode, 0)
-  assert.equal(costRes.data.strata.plan, 'Team')
-  assert.equal(costRes.data.strata.monthlyCostUsd, 49)
-  assert.ok(costRes.data.savingsVsTavilyPct >= 95)
-
-  const missingKey = await callStrataCloud('/v1/search', { query: 'test' }, { apiKey: '' })
-  assert.equal(missingKey.ok, false)
-  assert.equal(missingKey.status, 401)
-
+async function startMockCloud(t) {
+  const seenAuth = []
   const mockCloud = http.createServer(async (req, res) => {
-    assert.equal(req.headers.authorization, 'Bearer st_free_test_123')
+    seenAuth.push(req.headers.authorization)
     res.setHeader('Content-Type', 'application/json')
     res.end(
       JSON.stringify({
@@ -29,12 +20,64 @@ test('Strata thin client computes Grade-A verified cost comparison and proxies C
   })
   await new Promise(r => mockCloud.listen(0, '127.0.0.1', r))
   t.after(() => mockCloud.close())
-  const baseUrl = `http://127.0.0.1:${mockCloud.address().port}`
+  return { baseUrl: `http://127.0.0.1:${mockCloud.address().port}`, seenAuth }
+}
 
-  const proxied = await runStrataCli(
+test('Ristria thin client computes the list-price cost comparison and proxies CLI commands to Ristria Cloud', async t => {
+  const costRes = await runRistriaCli(['cost', '--searches', '100000'], {})
+  assert.equal(costRes.exitCode, 0)
+  assert.equal(costRes.data.ristria.plan, 'Team')
+  assert.equal(costRes.data.ristria.monthlyCostUsd, 49)
+  assert.ok(costRes.data.savingsVsTavilyPct >= 95)
+
+  const missingKey = await callRistriaCloud('/v1/search', { query: 'test' }, { apiKey: '' })
+  assert.equal(missingKey.ok, false)
+  assert.equal(missingKey.status, 401)
+  assert.equal(missingKey.data.error, 'MISSING_RISTRIA_API_KEY')
+
+  const { baseUrl, seenAuth } = await startMockCloud(t)
+  const proxied = await runRistriaCli(
     ['search', 'Python asyncio TaskGroup', '--limit', '3'],
-    { STRATA_API_KEY: 'st_free_test_123', STRATA_API_URL: baseUrl },
+    { RISTRIA_API_KEY: 'rs_free_test_123', RISTRIA_API_URL: baseUrl },
   )
   assert.equal(proxied.exitCode, 0)
   assert.equal(proxied.data.cache_hit, true)
+  assert.deepEqual(seenAuth, ['Bearer rs_free_test_123'])
+})
+
+test('legacy STRATA_API_KEY / STRATA_API_URL still work as a fallback', async t => {
+  const { baseUrl, seenAuth } = await startMockCloud(t)
+  const proxied = await runRistriaCli(
+    ['search', 'Python asyncio TaskGroup', '--limit', '3'],
+    { STRATA_API_KEY: 'legacy_test_key', STRATA_API_URL: baseUrl },
+  )
+  assert.equal(proxied.exitCode, 0)
+  assert.equal(proxied.data.cache_hit, true)
+  assert.deepEqual(seenAuth, ['Bearer legacy_test_key'])
+
+  const preferNew = await runRistriaCli(
+    ['search', 'Python asyncio TaskGroup'],
+    { RISTRIA_API_KEY: 'rs_free_new', STRATA_API_KEY: 'legacy_test_key', RISTRIA_API_URL: baseUrl },
+  )
+  assert.equal(preferNew.exitCode, 0)
+  assert.equal(seenAuth.at(-1), 'Bearer rs_free_new')
+})
+
+test('callRistriaCloud (MCP server path) falls back to STRATA_* from process.env', async t => {
+  const { baseUrl, seenAuth } = await startMockCloud(t)
+  const saved = { ...process.env }
+  t.after(() => {
+    for (const k of ['RISTRIA_API_KEY', 'RISTRIA_API_URL', 'STRATA_API_KEY', 'STRATA_API_URL']) {
+      if (saved[k] === undefined) delete process.env[k]
+      else process.env[k] = saved[k]
+    }
+  })
+  delete process.env.RISTRIA_API_KEY
+  delete process.env.RISTRIA_API_URL
+  process.env.STRATA_API_KEY = 'legacy_env_key'
+  process.env.STRATA_API_URL = baseUrl
+
+  const res = await callRistriaCloud('/v1/search', { query: 'test' })
+  assert.equal(res.ok, true)
+  assert.deepEqual(seenAuth, ['Bearer legacy_env_key'])
 })

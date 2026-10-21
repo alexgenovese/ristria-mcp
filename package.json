@@ -1,27 +1,40 @@
 {
-  "name": "strata-mcp",
+  "name": "@ristria/mcp",
   "version": "1.5.0",
-  "description": "Strata Client: MCP Server & Zero-Token CLI for AI agents (Web search, Hindsight TEMPR token packing, Conflict Detection & PDF/SPA extraction)",
+  "description": "Ristria Client: MCP Server & Zero-Token CLI for AI agents (multi-provider web search, hybrid ranking with token-budget packing, conflict detection, PDF & SPA extraction)",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/alexgenovese/strata-mcp.git"
+    "url": "https://github.com/alexgenovese/ristria-mcp.git"
   },
+  "homepage": "https://ristria.com",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "strata": "dist/cli.js",
-    "strata-mcp": "dist/index.js"
+    "ristria-mcp": "dist/index.js",
+    "ristria": "dist/cli.js"
   },
+  "files": [
+    "dist",
+    "assets",
+    "README.md",
+    "LICENSE",
+    "SKILL.md",
+    "llms.txt"
+  ],
   "scripts": {
     "start": "node dist/index.js",
     "cli": "node dist/cli.js",
-    "build": "tsc",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc",
     "test": "npm run build && node --test tests/*.test.mjs",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "prepack": "npm run build"
   },
   "engines": {
     "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.6.1",

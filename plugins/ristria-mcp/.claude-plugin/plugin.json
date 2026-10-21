@@ -1,0 +1,11 @@
+{
+  "name": "ristria-mcp",
+  "version": "1.5.0",
+  "description": "Ristria MCP Server: multi-provider web and news search, hybrid ranking, deterministic conflict detection, serverless PDF extraction, and headless rendering for JS SPAs",
+  "mcpServers": {
+    "ristria": {
+      "command": "npx",
+      "args": ["-y", "@ristria/mcp"]
+    }
+  }
+}

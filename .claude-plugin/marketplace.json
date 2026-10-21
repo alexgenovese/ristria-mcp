@@ -1,17 +1,17 @@
 {
-  "name": "strata",
-  "description": "Strata — Multi-layer web search, Hindsight TEMPR token-budget packing, conflict detection, and PDF/SPA extraction for Claude Code.",
+  "name": "ristria",
+  "description": "Ristria — Multi-layer web search, hybrid ranking with token-budget packing, conflict detection, serverless PDF extraction, and headless JS SPA rendering, for Claude Code.",
   "owner": {
     "name": "Alex Genovese",
     "url": "https://github.com/alexgenovese"
   },
   "plugins": [
     {
-      "name": "strata-mcp",
-      "description": "Agent search & extraction tools: Google SERP + Academic/Social APIs, Hindsight TEMPR max_tokens packing, deterministic source conflict detection, PDF/SPA extraction, and site mapping.",
-      "source": "./plugins/strata-mcp",
+      "name": "ristria-mcp",
+      "description": "Agent search & extraction tools: multi-provider web and news search plus academic and social sources, hybrid ranking with max_tokens packing, deterministic source conflict detection, serverless PDF extraction, headless rendering for JS SPAs, and site mapping.",
+      "source": "./plugins/ristria-mcp",
       "category": "search",
-      "tags": ["search", "mcp", "tempr", "conflict-detection", "rag"]
+      "tags": ["search", "mcp", "hybrid-ranking", "conflict-detection", "rag"]
     }
   ]
 }
