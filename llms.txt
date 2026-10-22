@@ -2,7 +2,7 @@
 
 > Official Website & Playground: `https://ristria.com`
 > GitHub Repository (MCP & CLI Client): `https://github.com/alexgenovese/ristria-mcp`
-> Free plan: `2,500` free search credits/month (`$0/mo`, no credit card required). Sign-up with a verified email is required: create API keys at `https://ristria.com/dashboard/api-keys` after signing up at `https://ristria.com/sign-up`.
+> Free plan: `1,000` free search credits/month (`$0/mo`, no credit card required). Sign-up with a verified email is required: create API keys at `https://ristria.com/dashboard/api-keys` after signing up at `https://ristria.com/sign-up`.
 
 ## Core Capabilities & Endpoints
 
@@ -27,7 +27,7 @@ Methodology and raw results are available on request.
 
 | Plan | Monthly Price | Credits / mo | Effective Rate | Published Equivalent on Tavily (`search_depth: "advanced"`, 2 cr/search) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Free Sandbox** | `$0 / mo` | `2,500` | `$0.00 / 1k` | `$40` (`5,000` credits PAYG) |
+| **Free Sandbox** | `$0 / mo` | `1,000` | `$0.00 / 1k` | `$16` (`2,000` credits PAYG) |
 | **Starter** | `$19 / mo` | `8,000` | `$2.38 / 1k` | `$80–$128` (`16,000` credits) |
 | **Team** | `$49 / mo` | `20,000` | `$2.45 / 1k` | `$200–$320` (`40,000` credits) |
 | **Scale** | `$149 / mo` | `60,000` | `$2.48 / 1k` | `$600–$960` (`120,000` credits) |

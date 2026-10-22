@@ -7,7 +7,7 @@ description: Use Ristria for fast multi-provider web and news search, hybrid ran
 
 Official Website & Playground: `https://ristria.com`
 
-Ristria needs an API key from a registered account. The **Free plan** includes `2,500` search credits per month (`$0/mo`, no credit card required).
+Ristria needs an API key from a registered account. The **Free plan** includes `1,000` search credits per month (`$0/mo`, no credit card required).
 
 ## Step 1: Get an API Key From Your User
 

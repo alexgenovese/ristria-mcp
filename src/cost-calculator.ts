@@ -19,7 +19,7 @@ export function compareProviderCosts(input: WorkloadEstimateInput) {
     searches * 1 + extracts * 1 + researchSessions * (depth === 'pro' ? 5 : 3)
   let ristriaPlan: 'Free' | 'Starter' | 'Team' | 'Scale' = 'Free'
   let ristriaCost = 0
-  if (ristriaCredits <= 2_500) {
+  if (ristriaCredits <= 1_000) {
     ristriaPlan = 'Free'
     ristriaCost = 0
   } else if (ristriaCredits <= 8_000) {
