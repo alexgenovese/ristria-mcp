@@ -7,7 +7,7 @@ import { callRistriaCloud } from './cloud-client.js'
 
 const server = new McpServer({
   name: 'ristria',
-  version: '1.5.0',
+  version: '1.6.0',
 })
 
 function wrapCloudResult(uri: string, res: { ok: boolean; data: unknown }) {

@@ -21,7 +21,7 @@
 
   <!-- Top Header Banner -->
   <rect x="1" y="1" width="918" height="44" class="header-bar" rx="5" />
-  <text x="24" y="28" class="badge-white" style="font-size: 13px;">RISTRIA v1.5.0 // 1 UNIFIED ENGINE · 3 ACCESS CHANNELS · 4 LAYERS</text>
+  <text x="24" y="28" class="badge-white" style="font-size: 13px;">RISTRIA v1.6.0 // 1 UNIFIED ENGINE · 3 ACCESS CHANNELS · 4 LAYERS</text>
   <text x="896" y="28" text-anchor="end" class="badge-white" style="fill: #5eead4;">1 CREDIT = 1 SEARCH + HIGHLIGHTS</text>
 
   <!-- 3 Access Channels Row -->
