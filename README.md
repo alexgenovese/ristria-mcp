@@ -280,16 +280,16 @@ The following table compares the published monthly list price required to execut
 
 ![Monthly cost comparison (chart drawn for the 14 October list, 100,000 searches; the table below is the 20 October list)](assets/cost-comparison.svg)
 
-| Monthly Workload (Searches with Extracted Passages) | **Ristria Plan & Published Price** | **Tavily Published Price** (`2 cr/search` on `advanced`) | **Exa AI Published Rate** (`$7 / 1k` searches) | **Firecrawl Published Plan** (`2 cr/search`) | **Calculated Cost Difference (Ristria vs Alternatives)** |
+| Monthly Workload (Searches with Extracted Passages) | **Ristria Plan & Published Price** | **Tavily Published Price** (`2 cr/search` on `advanced`) | **Exa AI Published Rate** (`Lite`, `$4 / 1k` searches, highlights included) | **Firecrawl Published Plan** (`2 cr/search`) | **Calculated Cost Difference (Ristria vs Alternatives)** |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **2,500 Searches / mo** | **Free Plan — `$0 / mo`** (`2,500` cr) | `$40 / mo` PAYG (`5,000` cr at `$0.008/cr`) | `$17.50 / mo` | Hobby Plan — `$19 / mo` (`5,000` cr) | **`$0` vs `$17.50–$40 / mo`** |
-| **8,000 Searches / mo** | **Starter Plan — `$19 / mo`** (`8,000` cr) | `$80–$128 / mo` (`16,000` cr at `$0.005–$0.008/cr`) | `$56 / mo` | Standard `$99 / mo` (`16,000` cr) |
-| **20,000 Searches / mo** | **Team Plan — `$49 / mo`** (`20,000` cr) | `$200–$320 / mo` (`40,000` cr) | `$140 / mo` | Standard `$99 / mo` (`40,000` cr; includes `50k` searches, so less per search at this volume) |
-| **60,000 Searches / mo** | **Scale Plan — `$149 / mo`** (`60,000` cr) | `$600–$960 / mo` (`120,000` cr) | `$420 / mo` | Growth `$399 / mo` (`120,000` cr) |
+| **2,500 Searches / mo** | **Free Plan — `$0 / mo`** (`2,500` cr) | `$40 / mo` PAYG (`5,000` cr at `$0.008/cr`) | `$10 / mo` | Hobby Plan — `$19 / mo` (`5,000` cr) | **`$0` vs `$10–$40 / mo`** |
+| **8,000 Searches / mo** | **Starter Plan — `$19 / mo`** (`8,000` cr) | `$80–$128 / mo` (`16,000` cr at `$0.005–$0.008/cr`) | `$32 / mo` | Standard `$99 / mo` (`16,000` cr) |
+| **20,000 Searches / mo** | **Team Plan — `$49 / mo`** (`20,000` cr) | `$200–$320 / mo` (`40,000` cr) | `$80 / mo` | Standard `$99 / mo` (`40,000` cr; includes `50k` searches, so less per search at this volume) |
+| **60,000 Searches / mo** | **Scale Plan — `$149 / mo`** (`60,000` cr) | `$600–$960 / mo` (`120,000` cr) | `$240 / mo` | Growth `$399 / mo` (`120,000` cr) |
 
-*Primary pricing sources (public list prices, verified 2026-10-14):*
+*Primary pricing sources (public list prices; Tavily and Firecrawl verified 2026-10-14, Exa 2026-10-22):*
 - *Tavily API Credit Weighting & Pricing (`basic` = 1 credit, `advanced` = 2 credits, PAYG `$0.008/credit`, subscription tiers): [`docs.tavily.com/documentation/api-credits`](https://docs.tavily.com/documentation/api-credits) and [`tavily.com/#pricing`](https://tavily.com/#pricing).*
-- *Exa AI API Pricing (`$7.00 / 1k` searches up to 25 results, `$1.00 / 1k` content pages): [`exa.ai/pricing`](https://exa.ai/pricing).*
+- *Exa AI API Pricing, Exa 3.0 of 2026-10-19 (`Lite` `$4.00 / 1k` searches with highlights included, `Auto` `$7.00 / 1k`, `$1.00 / 1k` content pages; verified 2026-10-22): [`exa.ai/pricing`](https://exa.ai/pricing).*
 - *Firecrawl Pricing & Credit Rules: [`firecrawl.dev/pricing`](https://www.firecrawl.dev/pricing).*
 
 ---
@@ -326,7 +326,7 @@ All benchmark results below were measured on live network traffic on **October 1
 
 ## 5. Legal & Comparative Methodology Notice (EU Directive 2006/114/EC & D.Lgs. 145/2007)
 
-1. **Objectivity & Verifiability:** All pricing figures and credit weights reported in Section 2 are public list prices taken from each provider's publicly accessible pricing documentation, verified on **2026-10-14**. Users can verify current workload calculations at any time using `npx -y -p @ristria/mcp ristria cost` or by inspecting [`src/cost-calculator.ts`](src/cost-calculator.ts).
+1. **Objectivity & Verifiability:** All pricing figures and credit weights reported in Section 2 are public list prices taken from each provider's publicly accessible pricing documentation, verified on **2026-10-14** (Tavily, Firecrawl) and **2026-10-22** (Exa). Users can verify current workload calculations at any time using `npx -y -p @ristria/mcp ristria cost` or by inspecting [`src/cost-calculator.ts`](src/cost-calculator.ts).
 2. **Workload Scope:** Cost comparisons reflect workloads where the AI agent requests search results together with extracted text passages (`1 credit` on Ristria vs `search_depth: "advanced"` at `2 credits` on Tavily and `2 credits` per search on Firecrawl). For basic snippet-only searches (`search_depth: "basic"`), Tavily charges `1 credit` per request. Enterprise custom volume agreements may differ from published self-serve tiers.
 3. **Benchmark Reproducibility:** Latency and relevance figures in Section 3 reflect point-in-time measurements recorded on October 15, 2026. Exa and Firecrawl were not tested. Search rankings and network latencies vary depending on geographic location, query phrasing, and upstream cache state. Methodology and raw results are available on request.
 4. **Trademarks:** *Tavily*, *Exa*, *Firecrawl*, *Claude*, *OpenAI*, *Cursor*, and *Windsurf* are trademarks or registered trademarks of their respective owners. Their inclusion is strictly nominative and descriptive for technical interoperability and objective price and benchmark comparison; Ristria is not affiliated with or endorsed by these third parties. If any published figure has changed, please open an issue and we will update the table promptly.
