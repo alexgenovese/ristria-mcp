@@ -43,11 +43,11 @@ export function compareProviderCosts(input: WorkloadEstimateInput) {
     researchSessions * (depth === 'pro' ? 15 : 4)
   const tavilyCost = tavilyCredits <= 1_000 ? 0 : roundTwo(tavilyCredits * 0.008)
 
-  const exaCost = roundTwo(
-    (searches / 1000) * 7 +
-      (extracts / 1000) * 1 +
-      (researchSessions / 1000) * (depth === 'pro' ? 15 : 12),
-  )
+  // Exa 3.0 (2026-10-19): Lite $4 and Auto $7 per 1k searches, highlights
+  // included in both; contents $1 per 1k pages; deep research $12 / $15 per 1k.
+  const exaExtras = (extracts / 1000) * 1 + (researchSessions / 1000) * (depth === 'pro' ? 15 : 12)
+  const exaCost = roundTwo((searches / 1000) * 4 + exaExtras)
+  const exaAutoCost = roundTwo((searches / 1000) * 7 + exaExtras)
 
   const firecrawlCredits =
     searches * 2 + extracts * 1 + researchSessions * (depth === 'pro' ? 10 : 6)
@@ -78,7 +78,7 @@ export function compareProviderCosts(input: WorkloadEstimateInput) {
   return {
     ristria: { plan: ristriaPlan, monthlyCostUsd: ristriaCost, creditsRequired: ristriaCredits },
     tavily: { monthlyCostUsd: tavilyCost, creditsRequired: tavilyCredits },
-    exa: { monthlyCostUsd: exaCost },
+    exa: { monthlyCostUsd: exaCost, autoMonthlyCostUsd: exaAutoCost },
     firecrawl: {
       plan: firecrawlPlan,
       monthlyCostUsd: firecrawlCost,
