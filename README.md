@@ -1,14 +1,14 @@
 # Ristria (`@ristria/mcp` & `ristria` CLI)
 
-**Multi-provider web and news search, hybrid ranking with recency, proof-count and entity-overlap boosts, token-budget packing (`max_tokens`), deterministic cross-source conflict detection, academic/dataset discovery, serverless PDF extraction, and headless rendering for JS SPAs, built for AI agents.**
+**Tavily and Exa sell 10 links with snippets. Ristria delivers deduplicated, version-verified, conflict-resolved context that cuts your agent's token bill by up to 60%.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0b7a6b.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-0f172a)](https://www.typescriptlang.org/)
 [![Node](https://img.shields.io/badge/Node-%3E%3D20-15803d)](https://nodejs.org/)
-[![Free Tier](https://img.shields.io/badge/Free_Plan-2%2C500_Credits%2Fmo-d94e1f)](https://ristria.com/pricing)
+[![Free Tier](https://img.shields.io/badge/Free_Plan-1%2C000_Credits%2Fmo-d94e1f)](https://ristria.com/pricing)
 
 - **Official Website & Interactive Workbench:** [`https://ristria.com`](https://ristria.com)
-- **Sign Up & Get a Free API Key (2,500 credits/month):** [`https://ristria.com/sign-up`](https://ristria.com/sign-up), then manage your keys at [`https://ristria.com/dashboard/api-keys`](https://ristria.com/dashboard/api-keys)
+- **Sign Up & Get a Free API Key (1,000 credits/month):** [`https://ristria.com/sign-up`](https://ristria.com/sign-up), then manage your keys at [`https://ristria.com/dashboard/api-keys`](https://ristria.com/dashboard/api-keys)
 - **Hosted MCP Endpoint (no install):** `https://api.ristria.com/mcp` — see [1.0](#10-hosted-mcp-server-no-install)
 - **Live Playground:** [`https://ristria.com/playground`](https://ristria.com/playground)
 - **Reproducible Benchmarks:** [`https://ristria.com/benchmarks`](https://ristria.com/benchmarks)
@@ -17,12 +17,15 @@
 
 ---
 
-## Free Developer Plan Promo — `2,500` Free Search Credits / Month
+## Free Developer Plan — `1,000` Free Search Credits / Month
 
 Every developer can start on the **Ristria Free Plan (`$0 / month`, no credit card required)** after signing up:
 
-- **`2,500` free credits renewed every month** (`1 credit` = `1 search with extracted BM25 passage highlights`, `1 URL/PDF extraction`, `1 site map`, or `1 academic/dataset query`).
-- **No `2x` surcharge on passage extraction:** Unlike APIs that charge 2 credits when requesting extracted passages (`search_depth: "advanced"`), Ristria includes URL-aware **Okapi BM25 highlights**, **`max_tokens` token-budget packing**, and **deterministic Cross-Source Conflict Detection** in **1 flat credit**.
+- **`1,000` free credits renewed every month** (`1 credit` = `1 search with Delta-compressed BM25 passage highlights`, `1 URL/PDF extraction`, `1 site map`, or `1 academic/dataset query`).
+- **3 Built-In Killer Features in 1 Flat Credit:**
+  1. **Delta Context Compression (`context_compression`):** 64-bit SimHash strips redundant boilerplate repeated across results `#2..#10`, returning only net-new (`delta`) passages and cutting LLM input tokens by **40–60%**.
+  2. **SDK Version & Deprecation Guard (`version_meta`):** Detects software/SDK versions (`detected_version`, `version_match`), flags `@deprecated` / legacy notices (`is_deprecated_warning`), and demotes outdated docs automatically.
+  3. **Deterministic Evidence Pinning & Conflict Detection (`evidence_bundle_hash` + `conflict_report`):** SHA-256 content hashes and automatic numeric/temporal conflict detection across sources.
 - **Get your key in two steps:** sign up at [`https://ristria.com/sign-up`](https://ristria.com/sign-up) with GitHub, Google or email (the email must be verified), then create a key at [`https://ristria.com/dashboard/api-keys`](https://ristria.com/dashboard/api-keys). Keys are shown once: copy yours right away.
 - **Every key belongs to a registered account.** Ristria doesn't issue anonymous keys: `POST /v1/keys/free` returns `410 KEY_ISSUANCE_DISABLED`.
 
@@ -41,7 +44,7 @@ Once you have created your `rs_live_...` key in the [dashboard](https://ristria.
 Ristria runs the MCP server for you at **`https://api.ristria.com/mcp`** (Streamable HTTP). You don't need Node.js or the `@ristria/mcp` package: point your client at the URL and authenticate with an API key from your Ristria account.
 
 **1. Create an account and an API key.**
-1. Sign up at [`https://ristria.com/sign-up`](https://ristria.com/sign-up) and verify your email. The Free plan includes 2,500 credits per month, no credit card.
+1. Sign up at [`https://ristria.com/sign-up`](https://ristria.com/sign-up) and verify your email. The Free plan includes 1,000 credits per month, no credit card.
 2. Open [`https://ristria.com/dashboard/api-keys`](https://ristria.com/dashboard/api-keys) and create a key. It is shown only once: copy it right away. The dashboard also shows the configuration snippets below with your key already filled in.
 3. Upgrade your plan or buy credit packs at [`https://ristria.com/dashboard/billing`](https://ristria.com/dashboard/billing).
 

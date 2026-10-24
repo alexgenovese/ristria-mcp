@@ -29,9 +29,9 @@ function wrapCloudResult(uri: string, res: { ok: boolean; data: unknown }) {
 server.registerTool(
   'growth_search_cascade',
   {
-    title: 'Ristria Web Search with Hybrid Ranking & Conflict Detection',
+    title: 'Ristria Web Search with Delta Context Compression, Version Guard & Conflict Detection',
     description:
-      'Search the web via Ristria Cloud with multi-provider web and news search, Okapi BM25 and hybrid ranking (recency, proof-count and entity-overlap boosts), max_tokens packing, and deterministic cross-source conflict detection. Returns Google People Also Ask questions and related searches at no extra cost; places, shopping, news, images and videos verticals are optional add-ons.',
+      'Search the web via Ristria Cloud with multi-provider web and news search, SimHash 64-bit Delta Context Compression (-40 to -60% LLM input tokens across multi-source passages), SDK Version & Deprecation Guard (version_meta), Deterministic Evidence Bundle Pinning (evidence_bundle_hash), max_tokens packing, and cross-source conflict detection. Returns Google People Also Ask questions and related searches at no extra cost; places, shopping, news, images and videos verticals are optional add-ons.',
     inputSchema: z.object({
       query: z.string().min(2).max(200),
       limit: z.number().int().min(1).max(20).default(10),
