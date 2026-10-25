@@ -42,7 +42,7 @@ server.registerTool(
       country: z.string().optional(),
       location: z.string().min(2).max(120).optional().describe('City or region for local results, e.g. "Milan, Lombardy, Italy"'),
       pages: z.number().int().min(1).max(3).default(1).describe('Google pages of 10 results to fetch; +1 credit per page after the first'),
-      include_serp_features: z.boolean().default(true).describe('Return People Also Ask questions and related searches (free)'),
+      include_serp_features: z.boolean().optional().describe('Return People Also Ask questions and related searches (free)'),
       include_verticals: z
         .array(z.enum(['places', 'shopping', 'news', 'images', 'videos']))
         .max(5)
