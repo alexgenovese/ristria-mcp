@@ -1,145 +1,113 @@
 #!/usr/bin/env node
 
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+// Ristria as a local stdio MCP server, for clients that cannot reach a remote server over HTTP.
+//
+// It is a bridge to the hosted server (https://api.ristria.com/mcp): tools/list and tools/call are forwarded as they
+// are, so the tools, their names (search, extract, research…), parameters and descriptions are always those of the
+// service. Nothing is defined here, nothing can drift. Clients that support remote servers can skip this package and
+// connect to the hosted URL directly (README §1).
+
+import fs from 'node:fs'
+import path from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { Server } from '@modelcontextprotocol/sdk/server/index.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
-import { z } from 'zod'
-import { callRistriaCloud } from './cloud-client.js'
+import { Client } from '@modelcontextprotocol/sdk/client/index.js'
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
+import { CallToolRequestSchema, ErrorCode, ListToolsRequestSchema, McpError } from '@modelcontextprotocol/sdk/types.js'
 
-const server = new McpServer({
-  name: 'ristria',
-  version: '1.6.0',
-})
+export const VERSION = '2.0.0'
 
-function wrapCloudResult(uri: string, res: { ok: boolean; data: unknown }) {
-  return {
-    isError: !res.ok,
-    content: [
-      {
-        type: 'resource' as const,
-        resource: {
-          uri,
-          mimeType: 'application/json' as const,
-          text: JSON.stringify(res.data),
-        },
-      },
-    ],
+const SETUP_HINT =
+  'Set RISTRIA_API_KEY to an API key: sign up at https://ristria.com/sign-up and create a key at https://app.ristria.com/keys (Free plan: 2,500 credits a month, no card).'
+
+export interface ProxyOptions {
+  apiKey?: string
+  /** The hosted MCP endpoint. Default: RISTRIA_MCP_URL, else RISTRIA_API_URL + /mcp, else https://api.ristria.com/mcp. */
+  url?: string
+}
+
+export function hostedMcpUrl(env: Record<string, string | undefined> = process.env): string {
+  if (env.RISTRIA_MCP_URL?.trim()) return env.RISTRIA_MCP_URL.trim()
+  const api = (env.RISTRIA_API_URL || env.STRATA_API_URL || 'https://api.ristria.com').trim().replace(/\/+$/, '')
+  return `${api}/mcp`
+}
+
+export function apiKeyFrom(env: Record<string, string | undefined> = process.env): string {
+  return (env.RISTRIA_API_KEY || env.STRATA_API_KEY || '').trim()
+}
+
+/** The stdio-side MCP server: every tools request goes to the hosted server with the caller's key. */
+export function createProxyServer(options: ProxyOptions = {}): Server {
+  const apiKey = (options.apiKey ?? apiKeyFrom()).trim()
+  const url = options.url ?? hostedMcpUrl()
+  let upstream: Promise<Client> | null = null
+
+  const connect = (): Promise<Client> => {
+    if (!apiKey) return Promise.reject(new McpError(ErrorCode.InvalidRequest, SETUP_HINT))
+    upstream ??= (async () => {
+      const client = new Client({ name: 'ristria-mcp', version: VERSION })
+      const transport = new StreamableHTTPClientTransport(new URL(url), {
+        requestInit: { headers: { Authorization: `Bearer ${apiKey}`, 'User-Agent': `ristria-mcp/${VERSION}` } },
+      })
+      await client.connect(transport)
+      return client
+    })().catch(err => {
+      // A failed connection is retried on the next request (network down, key fixed in the meantime).
+      upstream = null
+      throw err
+    })
+    return upstream
+  }
+
+  const server = new Server({ name: 'ristria', version: VERSION }, { capabilities: { tools: {} } })
+  // When the agent goes away, so does the connection to the hosted server.
+  server.onclose = () => {
+    const pending = upstream
+    upstream = null
+    void pending?.then(client => client.close()).catch(() => {})
+  }
+
+  server.setRequestHandler(ListToolsRequestSchema, async request => {
+    try {
+      return await (await connect()).listTools(request.params)
+    } catch (err) {
+      throw err instanceof McpError ? err : new McpError(ErrorCode.InternalError, `Ristria is not reachable at ${url}: ${messageOf(err)}`)
+    }
+  })
+
+  server.setRequestHandler(CallToolRequestSchema, async request => {
+    try {
+      return await (await connect()).callTool(request.params)
+    } catch (err) {
+      // A tool error the agent can read, instead of a broken transport.
+      return { isError: true, content: [{ type: 'text' as const, text: `Error: ${messageOf(err)}` }] }
+    }
+  })
+
+  return server
+}
+
+function messageOf(err: unknown): string {
+  return err instanceof Error ? err.message : String(err)
+}
+
+function resolveEntry(entry: string): string {
+  try {
+    return fs.realpathSync(entry)
+  } catch {
+    return path.resolve(entry)
   }
 }
 
-server.registerTool(
-  'growth_search_cascade',
-  {
-    title: 'Ristria Web Search with Delta Context Compression, Version Guard & Conflict Detection',
-    description:
-      'Search the web via Ristria Cloud with multi-provider web and news search, SimHash 64-bit Delta Context Compression (-40 to -60% LLM input tokens across multi-source passages), SDK Version & Deprecation Guard (version_meta), Deterministic Evidence Bundle Pinning (evidence_bundle_hash), max_tokens packing, and cross-source conflict detection. Returns Google People Also Ask questions and related searches at no extra cost; places, shopping, news, images and videos verticals are optional add-ons.',
-    inputSchema: z.object({
-      query: z.string().min(2).max(200),
-      limit: z.number().int().min(1).max(20).default(10),
-      category: z
-        .enum(['general', 'news', 'research_paper', 'github', 'pdf', 'company'])
-        .optional(),
-      language: z.string().default('en'),
-      country: z.string().optional(),
-      location: z.string().min(2).max(120).optional().describe('City or region for local results, e.g. "Milan, Lombardy, Italy"'),
-      pages: z.number().int().min(1).max(3).default(1).describe('Google pages of 10 results to fetch; +1 credit per page after the first'),
-      include_serp_features: z.boolean().optional().describe('Return People Also Ask questions and related searches (free)'),
-      include_verticals: z
-        .array(z.enum(['places', 'shopping', 'news', 'images', 'videos']))
-        .max(5)
-        .optional()
-        .describe('Extra Google verticals: +1 credit each, +2 for shopping'),
-      time_range: z.enum(['day', 'week', 'month', 'year']).optional(),
-      include_domains: z.array(z.string()).optional(),
-      include_domains_mode: z.enum(['restrict', 'prefer']).default('restrict'),
-      exclude_domains: z.array(z.string()).optional(),
-      include_highlights: z.boolean().default(true),
-      include_raw_content: z.boolean().default(false),
-      max_tokens: z.number().int().min(256).max(32000).optional(),
-    }),
-  },
-  async params => {
-    const res = await callRistriaCloud('/v1/search', params)
-    return wrapCloudResult('result://growth_search_cascade', res)
-  },
-)
+const isMainModule = Boolean(process.argv[1]) && import.meta.url === pathToFileURL(resolveEntry(process.argv[1])).href
 
-server.registerTool(
-  'growth_extract_content',
-  {
-    title: 'Extract Clean Markdown from HTML, /llms.txt, Scholarly HTML, or PDF',
-    description: 'Extract readable text/markdown from a URL via Ristria Cloud.',
-    inputSchema: z.object({
-      url: z.string().url(),
-      bypass_cache: z.boolean().default(false),
-      max_chars: z.number().int().min(500).max(50000).default(10000),
-    }),
-  },
-  async params => {
-    const res = await callRistriaCloud('/v1/extract', params)
-    return wrapCloudResult('result://growth_extract_content', res)
-  },
-)
-
-server.registerTool(
-  'growth_map',
-  {
-    title: 'Map Website URL Structure (<sitemapindex> + Concurrent BFS)',
-    description: 'Discover URLs on a website via Ristria Cloud.',
-    inputSchema: z.object({
-      url: z.string().url(),
-      max_depth: z.number().int().min(1).max(5).default(2),
-      max_breadth: z.number().int().min(1).max(100).default(20),
-      limit: z.number().int().min(1).max(200).default(50),
-      instructions: z.string().optional(),
-    }),
-  },
-  async params => {
-    const res = await callRistriaCloud('/v1/map', params)
-    return wrapCloudResult('result://growth_map', res)
-  },
-)
-
-server.registerTool(
-  'growth_find_similar',
-  {
-    title: 'Find Semantically & Structurally Similar Pages',
-    description: 'Find pages similar to a seed URL via Ristria Cloud.',
-    inputSchema: z.object({
-      url: z.string().url(),
-      limit: z.number().int().min(1).max(20).default(10),
-      exclude_source_domain: z.boolean().default(true),
-    }),
-  },
-  async params => {
-    const res = await callRistriaCloud('/v1/similar', params)
-    return wrapCloudResult('result://growth_find_similar', res)
-  },
-)
-
-server.registerTool(
-  'growth_scientific',
-  {
-    title: 'Search Academic Papers & AI Datasets (Open Scholarly Indexes & Public Dataset Hubs)',
-    description: 'Search academic papers and datasets via Ristria Cloud.',
-    inputSchema: z.object({
-      query: z.string().min(2).max(300),
-      mode: z.enum(['papers', 'datasets']).default('papers'),
-      category: z.string().optional(),
-      limit: z.number().int().min(1).max(25).default(10),
-    }),
-  },
-  async params => {
-    const res = await callRistriaCloud('/v1/scientific', params)
-    return wrapCloudResult('result://growth_scientific', res)
-  },
-)
-
-async function main() {
-  const transport = new StdioServerTransport()
-  await server.connect(transport)
+if (isMainModule) {
+  if (!apiKeyFrom()) process.stderr.write(`ristria-mcp: ${SETUP_HINT}\n`)
+  createProxyServer()
+    .connect(new StdioServerTransport())
+    .catch(err => {
+      process.stderr.write(`ristria-mcp: ${messageOf(err)}\n`)
+      process.exit(1)
+    })
 }
-
-main().catch(err => {
-  console.error('Fatal error:', err)
-  process.exit(1)
-})

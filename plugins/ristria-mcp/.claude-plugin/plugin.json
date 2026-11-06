@@ -1,11 +1,17 @@
 {
   "name": "ristria-mcp",
-  "version": "1.6.0",
-  "description": "Ristria MCP Server: multi-provider web and news search, hybrid ranking, deterministic conflict detection, serverless PDF extraction, and headless rendering for JS SPAs",
+  "version": "2.0.0",
+  "description": "Ristria MCP server: web search (DuckDuckGo order, read in a real browser), page extraction, site mapping, crawling, similar pages and research with cited sources. Needs RISTRIA_API_KEY.",
   "mcpServers": {
     "ristria": {
       "command": "npx",
-      "args": ["-y", "@ristria/mcp"]
+      "args": [
+        "-y",
+        "@ristria/mcp"
+      ],
+      "env": {
+        "RISTRIA_API_KEY": "${RISTRIA_API_KEY}"
+      }
     }
   }
 }

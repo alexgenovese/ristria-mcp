@@ -1,45 +1,35 @@
-# Ristria (`@ristria/mcp`) — Web Search, Hybrid Ranking & Extraction for AI Agents
+# Ristria (`@ristria/mcp`): web search, extraction and research for AI agents
 
-> Official Website & Playground: `https://ristria.com`
-> GitHub Repository (MCP & CLI Client): `https://github.com/alexgenovese/ristria-mcp`
-> Free plan: `1,000` free search credits/month (`$0/mo`, no credit card required). Sign-up with a verified email is required: create API keys at `https://ristria.com/dashboard/api-keys` after signing up at `https://ristria.com/sign-up`.
+> Website: https://ristria.com · Hosted MCP server: https://api.ristria.com/mcp · Free plan: 2,500 credits a month,
+> no card. API keys come from a registered account: sign up at https://ristria.com/sign-up, create a key at
+> https://app.ristria.com/keys.
 
-## Core Capabilities & Endpoints
+## What it does
 
-- `POST /v1/search` (`growth_search_cascade`): Real-time multi-provider web and news search plus academic and social sources, Okapi BM25 + `/v1/embeddings` reranking, hybrid ranking with recency, proof-count and entity-overlap boosts, deterministic Cross-Source Conflict Detection (`conflict_report`), `1.8s` fast-path BM25 passage extraction, and `max_tokens` context packing. Also returns Google People Also Ask questions and related searches (`serp_features`); `location`, `pages` (1-3) and `include_verticals` (`places`, `shopping`, `news`, `images`, `videos`) are optional. Cost: **1 credit** (highlights and SERP features included), +1 per extra page, +1 per vertical, +2 for shopping. Failed requests are not charged.
-- `POST /v1/scientific` (`growth_scientific`): Concurrent search across open scholarly indexes, preprint servers, and public dataset hubs. Cost: **1 credit**.
-- `POST /v1/extract` (`growth_extract_content`): Extracts clean Markdown from HTML, `/llms.txt`, scholarly HTML (`MathML` -> LaTeX), `.md`, and `.pdf` (serverless PDF extraction), with headless rendering for JS SPAs. Cost: **1 credit**.
-- `POST /v1/map` (`growth_map`): Discovers site structure via `/robots.txt`, `/sitemap.xml` (`<sitemapindex>`), and 4-worker concurrent BFS. Cost: **1 credit**.
-- `POST /v1/similar` (`growth_find_similar`): Seed URL profiling with lexical, BM25 and entity-overlap similarity. Cost: **1 credit**.
-- API keys: created only in the dashboard of a registered account (`https://ristria.com/dashboard/api-keys`). `POST /v1/keys/free` returns `410 KEY_ISSUANCE_DISABLED`; agents must ask their user for a key.
+- `search` (`POST /v1/search`): web search on DuckDuckGo read in a real browser, results in DuckDuckGo's order, DDGS
+  as the fallback; ranked passages, `max_tokens` packing, news, time range and domain filters. 1 credit, plus add-ons.
+- `extract` (`POST /v1/extract`): clean Markdown from HTML, PDF and `llms.txt`. 1 credit.
+- `extract_batch`: several URLs at once. 2 credits up to 10 URLs, then +1 every 5 URLs.
+- `map` (`POST /v1/map`): a site's URLs from robots, sitemaps and links. 1 credit.
+- `crawl` (`POST /v1/crawl`): map a site section and extract its pages. 5 credits.
+- `find_similar` (`POST /v1/similar`): pages similar to a URL. 1 credit.
+- `research` (`POST /v1/research`): several searches fused into ranked, cited sources and passages; no LLM-written
+  report. 3 credits (`mini`), 5 (`pro`).
+- `content_gap`: domain diversity of a results page. 1 credit.
+- `POST /v1/scientific`: papers and datasets (REST and CLI only). 1 credit.
 
-## Measured Benchmarks (Live Runs, October 15, 2026)
+Only successful requests are charged. Tool names before 2026-11-06 carried the prefix `growth_`
+(`growth_search_cascade`…); the hosted server still accepts them for a transition period.
 
-- **Warm Shared SerpCache Hit:** `2 ms` (`-99.8%` latency, `0` upstream calls)
-- **Cold Search + 3-Page BM25 Highlights (`s01` EN):** `1,926 ms` (`5/5` relevant, official `docs.python.org` #1-#2)
-- **Academic Paper Search (`s02` SIGIR 2009 RRF):** `1,929 ms` (`5/5` relevant, `0` upstream errors)
-- **Multilingual Italian Technical Docs (`s03`):** `2,340 ms` (`5/5` relevant on Ristria vs `0/5` relevant, off-topic results on Tavily)
-- **Negative Control (`s04` non-existent product):** `777 ms` (`0` false positives on Ristria vs `5` unrelated results on Tavily)
+## Plans
 
-Methodology and raw results are available on request.
-
-## Published Pricing Comparison (Searches with Extracted Passages)
-
-| Plan | Monthly Price | Credits / mo | Effective Rate | Published Equivalent on Tavily (`search_depth: "advanced"`, 2 cr/search) |
-| :--- | :--- | :--- | :--- | :--- |
-| **Free Sandbox** | `$0 / mo` | `1,000` | `$0.00 / 1k` | `$16` (`2,000` credits PAYG) |
-| **Starter** | `$19 / mo` | `8,000` | `$2.38 / 1k` | `$80–$128` (`16,000` credits) |
-| **Team** | `$49 / mo` | `20,000` | `$2.45 / 1k` | `$200–$320` (`40,000` credits) |
-| **Scale** | `$149 / mo` | `60,000` | `$2.48 / 1k` | `$600–$960` (`120,000` credits) |
-
-Extra credits cost `$2.50 / 1k` on every paid plan. Price list of 2026-10-20.
-
-Competitor prices are public list prices verified on 2026-10-14 ([`tavily.com/#pricing`](https://tavily.com/#pricing), [`docs.tavily.com/documentation/api-credits`](https://docs.tavily.com/documentation/api-credits)). Tavily is a trademark of its owner; Ristria is not affiliated with Tavily.
+Free $0 (2,500 credits), Starter $19 (8,000), Team $49 (20,000), Scale $149 (60,000) a month. No overage; Team and
+Scale can buy credit packs ($20 for 5,000 credits, $100 for 25,000, valid 12 months). Free: 10 operations a minute,
+2 heavy (`crawl`, `research`, `extract_batch`), 2 in parallel, same answer quality at a lower priority. Values in
+force: `GET https://api.ristria.com/v1/plans`.
 
 ## Links
 
-- Website Overview: `https://ristria.com`
-- Interactive Playground: `https://ristria.com/playground`
-- Full Benchmarks: `https://ristria.com/benchmarks`
-- Pricing & Cost Calculator: `https://ristria.com/pricing`
-- Developer Documentation: `https://ristria.com/docs`
+- Docs: https://ristria.com/docs
+- Pricing: https://ristria.com/pricing
+- Benchmarks: https://ristria.com/benchmarks

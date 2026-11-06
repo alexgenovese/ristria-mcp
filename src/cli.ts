@@ -15,22 +15,26 @@ Commands:
   search <query>       Web search with ranked passages (1 credit)
                        --limit N  --max-tokens N  --highlights
                        --category general|news|research_paper|github|pdf|company
+  research <topic>     Several searches fused into cited sources and passages
+                       (3 credits, 5 with --depth pro)  --depth mini|pro  --max-sources N
   scientific <query>   Academic papers and datasets (1 credit)  --limit N
   extract <url>        Clean Markdown from HTML, PDF or llms.txt (1 credit)  --max-chars N
   map <url>            Discover the URLs of a site (1 credit)  --limit N
+  crawl <url>          Map a site and extract its pages (5 credits)  --limit N
   similar <url>        Pages similar to a URL (1 credit)  --limit N
   cost                 Compare monthly costs with other providers, offline (free)
                        --searches N  --extracts N  --research N  --depth mini|pro
   help                 Show this help (also --help, -h)
 
 Environment:
-  RISTRIA_API_KEY      API key from https://ristria.com/dashboard/api-keys
-                       (sign up at https://ristria.com/sign-up)
+  RISTRIA_API_KEY      API key from https://app.ristria.com/keys
+                       (sign up at https://ristria.com/sign-up; Free: 2,500 credits a month)
   RISTRIA_API_URL      API base URL (default https://api.ristria.com)
 
 Results are JSON on stdout; errors are JSON on stderr with exit code 1.
 
-MCP server: "npx -y @ristria/mcp" runs Ristria as a stdio MCP server.
+MCP server: "npx -y @ristria/mcp" runs Ristria as a local stdio MCP server that forwards to
+https://api.ristria.com/mcp. Clients that support remote servers can use that URL directly.
 Setup for Claude Code, Codex, OpenCode, Cursor, Windsurf and others:
 https://github.com/alexgenovese/ristria-mcp#1-how-to-connect-ristria-to-every-supported-ai-agent
 `
@@ -102,6 +106,8 @@ export async function runRistriaCli(
     map: '/v1/map',
     similar: '/v1/similar',
     scientific: '/v1/scientific',
+    research: '/v1/research',
+    crawl: '/v1/crawl',
   }
   const route = routeMap[command]
   if (!route) {
@@ -112,7 +118,13 @@ export async function runRistriaCli(
   }
 
   const payload =
-    command === 'search' || command === 'scientific'
+    command === 'research'
+      ? {
+          input: target,
+          depth: flags.depth === 'pro' ? 'pro' : 'mini',
+          max_sources: Number(flags['max-sources']) || undefined,
+        }
+      : command === 'search' || command === 'scientific'
       ? {
           query: target,
           limit: Number(flags.limit) || 5,

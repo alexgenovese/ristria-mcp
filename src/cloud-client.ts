@@ -25,7 +25,7 @@ export async function callRistriaCloud(
       status: 401,
       data: {
         error: 'MISSING_RISTRIA_API_KEY',
-        message: 'Set RISTRIA_API_KEY in your environment. Sign up at https://ristria.com/sign-up and create a key at https://ristria.com/dashboard/api-keys (Free plan: 1,000 credits/month).',
+        message: 'Set RISTRIA_API_KEY in your environment. Sign up at https://ristria.com/sign-up and create a key at https://app.ristria.com/keys (Free plan: 2,500 credits a month, no card).',
       },
     }
   }
@@ -33,6 +33,7 @@ export async function callRistriaCloud(
   try {
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
+      'User-Agent': 'ristria-cli/2.0.0',
     }
     if (apiKey) {
       headers['Authorization'] = `Bearer ${apiKey}`
@@ -41,7 +42,8 @@ export async function callRistriaCloud(
       method: 'POST',
       headers,
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(options.timeoutMs ?? 20_000),
+      // Research and crawl can take up to a minute on the Free plan (it waits for a search IP).
+      signal: AbortSignal.timeout(options.timeoutMs ?? 90_000),
     })
     const data = await res.json().catch(() => ({ error: `HTTP ${res.status}` }))
     return { ok: res.ok, status: res.status, data }
