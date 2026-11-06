@@ -17,13 +17,15 @@ export function compareProviderCosts(input: WorkloadEstimateInput) {
 
   const ristriaCredits =
     searches * 1 + extracts * 1 + researchSessions * (depth === 'pro' ? 5 : 3)
+  // Price list of 2026-11-03 (engine docs/reference/credits.md): Free 2,500 credits, Starter $19 / 8,000, Team $49 /
+  // 20,000, Scale $149 / 60,000. No overage: beyond Scale, credit packs of 5,000 credits for $20 ($4 per 1k).
   let ristriaPlan: 'Free' | 'Starter' | 'Team' | 'Scale' = 'Free'
   let ristriaCost = 0
-  if (ristriaCredits <= 1_000) {
+  let ristriaPacks = 0
+  if (ristriaCredits <= 2_500) {
     ristriaPlan = 'Free'
     ristriaCost = 0
   } else if (ristriaCredits <= 8_000) {
-    // Price list of 2026-10-20: 8,000 / 20,000 / 60,000 credits, overage $2.50 per 1k.
     ristriaPlan = 'Starter'
     ristriaCost = 19
   } else if (ristriaCredits <= 20_000) {
@@ -34,7 +36,8 @@ export function compareProviderCosts(input: WorkloadEstimateInput) {
     ristriaCost = 149
   } else {
     ristriaPlan = 'Scale'
-    ristriaCost = roundTwo(149 + ((ristriaCredits - 60_000) / 1000) * 2.5)
+    ristriaPacks = Math.ceil((ristriaCredits - 60_000) / 5_000)
+    ristriaCost = roundTwo(149 + ristriaPacks * 20)
   }
 
   const tavilyCredits =
@@ -76,7 +79,7 @@ export function compareProviderCosts(input: WorkloadEstimateInput) {
       : 0
 
   return {
-    ristria: { plan: ristriaPlan, monthlyCostUsd: ristriaCost, creditsRequired: ristriaCredits },
+    ristria: { plan: ristriaPlan, monthlyCostUsd: ristriaCost, creditsRequired: ristriaCredits, creditPacks5k: ristriaPacks },
     tavily: { monthlyCostUsd: tavilyCost, creditsRequired: tavilyCredits },
     exa: { monthlyCostUsd: exaCost, autoMonthlyCostUsd: exaAutoCost },
     firecrawl: {
@@ -85,6 +88,7 @@ export function compareProviderCosts(input: WorkloadEstimateInput) {
       creditsRequired: firecrawlCredits,
     },
     savingsVsTavilyPct,
-    verifiedAt: '2026-10-14',
+    // Ristria prices of 2026-11-03; the other providers' list prices as checked on 2026-10-14 (Exa on 2026-10-19).
+    verifiedAt: '2026-11-06',
   }
 }

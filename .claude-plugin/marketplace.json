@@ -1,6 +1,6 @@
 {
   "name": "ristria",
-  "description": "Ristria — Multi-layer web search, hybrid ranking with token-budget packing, conflict detection, serverless PDF extraction, and headless JS SPA rendering, for Claude Code.",
+  "description": "Ristria for Claude Code: web search, page extraction, site mapping, crawling and research with cited sources.",
   "owner": {
     "name": "Alex Genovese",
     "url": "https://github.com/alexgenovese"
@@ -8,10 +8,16 @@
   "plugins": [
     {
       "name": "ristria-mcp",
-      "description": "Agent search & extraction tools: multi-provider web and news search plus academic and social sources, hybrid ranking with max_tokens packing, deterministic source conflict detection, serverless PDF extraction, headless rendering for JS SPAs, and site mapping.",
+      "description": "Web search in DuckDuckGo order read in a real browser, clean Markdown extraction, site mapping, crawling, similar pages and multi-step research with cited sources. Needs RISTRIA_API_KEY (Free: 2,500 credits a month).",
       "source": "./plugins/ristria-mcp",
       "category": "search",
-      "tags": ["search", "mcp", "hybrid-ranking", "conflict-detection", "rag"]
+      "tags": [
+        "search",
+        "mcp",
+        "extraction",
+        "crawl",
+        "research"
+      ]
     }
   ]
 }
