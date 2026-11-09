@@ -33,6 +33,7 @@ can put the key in the path: `https://api.ristria.com/mcp/<key>` (treat that URL
 | Cursor | `~/.cursor/mcp.json`: `{ "mcpServers": { "ristria": { "url": "https://api.ristria.com/mcp", "headers": { "Authorization": "Bearer <key>" } } } }` |
 | OpenAI Codex CLI | `~/.codex/config.toml`: `[mcp_servers.ristria]` with `url = "https://api.ristria.com/mcp"` and `bearer_token_env_var = "RISTRIA_API_KEY"` |
 | OpenCode | `~/.config/opencode/opencode.json`, see below |
+| Pi | `~/.pi/agent/mcp-adapter.json`: `{ "mcpServers": { "ristria": { "url": "https://api.ristria.com/mcp", "headers": { "Authorization": "Bearer <key>" }, "directTools": true } } }`; the tools show up as `ristria_search`, `ristria_map`, … |
 | Windsurf | `~/.codeium/windsurf/mcp_config.json`: `{ "mcpServers": { "ristria": { "serverUrl": "https://api.ristria.com/mcp/<key>" } } }` |
 | n8n (MCP Client Tool node) | Transport HTTP Streamable, endpoint `https://api.ristria.com/mcp`, Bearer auth with the key |
 
@@ -81,6 +82,7 @@ Claude Desktop (`claude_desktop_config.json`), Cline and Roo Code (`cline_mcp_se
 
 | MCP tool | What it does | Credits |
 | :--- | :--- | :--- |
+| `web_search` | The same search with its defaults: `query`, `intent`, `limit` and `time_range` only, for agents that see a short tool list | 1 |
 | `search` | Web search with ranked passages; options for news, time range, domains, `max_tokens` packing | 1, plus add-ons (extra pages, verticals) |
 | `extract` | Clean Markdown from a URL (HTML, PDF, `llms.txt`) | 1 |
 | `extract_batch` | Several URLs at once | 2 up to 10 URLs, then +1 every 5 URLs |
@@ -89,6 +91,28 @@ Claude Desktop (`claude_desktop_config.json`), Cline and Roo Code (`cline_mcp_se
 | `find_similar` | Pages similar to a URL | 1 |
 | `research` | Several searches fused into cited sources and passages | 3 (`mini`), 5 (`pro`) |
 | `content_gap` | Domain diversity of a results page | 1 |
+
+Pass `intent` on `search`, `web_search` and `research`: one sentence on what you need and what you will do with it.
+
+### Which tool agents pick
+
+Measured on 2026-11-09 with plain requests that name no tool, 10 per agent:
+
+| Request | Tool | Claude Code | Pi (Gemini 3.8 Flash) | OpenCode (Qwen 3.5) |
+| :--- | :--- | :--- | :--- | :--- |
+| A fact, docs, an error | `web_search` / `search` | yes | yes | usually its built-in `websearch` |
+| Read a given URL | `extract` | yes | yes | its built-in `webfetch` |
+| Compare options | `research` | yes | rarely | rarely |
+| List a site's pages | `map` | yes | yes | its built-in `webfetch` |
+| Sites like a URL | `find_similar` | yes | yes | sometimes |
+| News, "this week/month" | `search` with `time_range` | yes | yes | its built-in `websearch` |
+
+With OpenCode and many MCP servers enabled, Ristria often does not make the short tool list OpenCode shows the model,
+and the built-in web search wins. Name Ristria in the prompt or in `AGENTS.md` ("use the Ristria tools for web
+search"), or deny the built-in web tools: `"permission": { "websearch": "deny", "webfetch": "deny" }`.
+
+For comparisons, ask for `research` by name when the agent does not pick it: one call returns the sources of several
+searches, instead of many separate searches.
 
 Only successful requests are charged. Full price list and add-ons: [ristria.com/pricing](https://ristria.com/pricing).
 

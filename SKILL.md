@@ -53,17 +53,21 @@ curl -s -X POST https://api.ristria.com/v1/search \
 
 | Need | MCP tool | CLI / REST | Credits |
 | :--- | :--- | :--- | :--- |
-| Find pages on a topic | `search` | `ristria search`, `POST /v1/search` | 1 |
+| Find pages on a topic | `web_search` or `search` (filters) | `ristria search`, `POST /v1/search` | 1 |
+| Recent news, "this week/month" | `search` or `web_search` with `time_range` | `ristria search`, `POST /v1/search` | 1 |
 | Read one page as Markdown | `extract` | `ristria extract`, `POST /v1/extract` | 1 |
 | Read several pages | `extract_batch` | — | 2 up to 10 URLs |
 | List a site's URLs | `map` | `ristria map`, `POST /v1/map` | 1 |
 | Map and read a site section | `crawl` | `ristria crawl`, `POST /v1/crawl` | 5 |
 | Pages like a given URL | `find_similar` | `ristria similar`, `POST /v1/similar` | 1 |
-| A topic from several angles, with cited sources | `research` | `ristria research`, `POST /v1/research` | 3, or 5 with `depth: "pro"` |
+| Compare options, or a topic from several angles, with cited sources | `research` | `ristria research`, `POST /v1/research` | 3, or 5 with `depth: "pro"` |
 | Papers and datasets | — | `ristria scientific`, `POST /v1/scientific` | 1 |
 
 Tips:
 
+- Pass `intent` on every search and research call: one sentence on what you need and what you will do with it.
+- One good search is usually enough: read the best result with `extract` before searching again.
+- To list a site's pages use `map`, not your own HTTP fetch of the HTML.
 - Prefer `search` with `max_tokens` over `extract` on every result: you get the matching passages in one call.
 - `research` returns sources and passages, not a written answer: write the synthesis yourself and cite the sources.
 - On the Free plan, send at most 2 calls at once and 10 a minute (2 a minute for `crawl`, `research`,
