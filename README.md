@@ -17,7 +17,7 @@ Website: [ristria.com](https://ristria.com) · Docs: [ristria.com/docs](https://
 1. Sign up at [ristria.com/sign-up](https://ristria.com/sign-up) (GitHub, Google or email; the email must be verified).
 2. Create a key at [app.ristria.com/keys](https://app.ristria.com/keys). It is shown once: copy it right away.
 
-The **Free plan** gives 2,500 credits a month, no card needed. Every key belongs to a registered account: there are no
+The **Free plan** gives 1,500 credits a month; a card check unlocks them, with no charge. Every key belongs to a registered account: there are no
 anonymous keys.
 
 ## 1. Connect your agent
@@ -143,18 +143,18 @@ npx -p @ristria/mcp ristria cost --searches 20000 --extracts 5000 --research 200
 
 ## 4. Plans and limits
 
-Price list of 2026-11-03. Values in force: `GET https://api.ristria.com/v1/plans`.
+Price list of 2026-11-30. Values in force: `GET https://api.ristria.com/v1/plans`.
 
 | Plan | Price | Credits a month | Operations a minute (standard / heavy) | In parallel |
 | :--- | :--- | :--- | :--- | :--- |
-| Free | $0, no card | 2,500 | 10 / 2 | 2 |
-| Starter | $19 | 8,000 | 60 / 10 | 5 |
-| Team | $49 | 20,000 | 150 / 25 | 10 |
-| Scale | $149 | 60,000 | 300 / 50 | 20 |
+| Free | $0, card check (no charge) | 1,500 | 20 / 3 | 2 |
+| Starter | $29 | 8,000 | 60 / 10 | 5 |
+| Team | $75 | 20,000 | 150 / 25 | 10 |
+| Scale | $225 | 60,000 | 300 / 50 | 20 |
 
 - Heavy operations are `crawl`, `research` and `extract_batch`.
 - There is no overage. When the credits run out, requests get HTTP 402 until the next month. Team and Scale can also
-  buy credit packs: 5,000 credits for $20 or 25,000 for $100, valid 12 months.
+  buy credit packs: 5,000 credits for $30 or 25,000 for $150, valid 12 months.
 - Free runs the same pipeline as the paid plans, with the same answer quality, at a lower priority: when the search
   capacity is busy it waits longer.
 

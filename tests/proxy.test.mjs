@@ -6,7 +6,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
-import { createProxyServer, hostedMcpUrl, VERSION } from '../dist/index.js'
+import { createProxyServer, startProxyServer, hostedMcpUrl, VERSION } from '../dist/index.js'
 
 // A stand-in for https://api.ristria.com/mcp: stateless Streamable HTTP, one tool, and the requests it saw.
 async function fakeHosted(t) {
@@ -15,7 +15,7 @@ async function fakeHosted(t) {
     seen.push({ auth: req.headers.authorization, ua: req.headers['user-agent'] })
     let raw = ''
     for await (const c of req) raw += c
-    const mcp = new McpServer({ name: 'ristria', version: 'test' })
+    const mcp = new McpServer({ name: 'ristria', version: 'test' }, { instructions: 'Pass intent on every search.' })
     mcp.registerTool('search', { description: 'Search the web', inputSchema: { query: z.string() } }, async ({ query }) => ({
       content: [{ type: 'text', text: `results for ${query}` }],
     }))
@@ -65,6 +65,19 @@ test('an unreachable server gives the agent a readable tool error, not a broken 
   const out = await client.callTool({ name: 'search', arguments: { query: 'x' } })
   assert.equal(out.isError, true)
   assert.match(out.content[0].text, /^Error: /)
+})
+
+test('startProxyServer hands the agent the hosted server instructions', async t => {
+  const hosted = await fakeHosted(t)
+  const client = await connectTo(t, await startProxyServer({ apiKey: 'k', url: hosted.url }))
+  assert.equal(client.getInstructions(), 'Pass intent on every search.')
+  assert.equal((await client.callTool({ name: 'search', arguments: { query: 'a' } })).content[0].text, 'results for a')
+})
+
+test('startProxyServer still starts when the hosted server is unreachable, without instructions', async t => {
+  const client = await connectTo(t, await startProxyServer({ apiKey: 'k', url: 'http://127.0.0.1:9/mcp' }, 2_000))
+  assert.equal(client.getInstructions(), undefined)
+  assert.equal((await client.callTool({ name: 'search', arguments: { query: 'x' } })).isError, true)
 })
 
 test('the hosted URL follows RISTRIA_MCP_URL, then RISTRIA_API_URL', () => {

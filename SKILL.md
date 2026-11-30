@@ -5,8 +5,8 @@ description: Use Ristria for web search (DuckDuckGo order, read in a real browse
 
 # Ristria for agents
 
-Website: `https://ristria.com`. Ristria needs an API key from a registered account. The Free plan gives 2,500 credits a
-month, no card.
+Website: `https://ristria.com`. Ristria needs an API key from a registered account. The Free plan gives 1,500 credits a
+month, unlocked by a card check with no charge.
 
 ## Step 1: get an API key from your user
 
