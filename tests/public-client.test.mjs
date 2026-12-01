@@ -26,14 +26,14 @@ async function startMockCloud(t) {
 test('Ristria thin client computes the list-price cost comparison and proxies CLI commands to Ristria Cloud', async t => {
   const costRes = await runRistriaCli(['cost', '--searches', '100000'], {})
   assert.equal(costRes.exitCode, 0)
-  // 100,000 searches on the 2026-11-03 list: Scale (60,000 credits) plus 8 packs of 5,000 credits at $20.
+  // 100,000 searches on the 2026-11-30 list: Scale (60,000 credits, $225) plus 8 packs of 5,000 credits at $30.
   assert.equal(costRes.data.ristria.plan, 'Scale')
   assert.equal(costRes.data.ristria.creditPacks5k, 8)
-  assert.equal(costRes.data.ristria.monthlyCostUsd, 309)
-  assert.ok(costRes.data.savingsVsTavilyPct >= 80) // $309 vs $1,600 on Tavily advanced search
-  // Free covers 2,500 credits a month.
-  assert.equal((await runRistriaCli(['cost', '--searches', '2500'], {})).data.ristria.plan, 'Free')
-  assert.equal((await runRistriaCli(['cost', '--searches', '2501'], {})).data.ristria.plan, 'Starter')
+  assert.equal(costRes.data.ristria.monthlyCostUsd, 465)
+  assert.ok(costRes.data.savingsVsTavilyPct >= 70) // $465 vs $1,600 on Tavily advanced search
+  // Free covers 1,500 credits a month.
+  assert.equal((await runRistriaCli(['cost', '--searches', '1500'], {})).data.ristria.plan, 'Free')
+  assert.equal((await runRistriaCli(['cost', '--searches', '1501'], {})).data.ristria.plan, 'Starter')
 
   const missingKey = await callRistriaCloud('/v1/search', { query: 'test' }, { apiKey: '' })
   assert.equal(missingKey.ok, false)

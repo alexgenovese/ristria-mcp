@@ -28,7 +28,7 @@ Commands:
 
 Environment:
   RISTRIA_API_KEY      API key from https://app.ristria.com/keys
-                       (sign up at https://ristria.com/sign-up; Free: 2,500 credits a month)
+                       (sign up at https://ristria.com/sign-up; Free: 1,500 credits a month)
   RISTRIA_API_URL      API base URL (default https://api.ristria.com)
 
 Results are JSON on stdout; errors are JSON on stderr with exit code 1.

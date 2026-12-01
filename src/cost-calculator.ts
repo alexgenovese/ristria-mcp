@@ -17,27 +17,27 @@ export function compareProviderCosts(input: WorkloadEstimateInput) {
 
   const ristriaCredits =
     searches * 1 + extracts * 1 + researchSessions * (depth === 'pro' ? 5 : 3)
-  // Price list of 2026-11-03 (engine docs/reference/credits.md): Free 2,500 credits, Starter $19 / 8,000, Team $49 /
-  // 20,000, Scale $149 / 60,000. No overage: beyond Scale, credit packs of 5,000 credits for $20 ($4 per 1k).
+  // Price list of 2026-11-30 (engine docs/reference/credits.md, GET /v1/plans): Free 1,500 credits, Starter $29 / 8,000,
+  // Team $75 / 20,000, Scale $225 / 60,000. No overage: beyond Scale, credit packs of 5,000 credits for $30 ($6 per 1k).
   let ristriaPlan: 'Free' | 'Starter' | 'Team' | 'Scale' = 'Free'
   let ristriaCost = 0
   let ristriaPacks = 0
-  if (ristriaCredits <= 2_500) {
+  if (ristriaCredits <= 1_500) {
     ristriaPlan = 'Free'
     ristriaCost = 0
   } else if (ristriaCredits <= 8_000) {
     ristriaPlan = 'Starter'
-    ristriaCost = 19
+    ristriaCost = 29
   } else if (ristriaCredits <= 20_000) {
     ristriaPlan = 'Team'
-    ristriaCost = 49
+    ristriaCost = 75
   } else if (ristriaCredits <= 60_000) {
     ristriaPlan = 'Scale'
-    ristriaCost = 149
+    ristriaCost = 225
   } else {
     ristriaPlan = 'Scale'
     ristriaPacks = Math.ceil((ristriaCredits - 60_000) / 5_000)
-    ristriaCost = roundTwo(149 + ristriaPacks * 20)
+    ristriaCost = roundTwo(225 + ristriaPacks * 30)
   }
 
   const tavilyCredits =
@@ -88,7 +88,7 @@ export function compareProviderCosts(input: WorkloadEstimateInput) {
       creditsRequired: firecrawlCredits,
     },
     savingsVsTavilyPct,
-    // Ristria prices of 2026-11-03; the other providers' list prices as checked on 2026-10-14 (Exa on 2026-10-19).
-    verifiedAt: '2026-11-06',
+    // Ristria prices of 2026-11-30; the other providers' list prices as checked on 2026-10-14 (Exa on 2026-10-19).
+    verifiedAt: '2026-11-30',
   }
 }

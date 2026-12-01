@@ -25,7 +25,7 @@ export async function callRistriaCloud(
       status: 401,
       data: {
         error: 'MISSING_RISTRIA_API_KEY',
-        message: 'Set RISTRIA_API_KEY in your environment. Sign up at https://ristria.com/sign-up and create a key at https://app.ristria.com/keys (Free plan: 2,500 credits a month, no card).',
+        message: 'Set RISTRIA_API_KEY in your environment. Sign up at https://ristria.com/sign-up and create a key at https://app.ristria.com/keys (Free plan: 1,500 credits a month, unlocked by a card check with no charge).',
       },
     }
   }

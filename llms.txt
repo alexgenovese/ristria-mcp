@@ -1,7 +1,7 @@
 # Ristria (`@ristria/mcp`): web search, extraction and research for AI agents
 
-> Website: https://ristria.com · Hosted MCP server: https://api.ristria.com/mcp · Free plan: 2,500 credits a month,
-> no card. API keys come from a registered account: sign up at https://ristria.com/sign-up, create a key at
+> Website: https://ristria.com · Hosted MCP server: https://api.ristria.com/mcp · Free plan: 1,500 credits a month,
+> unlocked by a card check with no charge. API keys come from a registered account: sign up at https://ristria.com/sign-up, create a key at
 > https://app.ristria.com/keys.
 
 ## What it does
@@ -23,9 +23,9 @@ Only successful requests are charged. Tool names before 2026-11-06 carried the p
 
 ## Plans
 
-Free $0 (2,500 credits), Starter $19 (8,000), Team $49 (20,000), Scale $149 (60,000) a month. No overage; Team and
-Scale can buy credit packs ($20 for 5,000 credits, $100 for 25,000, valid 12 months). Free: 10 operations a minute,
-2 heavy (`crawl`, `research`, `extract_batch`), 2 in parallel, same answer quality at a lower priority. Values in
+Free $0 (1,500 credits), Starter $29 (8,000), Team $75 (20,000), Scale $225 (60,000) a month. No overage; Team and
+Scale can buy credit packs ($30 for 5,000 credits, $150 for 25,000, valid 12 months). Free: 20 operations a minute,
+3 heavy (`crawl`, `research`, `extract_batch`), 2 in parallel, same answer quality at a lower priority. Values in
 force: `GET https://api.ristria.com/v1/plans`.
 
 ## Links
