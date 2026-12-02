@@ -16,7 +16,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
 import { CallToolRequestSchema, ErrorCode, ListToolsRequestSchema, McpError } from '@modelcontextprotocol/sdk/types.js'
 
-export const VERSION = '2.0.0'
+export const VERSION = '2.0.1'
 
 const SETUP_HINT =
   'Set RISTRIA_API_KEY to an API key: sign up at https://ristria.com/sign-up and create a key at https://app.ristria.com/keys (Free plan: 1,500 credits a month, unlocked by a card check with no charge).'
