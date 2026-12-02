@@ -22,7 +22,39 @@ anonymous keys.
 
 ## 1. Connect your agent
 
-### 1.1 Hosted server (recommended, nothing to install)
+Copy this prompt, replace `<your key>` with your API key, and paste it into your agent's chat. The agent adds Ristria
+to its own settings.
+
+```text
+Connect Ristria to yourself as an MCP server, for all my projects.
+
+- Ristria is a hosted MCP server: https://api.ristria.com/mcp (Streamable HTTP).
+- It needs the header "Authorization: Bearer <your key>".
+- Name the server "ristria".
+- If you cannot connect to remote MCP servers, use the local server instead: the command
+  "npx -y @ristria/mcp" with the environment variable RISTRIA_API_KEY set to the same key.
+
+When you are done, tell me whether I need to restart you. After the restart, check that the "web_search" tool
+is listed and run one test search.
+```
+
+| Agent | Where to paste the prompt | Restart |
+| :--- | :--- | :--- |
+| Claude Code | the chat in your terminal | start a new session |
+| Codex CLI | the chat in your terminal | start a new session |
+| OpenCode | the chat in your terminal | restart OpenCode |
+| Cursor | the Agent chat | reload the window |
+| Windsurf | the Cascade chat | reload the window |
+| Cline, Roo Code | the chat in VS Code | none |
+| Pi | the chat in your terminal | start a new session |
+
+Then ask your agent something current, for example "What changed in the latest Node.js release? Use Ristria."
+The prompt puts your key into your agent's configuration file on your computer. Treat that file like a password.
+
+<details>
+<summary>Manual setup: configuration for each client</summary>
+
+#### Hosted server (recommended, nothing to install)
 
 `https://api.ristria.com/mcp`, Streamable HTTP, with `Authorization: Bearer <key>`. Clients that cannot send headers
 can put the key in the path: `https://api.ristria.com/mcp/<key>` (treat that URL like a password).
@@ -53,7 +85,7 @@ OpenCode:
 }
 ```
 
-### 1.2 Local stdio server (for clients without remote MCP)
+#### Local stdio server (for clients without remote MCP)
 
 `npx -y @ristria/mcp` starts a local stdio MCP server that forwards every request to `https://api.ristria.com/mcp`
 with your key. The tools, their parameters and descriptions are the hosted server's own, so they are always current.
@@ -77,6 +109,8 @@ Claude Desktop (`claude_desktop_config.json`), Cline and Roo Code (`cline_mcp_se
 | `RISTRIA_API_KEY` | Your API key (required). |
 | `RISTRIA_MCP_URL` | MCP endpoint, default `https://api.ristria.com/mcp`. |
 | `RISTRIA_API_URL` | API base URL, default `https://api.ristria.com`; the MCP endpoint is its `/mcp` when `RISTRIA_MCP_URL` is not set. |
+
+</details>
 
 ## 2. Tools and credits
 
