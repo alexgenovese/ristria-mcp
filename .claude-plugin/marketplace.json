@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "ristria-mcp",
-      "description": "Web search in DuckDuckGo order read in a real browser, clean Markdown extraction, site mapping, crawling, similar pages and multi-step research with cited sources. Needs RISTRIA_API_KEY (Free: 1,500 credits a month).",
+      "description": "Web search in search-engine order read in a real browser, clean Markdown extraction, site mapping, crawling, similar pages and multi-step research with cited sources. Needs RISTRIA_API_KEY (Free: 1,500 credits a month).",
       "source": "./plugins/ristria-mcp",
       "category": "search",
       "tags": [

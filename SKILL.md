@@ -1,6 +1,6 @@
 ---
 name: ristria-search
-description: Use Ristria for web search (DuckDuckGo order, read in a real browser), clean page extraction, site mapping, crawling, similar pages and multi-step research with cited sources, via the hosted MCP server, the ristria CLI or the REST API.
+description: Use Ristria for web search (search-engine order, read in a real browser), clean page extraction, site mapping, crawling, similar pages and multi-step research with cited sources, via the hosted MCP server, the ristria CLI or the REST API.
 ---
 
 # Ristria for agents

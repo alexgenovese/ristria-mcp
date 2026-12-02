@@ -3,8 +3,8 @@
 Web search, page extraction, site mapping, crawling and multi-step research for AI agents, over MCP, a command line
 or a REST API.
 
-- Search results come from DuckDuckGo read in a real browser, in DuckDuckGo's order, with a second DuckDuckGo source
-  (DDGS) when the browser does not answer.
+- Search results are read from a search engine in a real browser and keep the search engine's order, with a second
+  source when the browser does not answer.
 - Extraction returns clean Markdown from HTML, PDF and `llms.txt`.
 - `research` runs several searches and returns ranked, cited sources with their passages. There is no LLM in the
   service: it never writes a report for you, your agent does.
@@ -176,7 +176,7 @@ check the providers' pages before you decide.
 | Free each month | 1,500 credits | 1,000 credits | $10 of usage | 1,000 credits |
 | 1,000 searches | $3.63–3.75 (plans) | $8 pay-as-you-go, $5 on the largest plan (basic search) | $4 (lite) to $7 (auto), page contents billed apart | $1.20–7.60 depending on plan (2 credits a search) |
 | 1,000 page extractions | $3.63–3.75 | $1.60 pay-as-you-go, $1 on the largest plan | $1 per content type | $0.60–3.80 depending on plan |
-| Search results | DuckDuckGo order read in a real browser, with ranked passages of each page | Own ranking with page content | Own neural index | Search results, scraping billed apart |
+| Search results | Search-engine order read in a real browser, with ranked passages of each page | Own ranking with page content | Own neural index | Search results, scraping billed apart |
 | MCP server | Hosted, plus `npx @ristria/mcp` | Yes | Yes | Yes |
 
 What Ristria does differently:

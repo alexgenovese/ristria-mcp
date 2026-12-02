@@ -1,7 +1,7 @@
 {
   "name": "ristria-mcp",
   "version": "2.0.0",
-  "description": "Ristria MCP server: web search (DuckDuckGo order, read in a real browser), page extraction, site mapping, crawling, similar pages and research with cited sources. Needs RISTRIA_API_KEY.",
+  "description": "Ristria MCP server: web search (search-engine order, read in a real browser), page extraction, site mapping, crawling, similar pages and research with cited sources. Needs RISTRIA_API_KEY.",
   "mcpServers": {
     "ristria": {
       "command": "npx",
