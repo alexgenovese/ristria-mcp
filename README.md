@@ -166,6 +166,27 @@ Price list of 2026-11-30. Values in force: `GET https://api.ristria.com/v1/plans
   `POST /v1/scientific`).
 - Old `STRATA_API_KEY` and `STRATA_API_URL` variables still work as fallbacks.
 
+## Ristria, Tavily, Exa and Firecrawl
+
+List prices read on 2026-12-01 from each provider's pricing page, in USD, without enterprise contracts. Prices change:
+check the providers' pages before you decide.
+
+| | Ristria | Tavily | Exa | Firecrawl |
+| :--- | :--- | :--- | :--- | :--- |
+| Free each month | 1,500 credits | 1,000 credits | $10 of usage | 1,000 credits |
+| 1,000 searches | $3.63–3.75 (plans) | $8 pay-as-you-go, $5 on the largest plan (basic search) | $4 (lite) to $7 (auto), page contents billed apart | $1.20–7.60 depending on plan (2 credits a search) |
+| 1,000 page extractions | $3.63–3.75 | $1.60 pay-as-you-go, $1 on the largest plan | $1 per content type | $0.60–3.80 depending on plan |
+| Search results | DuckDuckGo order read in a real browser, with ranked passages of each page | Own ranking with page content | Own neural index | Search results, scraping billed apart |
+| MCP server | Hosted, plus `npx @ristria/mcp` | Yes | Yes | Yes |
+
+What Ristria does differently:
+- **Hosted in the EU, under the GDPR.** The API and the database run on Google Cloud in the European Union. The service is operated by Growth Marketing srl (Italy), which acts as your processor for API data ([privacy policy](https://ristria.com/privacy)). Search questions go to the search engines without your name or account.
+- **Fewer tokens for your agent.** Responses carry ranked passages, not whole pages: 64% fewer tokens than raw results (measured 2026-10-30). On long pages `extract` can return the outline (`toc`) and then one `section`, up to 87% fewer characters.
+- **Results in the search engine's order.** The order is not re-ranked by a model.
+- **Passages chosen for the agent's `intent`.** You pass one sentence on what you need, and the passages of each page are chosen for it.
+- **`research` returns sources and passages, never a written report.** There is no LLM in the service, so your agent writes the answer.
+- **No overage.** When the credits run out, requests stop with HTTP 402 instead of a surprise bill.
+
 ## Cost comparisons
 
 `ristria cost` compares a workload's monthly cost on Ristria with the list prices that Tavily, Exa and Firecrawl
