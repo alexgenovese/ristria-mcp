@@ -6,8 +6,8 @@
 
 ## What it does
 
-- `search` (`POST /v1/search`): web search on DuckDuckGo read in a real browser, results in DuckDuckGo's order, DDGS
-  as the fallback; ranked passages, `max_tokens` packing, news, time range and domain filters. 1 credit, plus add-ons.
+- `search` (`POST /v1/search`): web search read from a search engine in a real browser, results in the search engine's order,
+  with a second source as the fallback; ranked passages, `max_tokens` packing, news, time range and domain filters. 1 credit, plus add-ons.
 - `extract` (`POST /v1/extract`): clean Markdown from HTML, PDF and `llms.txt`. 1 credit.
 - `extract_batch`: several URLs at once. 2 credits up to 10 URLs, then +1 every 5 URLs.
 - `map` (`POST /v1/map`): a site's URLs from robots, sitemaps and links. 1 credit.

@@ -85,3 +85,10 @@ test('the hosted URL follows RISTRIA_MCP_URL, then RISTRIA_API_URL', () => {
   assert.equal(hostedMcpUrl({ RISTRIA_API_URL: 'http://localhost:8787/' }), 'http://localhost:8787/mcp')
   assert.equal(hostedMcpUrl({ RISTRIA_MCP_URL: 'https://x.test/mcp/k', RISTRIA_API_URL: 'http://y' }), 'https://x.test/mcp/k')
 })
+
+test('npx @ristria/mcp finds the server: a bin is named after the unscoped package name', async () => {
+  const { readFileSync } = await import('node:fs')
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+  assert.equal(pkg.bin[pkg.name.split('/').pop()], 'dist/index.js')
+  assert.ok(pkg.description.length <= 255, 'npm cuts descriptions at 255 characters')
+})
