@@ -79,8 +79,8 @@ export async function runRistriaCli(
   if (!command || command === 'help' || command === '--help' || command === '-h') {
     return { exitCode: 0, data: null, text: HELP_TEXT }
   }
-  const apiKey = env.RISTRIA_API_KEY || env.STRATA_API_KEY
-  const apiUrl = env.RISTRIA_API_URL || env.STRATA_API_URL || 'https://api.ristria.com'
+  const apiKey = env.RISTRIA_API_KEY
+  const apiUrl = env.RISTRIA_API_URL || 'https://api.ristria.com'
 
   if (command === 'cost') {
     const data = compareProviderCosts({

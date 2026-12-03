@@ -33,12 +33,12 @@ export interface ProxyOptions {
 
 export function hostedMcpUrl(env: Record<string, string | undefined> = process.env): string {
   if (env.RISTRIA_MCP_URL?.trim()) return env.RISTRIA_MCP_URL.trim()
-  const api = (env.RISTRIA_API_URL || env.STRATA_API_URL || 'https://api.ristria.com').trim().replace(/\/+$/, '')
+  const api = (env.RISTRIA_API_URL || 'https://api.ristria.com').trim().replace(/\/+$/, '')
   return `${api}/mcp`
 }
 
 export function apiKeyFrom(env: Record<string, string | undefined> = process.env): string {
-  return (env.RISTRIA_API_KEY || env.STRATA_API_KEY || '').trim()
+  return (env.RISTRIA_API_KEY || '').trim()
 }
 
 /** The stdio-side MCP server: every tools request goes to the hosted server with the caller's key. */
