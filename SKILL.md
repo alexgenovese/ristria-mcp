@@ -16,7 +16,7 @@ You can't create a key yourself. If `RISTRIA_API_KEY` isn't set, ask your user t
 2. Create a key at `https://app.ristria.com/keys` and copy it (it is shown once).
 3. Give it to you, or export it as `RISTRIA_API_KEY`.
 
-Never write the key into files that get committed. `POST /v1/keys/free` returns `410 KEY_ISSUANCE_DISABLED`: don't call it.
+Never write the key into files that get committed.
 
 ## Step 2: pick a channel
 
@@ -70,6 +70,5 @@ Tips:
 - To list a site's pages use `map`, not your own HTTP fetch of the HTML.
 - Prefer `search` with `max_tokens` over `extract` on every result: you get the matching passages in one call.
 - `research` returns sources and passages, not a written answer: write the synthesis yourself and cite the sources.
-- On the Free plan, send at most 2 calls at once and 10 a minute (2 a minute for `crawl`, `research`,
+- On the Free plan, send at most 2 calls at once and 20 a minute (3 a minute for `crawl`, `research`,
   `extract_batch`). Above that you get HTTP 429 with `Retry-After`: wait and retry instead of sending more.
-- Old tool names (`growth_search_cascade` and the like) still work for a while; use the short names.

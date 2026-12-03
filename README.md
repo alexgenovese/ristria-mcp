@@ -128,18 +128,7 @@ Claude Desktop (`claude_desktop_config.json`), Cline and Roo Code (`cline_mcp_se
 
 Pass `intent` on `search`, `web_search` and `research`: one sentence on what you need and what you will do with it.
 
-### Which tool agents pick
-
-Measured on 2026-11-09 with plain requests that name no tool, 10 per agent:
-
-| Request | Tool | Claude Code | Pi (Gemini 3.8 Flash) | OpenCode (Qwen 3.5) |
-| :--- | :--- | :--- | :--- | :--- |
-| A fact, docs, an error | `web_search` / `search` | yes | yes | usually its built-in `websearch` |
-| Read a given URL | `extract` | yes | yes | its built-in `webfetch` |
-| Compare options | `research` | yes | rarely | rarely |
-| List a site's pages | `map` | yes | yes | its built-in `webfetch` |
-| Sites like a URL | `find_similar` | yes | yes | sometimes |
-| News, "this week/month" | `search` with `time_range` | yes | yes | its built-in `websearch` |
+### Getting your agent to use Ristria
 
 With OpenCode and many MCP servers enabled, Ristria often does not make the short tool list OpenCode shows the model,
 and the built-in web search wins. Name Ristria in the prompt or in `AGENTS.md` ("use the Ristria tools for web
@@ -149,12 +138,6 @@ For comparisons, ask for `research` by name when the agent does not pick it: one
 searches, instead of many separate searches.
 
 Only successful requests are charged. Full price list and add-ons: [ristria.com/pricing](https://ristria.com/pricing).
-
-**Renamed in 2.0 (2026-11-06).** The tools used to be called `growth_search_cascade`, `growth_extract_content`,
-`growth_extract_batch`, `growth_map`, `growth_crawl`, `growth_find_similar`, `growth_research`,
-`growth_analyze_content_gap`. The hosted server still accepts the old names for a transition period; update
-allowlists and prompts that name them (in Claude Code, `mcp__ristria__growth_search_cascade` becomes
-`mcp__ristria__search`).
 
 ## 3. Command line
 
@@ -177,7 +160,7 @@ npx -p @ristria/mcp ristria cost --searches 20000 --extracts 5000 --research 200
 
 ## 4. Plans and limits
 
-Price list of 2026-11-30. Values in force: `GET https://api.ristria.com/v1/plans`.
+Values in force: `GET https://api.ristria.com/v1/plans`.
 
 | Plan | Price | Credits a month | Operations a minute (standard / heavy) | In parallel |
 | :--- | :--- | :--- | :--- | :--- |
@@ -191,14 +174,6 @@ Price list of 2026-11-30. Values in force: `GET https://api.ristria.com/v1/plans
   buy credit packs: 5,000 credits for $30 or 25,000 for $150, valid 12 months.
 - Free runs the same pipeline as the paid plans, with the same answer quality, at a lower priority: when the search
   capacity is busy it waits longer.
-
-## 5. Upgrading from 1.x
-
-- Tool names: see §2.
-- `npx -y @ristria/mcp` no longer defines its own tools. It forwards to the hosted server, so it offers exactly what
-  `https://api.ristria.com/mcp` offers (`growth_scientific` is gone from MCP; use `ristria scientific` or
-  `POST /v1/scientific`).
-- Old `STRATA_API_KEY` and `STRATA_API_URL` variables still work as fallbacks.
 
 ## Ristria, Tavily, Exa and Firecrawl
 
@@ -215,7 +190,7 @@ check the providers' pages before you decide.
 
 What Ristria does differently:
 - **Hosted in the EU, under the GDPR.** The API and the database run on Google Cloud in the European Union. The service is operated by Growth Marketing srl (Italy), which acts as your processor for API data ([privacy policy](https://ristria.com/privacy)). Search questions go to the search engines without your name or account.
-- **Fewer tokens for your agent.** Responses carry ranked passages, not whole pages: 64% fewer tokens than raw results (measured 2026-10-30). On long pages `extract` can return the outline (`toc`) and then one `section`, up to 87% fewer characters.
+- **Fewer tokens for your agent.** Responses carry ranked passages, not whole pages: 64% fewer tokens than raw results. On long pages `extract` can return the outline (`toc`) and then one `section`, up to 87% fewer characters.
 - **Results in the search engine's order.** The order is not re-ranked by a model.
 - **Passages chosen for the agent's `intent`.** You pass one sentence on what you need, and the passages of each page are chosen for it.
 - **`research` returns sources and passages, never a written report.** There is no LLM in the service, so your agent writes the answer.
@@ -224,7 +199,7 @@ What Ristria does differently:
 ## Cost comparisons
 
 `ristria cost` compares a workload's monthly cost on Ristria with the list prices that Tavily, Exa and Firecrawl
-published (checked in October 2026). Those prices can change; check each provider's pricing page before deciding.
+published (checked on 2026-12-01). Those prices can change; check each provider's pricing page before deciding.
 
 ## License
 
