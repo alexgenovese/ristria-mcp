@@ -16,7 +16,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
 import { CallToolRequestSchema, ErrorCode, ListToolsRequestSchema, McpError } from '@modelcontextprotocol/sdk/types.js'
 
-export const VERSION = '2.0.2'
+export const VERSION = '2.0.3'
 
 const SETUP_HINT =
   'Set RISTRIA_API_KEY to an API key: sign up at https://ristria.com/sign-up and create a key at https://app.ristria.com/keys (Free plan: 1,500 credits a month, unlocked by a card check with no charge).'
@@ -33,12 +33,12 @@ export interface ProxyOptions {
 
 export function hostedMcpUrl(env: Record<string, string | undefined> = process.env): string {
   if (env.RISTRIA_MCP_URL?.trim()) return env.RISTRIA_MCP_URL.trim()
-  const api = (env.RISTRIA_API_URL || env.STRATA_API_URL || 'https://api.ristria.com').trim().replace(/\/+$/, '')
+  const api = (env.RISTRIA_API_URL || 'https://api.ristria.com').trim().replace(/\/+$/, '')
   return `${api}/mcp`
 }
 
 export function apiKeyFrom(env: Record<string, string | undefined> = process.env): string {
-  return (env.RISTRIA_API_KEY || env.STRATA_API_KEY || '').trim()
+  return (env.RISTRIA_API_KEY || '').trim()
 }
 
 /** The stdio-side MCP server: every tools request goes to the hosted server with the caller's key. */

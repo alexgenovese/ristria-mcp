@@ -18,8 +18,7 @@
 - `content_gap`: domain diversity of a results page. 1 credit.
 - `POST /v1/scientific`: papers and datasets (REST and CLI only). 1 credit.
 
-Only successful requests are charged. Tool names before 2026-11-06 carried the prefix `growth_`
-(`growth_search_cascade`…); the hosted server still accepts them for a transition period.
+Only successful requests are charged.
 
 ## Plans
 

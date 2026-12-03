@@ -9,12 +9,10 @@ export async function callRistriaCloud(
   payload: Record<string, unknown>,
   options: CloudClientOptions = {},
 ): Promise<{ ok: boolean; status: number; data: unknown }> {
-  const apiKey = (options.apiKey ?? (process.env.RISTRIA_API_KEY || process.env.STRATA_API_KEY || '')).trim()
+  const apiKey = (options.apiKey ?? (process.env.RISTRIA_API_KEY || '')).trim()
   const apiUrl = (
     options.apiUrl ??
-    (process.env.RISTRIA_API_URL ||
-      process.env.STRATA_API_URL ||
-      'https://api.ristria.com')
+    (process.env.RISTRIA_API_URL || 'https://api.ristria.com')
   )
     .trim()
     .replace(/\/$/, '')

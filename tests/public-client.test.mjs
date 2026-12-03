@@ -50,41 +50,21 @@ test('Ristria thin client computes the list-price cost comparison and proxies CL
   assert.deepEqual(seenAuth, ['Bearer rs_free_test_123'])
 })
 
-test('legacy STRATA_API_KEY / STRATA_API_URL still work as a fallback', async t => {
-  const { baseUrl, seenAuth } = await startMockCloud(t)
-  const proxied = await runRistriaCli(
-    ['search', 'Python asyncio TaskGroup', '--limit', '3'],
-    { STRATA_API_KEY: 'legacy_test_key', STRATA_API_URL: baseUrl },
-  )
-  assert.equal(proxied.exitCode, 0)
-  assert.equal(proxied.data.cache_hit, true)
-  assert.deepEqual(seenAuth, ['Bearer legacy_test_key'])
-
-  const preferNew = await runRistriaCli(
-    ['search', 'Python asyncio TaskGroup'],
-    { RISTRIA_API_KEY: 'rs_free_new', STRATA_API_KEY: 'legacy_test_key', RISTRIA_API_URL: baseUrl },
-  )
-  assert.equal(preferNew.exitCode, 0)
-  assert.equal(seenAuth.at(-1), 'Bearer rs_free_new')
-})
-
-test('callRistriaCloud (MCP server path) falls back to STRATA_* from process.env', async t => {
+test('callRistriaCloud (MCP server path) reads RISTRIA_* from process.env', async t => {
   const { baseUrl, seenAuth } = await startMockCloud(t)
   const saved = { ...process.env }
   t.after(() => {
-    for (const k of ['RISTRIA_API_KEY', 'RISTRIA_API_URL', 'STRATA_API_KEY', 'STRATA_API_URL']) {
+    for (const k of ['RISTRIA_API_KEY', 'RISTRIA_API_URL']) {
       if (saved[k] === undefined) delete process.env[k]
       else process.env[k] = saved[k]
     }
   })
-  delete process.env.RISTRIA_API_KEY
-  delete process.env.RISTRIA_API_URL
-  process.env.STRATA_API_KEY = 'legacy_env_key'
-  process.env.STRATA_API_URL = baseUrl
+  process.env.RISTRIA_API_KEY = 'env_key'
+  process.env.RISTRIA_API_URL = baseUrl
 
   const res = await callRistriaCloud('/v1/search', { query: 'test' })
   assert.equal(res.ok, true)
-  assert.deepEqual(seenAuth, ['Bearer legacy_env_key'])
+  assert.deepEqual(seenAuth, ['Bearer env_key'])
 })
 
 test('ristria help lists the commands and the environment variables', async () => {
