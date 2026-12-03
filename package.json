@@ -1,6 +1,6 @@
 {
   "name": "@ristria/mcp",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "Web search MCP server and API for AI agents, a Tavily and Exa alternative. EU-hosted under the GDPR. Search-engine order, passages picked for your agent's intent: 64% fewer tokens; extract only the section you need (up to 87% fewer characters).",
   "keywords": [
     "mcp",
