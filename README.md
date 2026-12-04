@@ -12,6 +12,11 @@ or a REST API.
 Website: [ristria.com](https://ristria.com) · Docs: [ristria.com/docs](https://ristria.com/docs) · Pricing:
 [ristria.com/pricing](https://ristria.com/pricing) · Benchmarks: [ristria.com/benchmarks](https://ristria.com/benchmarks)
 
+Listed on [Glama](https://glama.ai/mcp/connectors/com.ristria/ristria) and in the Official MCP Registry as
+`com.ristria/ristria`.
+
+[![Ristria MCP connector](https://glama.ai/mcp/connectors/com.ristria/ristria/badges/score.svg)](https://glama.ai/mcp/connectors/com.ristria/ristria)
+
 ## Get an API key
 
 1. Sign up at [ristria.com/sign-up](https://ristria.com/sign-up) (GitHub, Google or email; the email must be verified).
