@@ -51,6 +51,9 @@ curl -s -X POST https://api.ristria.com/v1/search \
 
 ## Step 3: choose the tool
 
+The MCP server lists `web_search`, `extract` and `more` by default. Every tool below runs when called by name; if
+your client only calls listed tools, call `more` with `tool` and `arguments` (same credits).
+
 | Need | MCP tool | CLI / REST | Credits |
 | :--- | :--- | :--- | :--- |
 | Find pages on a topic | `web_search` or `search` (filters) | `ristria search`, `POST /v1/search` | 1 |
