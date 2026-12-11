@@ -64,6 +64,11 @@ The prompt puts your key into your agent's configuration file on your computer. 
 `https://api.ristria.com/mcp`, Streamable HTTP, with `Authorization: Bearer <key>`. Clients that cannot send headers
 can put the key in the path: `https://api.ristria.com/mcp/<key>` (treat that URL like a password).
 
+The server lists a short menu by default: `web_search`, `extract` and `more` (about 1,000 tokens of tool definitions
+per agent request, against about 3,350 for every tool). `more` names the other tools and what each is for, and runs one
+when called with `tool` and `arguments`. Add `?tools=all` to the URL to list every tool, or `?tools=web_search,map` to
+list the ones you name. Any tool runs when called by name, listed or not.
+
 | Client | Setup |
 | :--- | :--- |
 | Claude Code | `claude mcp add --transport http --header "Authorization: Bearer <key>" ristria https://api.ristria.com/mcp` |
@@ -112,12 +117,15 @@ Claude Desktop (`claude_desktop_config.json`), Cline and Roo Code (`cline_mcp_se
 | Variable | Meaning |
 | :--- | :--- |
 | `RISTRIA_API_KEY` | Your API key (required). |
-| `RISTRIA_MCP_URL` | MCP endpoint, default `https://api.ristria.com/mcp`. |
+| `RISTRIA_MCP_URL` | MCP endpoint, default `https://api.ristria.com/mcp`; `https://api.ristria.com/mcp?tools=all` lists every tool. |
 | `RISTRIA_API_URL` | API base URL, default `https://api.ristria.com`; the MCP endpoint is its `/mcp` when `RISTRIA_MCP_URL` is not set. |
 
 </details>
 
 ## 2. Tools and credits
+
+Agents see `web_search`, `extract` and `more` by default; the other tools run through `more` or by name (see the
+hosted server above). `more` itself is free: the credits are those of the tool it runs.
 
 | MCP tool | What it does | Credits |
 | :--- | :--- | :--- |
