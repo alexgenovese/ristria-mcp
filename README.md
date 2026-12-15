@@ -205,7 +205,7 @@ What Ristria does differently:
 - **Hosted in the EU, under the GDPR.** The API and the database run on Google Cloud in the European Union. The service is operated by Growth Marketing srl (Italy), which acts as your processor for API data ([privacy policy](https://ristria.com/privacy)). Search questions go to the search engines without your name or account.
 - **Fewer tokens for your agent.** Responses carry ranked passages, not whole pages: 64% fewer tokens than raw results. On long pages `extract` can return the outline (`toc`) and then one `section`, up to 87% fewer characters.
 - **Results in the search engine's order.** The order is not re-ranked by a model.
-- **Passages chosen for the agent's `intent`.** You pass one sentence on what you need, and the passages of each page are chosen for it.
+- **Passages chosen for the query.** Each page is cut to the passages that best match the search query. `intent` is optional: it is logged for 30 days and does not change the results today.
 - **`research` returns sources and passages, never a written report.** There is no LLM in the service, so your agent writes the answer.
 - **No overage.** When the credits run out, requests stop with HTTP 402 instead of a surprise bill.
 
