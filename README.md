@@ -188,18 +188,19 @@ Values in force: `GET https://api.ristria.com/v1/plans`.
 - Free runs the same pipeline as the paid plans, with the same answer quality, at a lower priority: when the search
   capacity is busy it waits longer.
 
-## Ristria, Tavily, Exa and Firecrawl
+## Ristria and others
 
-List prices read on 2026-12-01 from each provider's pricing page, in USD, without enterprise contracts. Prices change:
-check the providers' pages before you decide.
+List prices of three other web search APIs for AI agents, read on 2026-12-01 from each provider's pricing page, in
+USD, without enterprise contracts. "Others" shows the lowest and highest of the three. Prices change: check the
+providers' pages before you decide.
 
-| | Ristria | Tavily | Exa | Firecrawl |
-| :--- | :--- | :--- | :--- | :--- |
-| Free each month | 1,500 credits | 1,000 credits | $10 of usage | 1,000 credits |
-| 1,000 searches | $3.63–3.75 (plans) | $8 pay-as-you-go, $5 on the largest plan (basic search) | $4 (lite) to $7 (auto), page contents billed apart | $1.20–7.60 depending on plan (2 credits a search) |
-| 1,000 page extractions | $3.63–3.75 | $1.60 pay-as-you-go, $1 on the largest plan | $1 per content type | $0.60–3.80 depending on plan |
-| Search results | Search-engine order read in a real browser, with ranked passages of each page | Own ranking with page content | Own neural index | Search results, scraping billed apart |
-| MCP server | Hosted, plus `npx @ristria/mcp` | Yes | Yes | Yes |
+| | Ristria | Others |
+| :--- | :--- | :--- |
+| Free each month | 1,500 credits | 1,000 credits or $10 of usage |
+| 1,000 searches | $3.63–3.75 (plans) | $1.20–8, depending on plan and search type; page contents sometimes billed apart |
+| 1,000 page extractions | $3.63–3.75 | $0.60–3.80, depending on plan |
+| Search results | Search-engine order read in a real browser, with ranked passages of each page | Own ranking or own index; page content included or billed apart |
+| MCP server | Hosted, plus `npx @ristria/mcp` | Yes |
 
 What Ristria does differently:
 - **Hosted in the EU, under the GDPR.** The API and the database run on Google Cloud in the European Union. The service is operated by Growth Marketing srl (Italy), which acts as your processor for API data ([privacy policy](https://ristria.com/privacy)). Search questions go to the search engines without your name or account.
@@ -211,7 +212,7 @@ What Ristria does differently:
 
 ## Cost comparisons
 
-`ristria cost` compares a workload's monthly cost on Ristria with the list prices that Tavily, Exa and Firecrawl
+`ristria cost` compares a workload's monthly cost on Ristria with the list prices that three other providers
 published (checked on 2026-12-01). Those prices can change; check each provider's pricing page before deciding.
 
 ## License
