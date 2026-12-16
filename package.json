@@ -1,6 +1,6 @@
 {
   "name": "@ristria/mcp",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "description": "Web search MCP server and API for AI agents. EU-hosted under the GDPR. Search-engine order, passages picked for the query: 64% fewer tokens; extract only the section you need (up to 87% fewer characters).",
   "keywords": [
     "mcp",
