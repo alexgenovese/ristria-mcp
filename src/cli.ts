@@ -22,7 +22,7 @@ Commands:
   map <url>            Discover the URLs of a site (1 credit)  --limit N
   crawl <url>          Map a site and extract its pages (5 credits)  --limit N
   similar <url>        Pages similar to a URL (1 credit)  --limit N
-  cost                 Compare monthly costs with other providers, offline (free)
+  cost                 Your monthly cost vs three other providers (lowest-highest), offline (free)
                        --searches N  --extracts N  --research N  --depth mini|pro
   help                 Show this help (also --help, -h)
 
