@@ -30,7 +30,10 @@ test('Ristria thin client computes the list-price cost comparison and proxies CL
   assert.equal(costRes.data.ristria.plan, 'Scale')
   assert.equal(costRes.data.ristria.creditPacks5k, 8)
   assert.equal(costRes.data.ristria.monthlyCostUsd, 465)
-  assert.ok(costRes.data.savingsVsTavilyPct >= 70) // $465 vs $1,600 on Tavily advanced search
+  assert.equal(costRes.data.others.providers, 3)
+  assert.ok(costRes.data.others.monthlyCostUsdMax > costRes.data.ristria.monthlyCostUsd)
+  assert.ok(costRes.data.others.monthlyCostUsdMin <= costRes.data.others.monthlyCostUsdMax)
+  assert.deepEqual(Object.keys(costRes.data).sort(), ['others', 'ristria', 'verifiedAt'])
   // Free covers 1,500 credits a month.
   assert.equal((await runRistriaCli(['cost', '--searches', '1500'], {})).data.ristria.plan, 'Free')
   assert.equal((await runRistriaCli(['cost', '--searches', '1501'], {})).data.ristria.plan, 'Starter')

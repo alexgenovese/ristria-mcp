@@ -40,55 +40,39 @@ export function compareProviderCosts(input: WorkloadEstimateInput) {
     ristriaCost = roundTwo(225 + ristriaPacks * 30)
   }
 
-  const tavilyCredits =
+  // Three other providers, list prices checked on 2026-10-14 (provider B on 2026-10-19).
+  // Provider A: 2 credits per search with highlights, 1 per 5 extracts, 4 (mini) or 15 (pro) per research; 1,000 free, then $0.008 a credit.
+  const aCredits =
     searches * 2 +
     (extracts > 0 ? Math.ceil(extracts / 5) : 0) +
     researchSessions * (depth === 'pro' ? 15 : 4)
-  const tavilyCost = tavilyCredits <= 1_000 ? 0 : roundTwo(tavilyCredits * 0.008)
+  const aCost = aCredits <= 1_000 ? 0 : roundTwo(aCredits * 0.008)
 
-  // Exa 3.0 (2026-10-19): Lite $4 and Auto $7 per 1k searches, highlights
-  // included in both; contents $1 per 1k pages; deep research $12 / $15 per 1k.
-  const exaExtras = (extracts / 1000) * 1 + (researchSessions / 1000) * (depth === 'pro' ? 15 : 12)
-  const exaCost = roundTwo((searches / 1000) * 4 + exaExtras)
-  const exaAutoCost = roundTwo((searches / 1000) * 7 + exaExtras)
+  // Provider B: $4 or $7 per 1k searches (two search types, highlights included), $1 per 1k pages, $12 / $15 per 1k research.
+  const bExtras = (extracts / 1000) * 1 + (researchSessions / 1000) * (depth === 'pro' ? 15 : 12)
+  const bCostLow = roundTwo((searches / 1000) * 4 + bExtras)
+  const bCostHigh = roundTwo((searches / 1000) * 7 + bExtras)
 
-  const firecrawlCredits =
-    searches * 2 + extracts * 1 + researchSessions * (depth === 'pro' ? 10 : 6)
-  let firecrawlPlan = 'Free'
-  let firecrawlCost = 0
-  if (firecrawlCredits <= 1_000) {
-    firecrawlPlan = 'Free'
-    firecrawlCost = 0
-  } else if (firecrawlCredits <= 5_000) {
-    firecrawlPlan = 'Hobby'
-    firecrawlCost = 19
-  } else if (firecrawlCredits <= 100_000) {
-    firecrawlPlan = 'Standard'
-    firecrawlCost = 99
-  } else if (firecrawlCredits <= 500_000) {
-    firecrawlPlan = 'Growth'
-    firecrawlCost = 399
-  } else {
-    firecrawlPlan = 'Scale'
-    firecrawlCost = 749
-  }
+  // Provider C: monthly plans by credits (2 per search, 1 per extract, 6 or 10 per research).
+  const cCredits = searches * 2 + extracts * 1 + researchSessions * (depth === 'pro' ? 10 : 6)
+  let cCost = 0
+  if (cCredits <= 1_000) cCost = 0
+  else if (cCredits <= 5_000) cCost = 19
+  else if (cCredits <= 100_000) cCost = 99
+  else if (cCredits <= 500_000) cCost = 399
+  else cCost = 749
 
-  const savingsVsTavilyPct =
-    tavilyCost > 0
-      ? Math.round(((tavilyCost - ristriaCost) / tavilyCost) * 1000) / 10
-      : 0
+  const othersCosts = [aCost, bCostLow, bCostHigh, cCost]
 
   return {
     ristria: { plan: ristriaPlan, monthlyCostUsd: ristriaCost, creditsRequired: ristriaCredits, creditPacks5k: ristriaPacks },
-    tavily: { monthlyCostUsd: tavilyCost, creditsRequired: tavilyCredits },
-    exa: { monthlyCostUsd: exaCost, autoMonthlyCostUsd: exaAutoCost },
-    firecrawl: {
-      plan: firecrawlPlan,
-      monthlyCostUsd: firecrawlCost,
-      creditsRequired: firecrawlCredits,
+    others: {
+      providers: 3,
+      monthlyCostUsdMin: Math.min(...othersCosts),
+      monthlyCostUsdMax: Math.max(...othersCosts),
+      pricesCheckedAt: '2026-10-19',
     },
-    savingsVsTavilyPct,
-    // Ristria prices of 2026-11-30; the other providers' list prices as checked on 2026-10-14 (Exa on 2026-10-19).
+    // Ristria prices of 2026-11-30.
     verifiedAt: '2026-11-30',
   }
 }
