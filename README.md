@@ -203,7 +203,7 @@ providers' pages before you decide.
 | MCP server | Hosted, plus `npx @ristria/mcp` | Yes |
 
 What Ristria does differently:
-- **Made in the EU, under the GDPR.** The API and the database run on Google Cloud in the European Union. The service is operated by Growth Marketing srl (Italy), which acts as your processor for API data ([privacy policy](https://ristria.com/privacy)). Search questions go to the search engines without your name or account.
+- **API and database in the EU, under the GDPR.** The API and the database run on Google Cloud in the European Union. The service is operated by Growth Marketing srl (Italy), which acts as your processor for API data ([privacy policy](https://ristria.com/privacy)). Search questions go to the search engines without your name or account.
 - **Fewer tokens for your agent.** Responses carry ranked passages, not whole pages: 83% fewer tokens than the full pages (median). On long pages `extract` can return the outline (`toc`) and then one `section`, up to 87% fewer characters.
 - **Results in the search engine's order.** The order is not re-ranked by a model.
 - **Passages chosen for the query.** Each page is cut to the passages that best match the search query. `intent` is optional: it is logged for 30 days and does not change the results today.
